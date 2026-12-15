@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="132" viewBox="0 0 180 132" fill="none">
+  <style>
+    .ring { transform-origin: 90px 66px; animation: orbit 14s linear infinite; }
+    .spark { transform-origin: 90px 66px; animation: breathe 3.4s cubic-bezier(0.2,0,0,1) infinite; }
+    .sat { animation: twinkle 2.2s ease-in-out infinite; }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @keyframes breathe { 0%,100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.09) rotate(45deg); } }
+    @keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @media (prefers-reduced-motion: reduce) { .ring, .spark, .sat { animation: none; } }
+  </style>
+  <circle class="ring" cx="90" cy="66" r="44" stroke="#B9FF66" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <g class="spark">
+    <path d="M90 30L98 58L126 66L98 74L90 102L82 74L54 66L82 58L90 30Z" fill="#B9FF66"/>
+    <circle cx="90" cy="66" r="8" fill="#191A23"/>
+  </g>
+  <circle class="sat" cx="144" cy="36" r="6" fill="#FFFFFF"/>
+  <circle class="sat" cx="38" cy="96" r="6" fill="#B9FF66"/>
+</svg>

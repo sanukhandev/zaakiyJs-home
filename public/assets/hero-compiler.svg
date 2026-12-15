@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="440" viewBox="0 0 560 440" fill="none">
+  <style>
+    .flow { stroke-dasharray: 6 5; animation: dash 1.2s linear infinite; }
+    .star { transform-origin: 290px 212px; animation: spin 8s cubic-bezier(0.2,0,0,1) infinite; }
+    .floatA { animation: bobA 4.6s ease-in-out infinite; }
+    .floatB { animation: bobB 5.2s ease-in-out 0.5s infinite; }
+    .pulse { transform-origin: 420px 266px; animation: beat 2.1s ease-in-out infinite; }
+    .orbit { transform-origin: 285px 225px; animation: drift 18s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -22; } }
+    @keyframes spin { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(90deg) scale(1.08); } 100% { transform: rotate(180deg) scale(1); } }
+    @keyframes bobA { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    @keyframes bobB { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(6px); } }
+    @keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.24); } }
+    @keyframes drift { 0%,100% { opacity: 0.9; } 50% { opacity: 0.45; } }
+    @media (prefers-reduced-motion: reduce) { .flow, .star, .floatA, .floatB, .pulse, .orbit { animation: none; } }
+  </style>
+
+  <!-- Orbital rings -->
+  <ellipse cx="285" cy="225" rx="225" ry="106" transform="rotate(-13 285 225)" stroke="#191A23" stroke-width="1.4"/>
+  <ellipse class="orbit" cx="285" cy="235" rx="184" ry="84" transform="rotate(-13 285 235)" stroke="#191A23" stroke-width="1.2" stroke-dasharray="5 5"/>
+
+  <!-- Geometric star accents -->
+  <path d="M80 318L88 340L110 348L88 356L80 378L72 356L50 348L72 340L80 318Z" fill="#191A23"/>
+  <path d="M472 68L478 84L494 90L478 96L472 112L466 96L450 90L466 84L472 68Z" fill="#B9FF66" stroke="#191A23" stroke-width="1.5"/>
+  <circle cx="112" cy="86" r="13" fill="#B9FF66" stroke="#191A23" stroke-width="1.5"/>
+  <circle cx="446" cy="354" r="8" fill="#191A23"/>
+
+  <!-- Left card: App.tsx -->
+  <g class="floatA">
+    <rect x="32" y="138" width="150" height="114" rx="18" fill="#0D1117" stroke="#191A23" stroke-width="2"/>
+    <rect x="32" y="138" width="150" height="28" rx="18" fill="#161B22" stroke="#191A23" stroke-width="2"/>
+    <circle cx="50" cy="152" r="3.5" fill="#FF5F56"/>
+    <circle cx="62" cy="152" r="3.5" fill="#FFBD2E"/>
+    <circle cx="74" cy="152" r="3.5" fill="#27C93F"/>
+    <text x="90" y="156" fill="#E6EDF3" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">App.tsx</text>
+    <rect x="48" y="180" width="70" height="7" rx="3.5" fill="#FF7B72"/>
+    <rect x="48" y="196" width="114" height="7" rx="3.5" fill="#B9FF66"/>
+    <rect x="48" y="212" width="92" height="7" rx="3.5" fill="#A5D6FF"/>
+    <rect x="48" y="228" width="58" height="7" rx="3.5" fill="#D2A8FF"/>
+  </g>
+
+  <!-- Animated flow into Compiler -->
+  <path class="flow" d="M182 195 C 206 195, 212 208, 232 208" stroke="#191A23" stroke-width="2.4"/>
+
+  <!-- Center: ZaakiyJS Compiler Core -->
+  <g>
+    <rect x="232" y="134" width="116" height="146" rx="24" fill="#191A23" stroke="#191A23" stroke-width="2"/>
+    <rect x="242" y="146" width="96" height="24" rx="10" fill="#292A32"/>
+    <text x="256" y="162" fill="#B9FF66" font-family="ui-monospace, monospace" font-size="11" font-weight="700">COMPILER</text>
+    <g class="star">
+      <path d="M290 184L298 204L318 212L298 220L290 240L282 220L262 212L282 204L290 184Z" fill="#B9FF66"/>
+      <circle cx="290" cy="212" r="6" fill="#191A23"/>
+    </g>
+    <text x="257" y="264" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="10">IR → DOM</text>
+  </g>
+
+  <!-- Animated flows out -->
+  <path class="flow" d="M348 195 C 368 195, 376 174, 396 174" stroke="#191A23" stroke-width="2.4"/>
+  <path class="flow" d="M348 225 C 368 225, 376 256, 396 256" stroke="#191A23" stroke-width="2.4"/>
+
+  <!-- Right top: Native DOM -->
+  <g class="floatB">
+    <rect x="396" y="124" width="138" height="92" rx="18" fill="#B9FF66" stroke="#191A23" stroke-width="2"/>
+    <text x="414" y="150" fill="#191A23" font-family="ui-monospace, monospace" font-size="11" font-weight="700">NATIVE DOM</text>
+    <rect x="414" y="162" width="102" height="15" rx="7" fill="#FFFFFF" stroke="#191A23" stroke-width="1.2"/>
+    <text x="424" y="173" fill="#191A23" font-family="ui-monospace, monospace" font-size="9">textNode.data</text>
+    <rect x="414" y="185" width="78" height="15" rx="7" fill="#191A23"/>
+    <text x="424" y="196" fill="#B9FF66" font-family="ui-monospace, monospace" font-size="9">0 VDOM diff</text>
+  </g>
+
+  <!-- Right bottom: Signal -->
+  <g class="floatA">
+    <rect x="396" y="234" width="138" height="64" rx="18" fill="#FFFFFF" stroke="#191A23" stroke-width="2"/>
+    <circle class="pulse" cx="420" cy="266" r="10" fill="#B9FF66" stroke="#191A23" stroke-width="1.6"/>
+    <text x="438" y="262" fill="#191A23" font-family="ui-monospace, monospace" font-size="11" font-weight="700">signal()</text>
+    <text x="438" y="278" fill="#4B4E5E" font-family="ui-monospace, monospace" font-size="10">direct bind</text>
+  </g>
+
+  <!-- Bottom token pill -->
+  <g>
+    <rect x="196" y="324" width="188" height="44" rx="14" fill="#FFFFFF" stroke="#191A23" stroke-width="1.8"/>
+    <circle cx="220" cy="346" r="6.5" fill="#191A23"/>
+    <circle cx="238" cy="346" r="6.5" fill="#B9FF66" stroke="#191A23" stroke-width="1.2"/>
+    <text x="256" y="350" fill="#191A23" font-family="ui-monospace, monospace" font-size="11" font-weight="600">--z-brand-tokens</text>
+  </g>
+</svg>

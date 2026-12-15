@@ -1,0 +1,117 @@
+import { signal } from "@zaakiyjs/signals";
+import { HeroIllustration } from "./Illustrations";
+import { IconGitHub, IconRocket } from "./Icons";
+
+const CLI_CMD = `npx ${["@zaakiyjs", "cli"].join("/")}@latest start --project my-app`;
+
+export interface HeroProps {
+  readonly onOpenDocs: () => void;
+}
+
+export function Hero(props: HeroProps) {
+  const copied = signal(false);
+
+  const copyCommand = () => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      void navigator.clipboard.writeText(CLI_CMD);
+    }
+    copied.value = true;
+    setTimeout(() => {
+      copied.value = false;
+    }, 1800);
+  };
+
+  return (
+    <section id="top" class="zk-hero" aria-labelledby="hero-heading">
+      <div class="zk-container">
+        <div class="zk-hero-grid">
+          <div class="zk-hero-copy-col">
+            <h1 id="hero-heading" class="zk-hero-title">
+              Build with <em class="zk-hero-italic">intelligence.</em>
+              <br />
+              Render with <span class="zk-hero-mark">precision.</span>
+            </h1>
+
+            <p class="zk-hero-desc">
+              ZaakiyJS is an independent, compiler-first frontend framework designed to
+              transform TypeScript and TSX into efficient, targeted native DOM updates.
+              Combining fine-grained reactivity, intelligent development tools and a modern
+              styling system, ZaakiyJS gives developers greater control over how their
+              applications are built and rendered.
+            </p>
+
+            <div class="zk-hero-actions">
+              <a
+                class="zk-btn zk-btn--primary"
+                href="#docs"
+                onClick={(e) => {
+                  e.preventDefault();
+                  props.onOpenDocs();
+                }}
+              >
+                <IconRocket />
+                <span>Get Started</span>
+              </a>
+              <a
+                class="zk-btn zk-btn--secondary"
+                href="https://github.com/sanukhandev/zaakiyjs"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <IconGitHub />
+                <span>Explore GitHub</span>
+              </a>
+            </div>
+
+            <div class="zk-hero-cli" aria-label="Quick start CLI command">
+              <span class="zk-hero-cli-prompt" aria-hidden="true">$</span>
+              <code class="zk-hero-cli-cmd">{CLI_CMD}</code>
+              <button
+                type="button"
+                class="zk-hero-cli-copy"
+                onClick={copyCommand}
+                aria-label="Copy ZaakiyJS CLI command"
+              >
+                {copied.value ? "Copied!" : "Copy"}
+              </button>
+            </div>
+
+            <div class="zk-hero-strip" aria-label="Core framework attributes">
+              <span class="zk-pill-label">
+                <span class="zk-pill-star" aria-hidden="true">✦</span>
+                Compiler-first
+              </span>
+              <span class="zk-pill-label">
+                <span class="zk-pill-star" aria-hidden="true">✦</span>
+                Fine-grained reactivity
+              </span>
+              <span class="zk-pill-label">
+                <span class="zk-pill-star" aria-hidden="true">✦</span>
+                Native DOM
+              </span>
+              <span class="zk-pill-label">
+                <span class="zk-pill-star" aria-hidden="true">✦</span>
+                Open source
+              </span>
+            </div>
+          </div>
+
+          <div class="zk-hero-stage">
+            <div class="zk-hero-stage-bar" aria-hidden="true">
+              <div class="zk-code-dots">
+                <span class="zk-code-dot zk-code-dot--red" />
+                <span class="zk-code-dot zk-code-dot--yellow" />
+                <span class="zk-code-dot zk-code-dot--green" />
+              </div>
+              <span class="zk-hero-stage-label">TSX → IR → Native DOM</span>
+              <span class="zk-hero-stage-pill">0 VDOM</span>
+            </div>
+            <div class="zk-hero-visual">
+              <HeroIllustration />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

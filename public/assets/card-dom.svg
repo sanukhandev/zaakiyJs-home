@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="132" viewBox="0 0 180 132" fill="none">
+  <style>
+    .pill { transform-origin: 68px 88px; animation: target 2.4s cubic-bezier(0.2,0,0,1) infinite; }
+    .led { animation: blink 1.8s ease-in-out infinite; }
+    @keyframes target { 0%,100% { transform: translateX(0px) scale(1); } 50% { transform: translateX(12px) scale(1.04); } }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @media (prefers-reduced-motion: reduce) { .pill, .led { animation: none; } }
+  </style>
+  <rect x="18" y="18" width="144" height="96" rx="18" fill="#292A32" stroke="#B9FF66" stroke-width="1.8"/>
+  <circle class="led" cx="36" cy="36" r="4" fill="#B9FF66"/>
+  <circle cx="50" cy="36" r="4" fill="#FFFFFF"/>
+  <rect x="34" y="52" width="112" height="18" rx="6" fill="#FFFFFF"/>
+  <g class="pill">
+    <rect x="34" y="78" width="68" height="20" rx="8" fill="#B9FF66"/>
+    <text x="44" y="92" fill="#191A23" font-family="ui-monospace, monospace" font-size="10" font-weight="700">&lt;dom /&gt;</text>
+  </g>
+</svg>

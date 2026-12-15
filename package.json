@@ -1,0 +1,41 @@
+{
+  "name": "zaakiyjs-home",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official homepage for ZaakiyJS — The Compiler-First Frontend Framework",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@zaakiyjs/core": "file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0.tgz",
+    "@zaakiyjs/dom": "file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0.tgz",
+    "@zaakiyjs/motion": "file:.zaakiy-packages/zaakiyjs-motion-0.1.0-beta.0.tgz",
+    "@zaakiyjs/seo": "file:.zaakiy-packages/zaakiyjs-seo-0.1.0-beta.0.tgz",
+    "@zaakiyjs/signals": "file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0.tgz"
+  },
+  "devDependencies": {
+    "@zaakiyjs/compat": "file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0.tgz",
+    "@zaakiyjs/compiler": "file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0.tgz",
+    "@zaakiyjs/styles": "file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0.tgz",
+    "@zaakiyjs/vite-plugin": "file:.zaakiy-packages/zaakiyjs-vite-plugin-0.1.0-beta.0.tgz",
+    "typescript": "5.9.3",
+    "vite": "6.4.5"
+  },
+  "pnpm": {
+    "overrides": {
+      "@zaakiyjs/core": "file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0.tgz",
+      "@zaakiyjs/dom": "file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0.tgz",
+      "@zaakiyjs/signals": "file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0.tgz",
+      "@zaakiyjs/compat": "file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0.tgz",
+      "@zaakiyjs/compiler": "file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0.tgz",
+      "@zaakiyjs/styles": "file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0.tgz",
+      "@zaakiyjs/motion": "file:.zaakiy-packages/zaakiyjs-motion-0.1.0-beta.0.tgz",
+      "@zaakiyjs/seo": "file:.zaakiy-packages/zaakiyjs-seo-0.1.0-beta.0.tgz",
+      "@zaakiyjs/vite-plugin": "file:.zaakiy-packages/zaakiyjs-vite-plugin-0.1.0-beta.0.tgz"
+    }
+  }
+}
