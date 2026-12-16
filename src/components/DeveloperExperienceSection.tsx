@@ -103,7 +103,7 @@ export function DeveloperExperienceSection() {
       const el = document.getElementById("dx-playground-code");
       renderHighlightedCode(el, activeCode.value, "TypeScript");
     });
-    return () => stop.dispose();
+    onCleanup(() => stop.dispose());
   });
 
   return (

@@ -1,4 +1,4 @@
-import { onMount } from "@zaakiyjs/core";
+import { onCleanup } from "@zaakiyjs/core";
 import { signal } from "@zaakiyjs/signals";
 import { HeroIllustration } from "./Illustrations";
 import { IconGitHub, IconRocket } from "./Icons";
@@ -13,9 +13,7 @@ export function Hero(props: HeroProps) {
   const heroCount = signal(0);
   const copyState = signal<"idle" | "copying" | "copied" | "failed">("idle");
   let disposed = false;
-  onMount(() => {
-    return () => { disposed = true; };
-  });
+  onCleanup(() => { disposed = true; });
 
   const copyCommand = async () => {
     copyState.value = "copying";

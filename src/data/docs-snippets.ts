@@ -74,53 +74,9 @@ export const DOC_FORMS_SNIPPET = "// ContactForm.tsx — requires @zaakiyjs/form
 
 export const DOC_HTTP_ASYNC_SNIPPET = "import { createHttpClient } from \"@zaakiyjs/http\";\nimport { createResource, createTask } from \"@zaakiyjs/async\";\nimport { onCleanup } from \"@zaakiyjs/core\";\n\ninterface Profile { name: string }\nconst profileSchema = {\n  parse(value: unknown): Profile {\n    if (typeof value !== \"object\" || value === null ||\n        !(\"name\" in value) || typeof value.name !== \"string\")\n      throw new Error(\"Invalid profile response\");\n    return { name: value.name };\n  }\n};\n// Call inside a component or owner-scoped ViewModel, not at module scope.\nexport function createProfileViewModel() {\n  const http = createHttpClient({ baseURL: \"/api/\", timeoutMs: 10000 });\n  onCleanup(() => http.dispose());\n  const profile = createResource({\n    load: ({ signal }) => http.get<Profile>(\"/api/me\", {\n      signal, responseSchema: profileSchema\n    }),\n    eager: true\n  });\n  const save = createTask<{ name: string }, Profile>({\n    execute: ({ input, signal }) => http.post<Profile, { name: string }>(\n      \"/api/me\", input, { signal, responseSchema: profileSchema }\n    ),\n    concurrency: \"reject\"\n  });\n  return { profile, save };\n}";
 
-export const api = createHttpClient({
-  baseUrl: "/api",
-  auth: {
-    // Attach short-lived access token or rely on HttpOnly session cookies
-    getHeaders: () => ({ "x-csrf-token": readCsrfToken() })
-  },
-  interceptors: {
-    onError: (error) => {
-      if (error.status === 401) window.location.assign("/login");
-      throw error;
-    }
-  }
-});
-
-// Owner-scoped abortable read (auto-cancels on navigation/unmount)
-export const profileResource = createResource({
-  load: ({ signal }) => api.get("/me", { signal })
-});
-
-// Explicit mutation task with stale-result protection
-export const saveProfileTask = createTask({
-  run: (payload: { name: string }, { signal }) =>
-    api.post("/me", { body: payload, signal })
-});`;
 
 export const DOC_PROXY_AUTH_SNIPPET = "// server/gateway.ts (Node only). Application must implement verifySession.\nimport { createServer } from \"node:http\";\nimport { createProxyRouter, createNodeHttpHandler } from \"@zaakiyjs/proxy\";\nimport { verifySession } from \"./session.js\";\n\nconst origin = process.env.CATALOG_API_URL;\nif (!origin) throw new Error(\"CATALOG_API_URL is required\");\nconst gateway = createProxyRouter({\n  upstreams: { catalog: { origin } },\n  authenticate: ({ request }) => verifySession(request.headers.cookie),\n  routes: [{\n    id: \"catalog-read\", path: \"/api/catalog/*\", upstream: \"catalog\",\n    methods: [\"GET\"], access: \"authenticated\",\n    authorize: ({ principal }) =>\n      principal.permissions?.includes(\"catalog:read\") === true,\n    rateLimit: { by: \"principal\", max: 100, windowMs: 60000 }\n  }]\n});\ncreateServer(createNodeHttpHandler(gateway)).listen(8080);";
 
-export const apiProxy = createProxyRouter({
-  upstreams: {
-    coreApi: {
-      origin: "https://internal-api.example.com",
-      headers: { authorization: \`Bearer \${process.env.INTERNAL_API_SECRET}\` }
-    }
-  },
-  routes: [
-    {
-      path: "/api/projects/*",
-      methods: ["GET", "POST"],
-      upstream: "coreApi",
-      // Server-side authentication & authorization
-      authenticate: async (req) => verifySessionCookie(req.headers.cookie),
-      authorize: async ({ principal, method }) =>
-        method === "GET" || principal.roles.includes("editor"),
-      rateLimit: { max: 60, windowMs: 60_000, store: new MemoryRateLimitStore() }
-    }
-  ]
-});`;
 
 export const DOC_BRAND_THEME_SNIPPET = `// zaakiy.config.ts — Centralized brand, typography, motion & light/dark tokens
 import { defineStyleConfig } from "${p("styles")}";
@@ -190,18 +146,3 @@ export function useReveal(selector: string) {
 
 export const DOC_SEO_SNIPPET = "// Build/server only: install the matching SEO package.\nimport { defineMetadata, renderMetadata, generateSitemaps } from \"@zaakiyjs/seo\";\n\nconst siteURL = \"https://shop.example.com\";\nconst metadata = defineMetadata({\n  title: \"Acme Shop\",\n  description: \"Browse our catalog and product information.\",\n  canonical: \"/\",\n  openGraph: { title: \"Acme Shop\", type: \"website\", image: \"/social.png\" }\n});\nconst head = renderMetadata(metadata, { siteURL, status: 200 });\nconsole.log(head.html); // insert into trusted HTML head\nconst sitemap = await generateSitemaps([\n  { loc: \"/\", published: true }, { loc: \"/catalog/\", published: true }\n], { siteURL, trailingSlash: \"always\" });\n// Write each file.filename and file.xml into your public output directory.\n";
 
-export const homeMeta = defineMetadata({
-  title: "ZaakiyJS — The Compiler-First Frontend Framework",
-  description: "Independent TypeScript/TSX compiler-first frontend framework.",
-  robots: { index: true, follow: true }
-});
-
-export const appSchema = defineStructuredData({
-  "@type": "SoftwareApplication",
-  name: "ZaakiyJS",
-  applicationCategory: "DeveloperApplication",
-  license: "https://opensource.org/licenses/MIT"
-});
-
-// Server-side HTML head serialization
-const headHtml = serializeHeadTags(homeMeta) + serializeJsonLd(appSchema);`;

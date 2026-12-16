@@ -2781,3 +2781,15 @@ samp {
 .zk-hero-live .zk-resource-controls { margin:0; }
 .zk-code-copy-status { display:block; color:#d1d5db; font-size:.8rem; padding:0 .75rem; }
 .zk-code-copy-status:empty { display:none; }
+
+/* Prevent intrinsic widths of controls and content from exceeding narrow viewports. */
+.zk-nav-inner { gap: clamp(.35rem, 2vw, 1.5rem); }
+.zk-nav-inner > a:first-child { min-width:0; }
+.zk-menu-toggle, .zk-theme-toggle { flex-shrink:0; }
+.zk-hero-cli { flex-wrap:wrap; min-width:0; }
+.zk-hero-cli-cmd { min-width:0; overflow-wrap:anywhere; white-space:normal; flex:1 1 12rem; }
+.zk-code-header { flex-wrap:wrap; min-width:0; }
+.zk-code-tab { overflow-wrap:anywhere; min-width:0; }
+.zk-table-wrap, .zk-doc-table-shell, .zk-resource-code, .zk-code-box { max-width:100%; overflow-x:auto; }
+.zk-resource-card, .zk-docs-content, .zk-docs-sidebar { min-width:0; }
+@media(max-width:480px) { .zk-brand { font-size:1.15rem; gap:.3rem; } .zk-brand-mark { width:28px; height:28px; } .zk-theme-toggle { padding:.4rem .5rem; } .zk-menu-toggle { width:38px; height:38px; } }

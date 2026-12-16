@@ -42,11 +42,12 @@ const server = createServer(async (req, res) => {
     const counter = page.locator("#live-signal-value");
     await counter.scrollIntoViewIfNeeded();
     const before = await counter.textContent();
-    await page.getByRole("button", { name: /increment/i }).first().click();
+    await page.locator("#developer-experience").getByRole("button", { name: /increment/i }).first().click();
     assert.notEqual(await counter.textContent(), before, "Counter must update");
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({width, height: 900});
-      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Horizontal overflow at " + width);
+      const overflow = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, viewport: innerWidth, elements: [...document.querySelectorAll("body *")].filter(el => { const r = el.getBoundingClientRect(); return r.width && r.right > innerWidth + 1; }).slice(0,12).map(el=>({tag:el.tagName, class:el.getAttribute("class")})) }));
+      assert.ok(overflow.width <= overflow.viewport + 1, "Horizontal overflow at " + width + ": " + JSON.stringify(overflow));
     }
     await page.setViewportSize({width: 1440, height: 900});
     await page.locator(".zk-hero-actions").getByRole("link", {name: /get started/i}).click();

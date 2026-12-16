@@ -1,4 +1,4 @@
-import { onMount } from "@zaakiyjs/core";
+import { onMount, onCleanup } from "@zaakiyjs/core";
 import { signal } from "@zaakiyjs/signals";
 import { SignalExample } from "../examples/SignalExample";
 import { ConditionalExample } from "../examples/ConditionalExample";
@@ -60,7 +60,7 @@ export function PlaygroundPage() {
       observer.observe(preview, {subtree: true, attributes: true, childList: true, characterData: true});
     }
     void load("signals");
-    return () => { disposed = true; controller?.abort(); observer?.disconnect(); };
+    onCleanup(() => { disposed = true; controller?.abort(); observer?.disconnect(); });
   });
 
   return (
@@ -89,7 +89,9 @@ export function PlaygroundPage() {
             <p role="status">{status.value}</p>
             <p>Standalone emitted JavaScript (gzip, not a full bundled application): {gzipBytes.value} bytes</p>
             <pre class="zk-resource-code" tabIndex={0}><code>{code.value}</code></pre>
-            <a class="zk-btn zk-btn--secondary" href={"/playground-data/" + example.value + ".tsx"} download={true}>Download example</a>
+            <div hidden={example.value !== "signals"}><a class="zk-btn zk-btn--secondary" href="/playground-data/signals.tsx" download={true}>Download example</a></div>
+            <div hidden={example.value !== "conditional"}><a class="zk-btn zk-btn--secondary" href="/playground-data/conditional.tsx" download={true}>Download example</a></div>
+            <div hidden={example.value !== "keyed"}><a class="zk-btn zk-btn--secondary" href="/playground-data/keyed.tsx" download={true}>Download example</a></div>
           </div>
           <div class="zk-resource-card">
             <h2>Live native DOM preview</h2>

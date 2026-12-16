@@ -1,4 +1,4 @@
-import { onMount } from "@zaakiyjs/core";
+import { onMount, onCleanup } from "@zaakiyjs/core";
 import { computed, effect, signal } from "@zaakiyjs/signals";
 import { PIPELINE_STAGES } from "../data/site-content";
 import { pulseElement } from "../motion/reveal";
@@ -66,10 +66,10 @@ export function ArchitectureSection() {
       }
     }, 2800);
 
-    return () => {
+    onCleanup(() => {
       stopHighlight.dispose();
       window.clearInterval(timer);
-    };
+    });
   });
 
   return (

@@ -1,4 +1,4 @@
-import { onMount, type ReadonlySignal } from "@zaakiyjs/core";
+import { onMount, onCleanup, type ReadonlySignal } from "@zaakiyjs/core";
 import { signal } from "@zaakiyjs/signals";
 import { animateElement } from "@zaakiyjs/motion";
 import { BrandLogoDark } from "./BrandLogo";
@@ -60,9 +60,9 @@ export function Navbar(props: NavbarProps) {
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => {
+    onCleanup(() => {
       window.removeEventListener("keydown", onKeyDown);
-    };
+    });
   });
 
   return (
