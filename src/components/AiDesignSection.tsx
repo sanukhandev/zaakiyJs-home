@@ -93,12 +93,10 @@ export function AiDesignSection() {
           </div>
           <a
             class="zk-btn zk-btn--accent"
-            href="https://github.com/sanukhandev/zaakiyjs/tree/main/plugins/antigravity"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/plugins/antigravity/"
           >
             <IconGitHub />
-            <span>Follow Plugin on GitHub</span>
+            <span>Explore Antigravity</span>
           </a>
         </div>
       </div>

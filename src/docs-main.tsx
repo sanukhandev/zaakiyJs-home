@@ -25,6 +25,7 @@ function DocsApp() {
 
 const target = document.getElementById("app");
 if (!target) throw new Error("Missing #app mount container");
+target.replaceChildren();
 mount(() => <DocsApp />, target);
 if (window.location.hash.length > 1) {
   requestAnimationFrame(() => {

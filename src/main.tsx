@@ -12,6 +12,7 @@ const hash = window.location.hash;
 if (hash === "#docs" || hash.startsWith("#doc-")) {
   window.location.replace("/docs/" + (hash === "#docs" ? "" : hash));
 } else {
+  target.replaceChildren();
   mount(() => <App />, target);
   if (hash.length > 1) {
     requestAnimationFrame(() => {

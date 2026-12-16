@@ -2745,3 +2745,28 @@ samp {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Resource pages and appearance controls. */
+.zk-resource-card { background: var(--zk-surface); border: 1px solid var(--zk-border-subtle); border-radius: 20px; padding: clamp(1rem, 3vw, 2rem); margin-block: 1rem; min-width: 0; overflow-wrap: anywhere; }
+.zk-resource-card h2 { margin-bottom: .75rem; font-size: var(--zk-text-h3); }
+.zk-resource-card a, .zk-bench-meta a { text-decoration: underline; text-underline-offset: 3px; }
+.zk-resource-controls { display:flex; flex-wrap:wrap; gap:.5rem; margin-block:1rem; }
+.zk-resource-controls button, .zk-play-demo button, .zk-theme-toggle { background:var(--zk-bg); color:var(--zk-ink); border:1px solid var(--zk-border); border-radius:12px; padding:.65rem .9rem; font:inherit; cursor:pointer; }
+.zk-resource-controls button[aria-pressed="true"], .zk-theme-toggle[aria-pressed="true"] { background:#B9FF66; color:#191A23; border-color:#191A23; }
+.zk-play-demo button { margin:.25rem; }
+.zk-resource-code { background:#0d1117; color:#f3f4f6; padding:1rem; border-radius:12px; overflow:auto; max-height:36rem; white-space:pre; }
+.zk-resource-card table { width:100%; overflow-wrap:anywhere; }
+#doc-chapter-filter { width:100%; background:var(--zk-bg); color:var(--zk-ink); border:1px solid var(--zk-border-subtle); border-radius:8px; padding:.6rem; margin:.5rem 0 1rem; }
+[hidden] { display:none !important; }
+@media (min-width:1080px) and (max-width:1399px) { .zk-nav-links { gap:.65rem; } .zk-nav-cta { display:none; } }
+@media (min-width:1080px) { .zk-mobile-drawer { display:none; } }
+:root[data-appearance="dark"] { color-scheme:dark; --zk-bg:#111218; --zk-surface:#20212b; --zk-ink:#f9fafb; --zk-muted:#d1d5db; --zk-border:#647083; --zk-border-subtle:#434653; --zk-focus:#93c5fd; --zk-shadow-hard:0 5px 0 #434653; --zk-shadow-hard-sm:0 3px 0 #434653; }
+:root[data-appearance="dark"] .zk-brand-hl,
+:root[data-appearance="dark"] .zk-chip-mark,
+:root[data-appearance="dark"] .zk-hero-mark,
+:root[data-appearance="dark"] .zk-btn--accent,
+:root[data-appearance="dark"] .zk-btn--primary:hover,
+:root[data-appearance="dark"] .zk-btn--secondary:hover { color:#191A23; }
+:root[data-appearance="dark"] .zk-header { background:var(--zk-bg); }
+:root[data-appearance="dark"] .zk-btn--secondary { border-color:var(--zk-border); }
+:root[data-appearance="dark"] .zk-resource-card .zk-doc-table { color:var(--zk-ink); }

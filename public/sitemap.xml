@@ -2,4 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://zaakiy-js-home.vercel.app/</loc></url>
   <url><loc>https://zaakiy-js-home.vercel.app/docs/</loc></url>
+  <url><loc>https://zaakiy-js-home.vercel.app/playground/</loc></url>
+  <url><loc>https://zaakiy-js-home.vercel.app/benchmarks/</loc></url>
+  <url><loc>https://zaakiy-js-home.vercel.app/plugins/antigravity/</loc></url>
+  <url><loc>https://zaakiy-js-home.vercel.app/roadmap/</loc></url>
+  <url><loc>https://zaakiy-js-home.vercel.app/changelog/</loc></url>
+  <url><loc>https://zaakiy-js-home.vercel.app/examples/</loc></url>
 </urlset>

@@ -79,6 +79,9 @@ export function FinalCtaAndFooter(props: FinalCtaAndFooterProps) {
                 <nav class="zk-footer-col" aria-label="Framework links">
                   <span class="zk-footer-col-title">Framework</span>
                   <ul class="zk-footer-links">
+                    <li><a href="/playground/">Playground</a></li>
+                    <li><a href="/benchmarks/">Benchmarks</a></li>
+                    <li><a href="/examples/">Examples</a></li>
                     <li>
                       <a
                         href="/docs/"

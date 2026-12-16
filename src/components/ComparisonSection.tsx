@@ -90,6 +90,7 @@ export function ComparisonSection() {
               </p>
               <p class="zk-bench-meta">Review the <a href="https://github.com/sanukhandev/zaakiyjs/tree/main/benchmarks/h4-hydration">benchmark methodology and reproduction scripts</a>. These historical results are not a measurement of this homepage; the WebKit React result is a fixture-specific outlier that requires raw sample review.</p>
             </div>
+            <p class="zk-bench-meta"><a href="/benchmarks/">Explore the full benchmark dashboard</a></p>
             <div class="zk-bench-grid">
               <div class="zk-bench-stat">
                 <span class="zk-bench-browser">Chromium p95</span>

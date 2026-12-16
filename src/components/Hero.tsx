@@ -64,7 +64,7 @@ export function Hero(props: HeroProps) {
             </div>
 
             <p>Beta quick start — use after the version is publicly available. See the installation guide for source builds.</p>
-            <a class="zk-nav-link" href="#developer-experience">Try the live signal demo →</a>
+            <a class="zk-nav-link" href="/playground/">Try the compiler playground →</a>
             <div class="zk-hero-cli" aria-label="Quick start CLI command">
               <span class="zk-hero-cli-prompt" aria-hidden="true">$</span>
               <code class="zk-hero-cli-cmd">{CLI_CMD}</code>

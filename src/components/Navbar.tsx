@@ -2,6 +2,7 @@ import { onMount, type ReadonlySignal } from "@zaakiyjs/core";
 import { signal } from "@zaakiyjs/signals";
 import { animateElement } from "@zaakiyjs/motion";
 import { BrandLogoDark } from "./BrandLogo";
+import { ThemeToggle } from "./ThemeToggle";
 import { IconRocket } from "./Icons";
 
 export interface NavbarProps {
@@ -37,6 +38,7 @@ export function Navbar(props: NavbarProps) {
   };
 
   const handleHomeAnchor = (event: MouseEvent, anchor?: string) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
     closeMenu();
     props.onGoHome(anchor);
@@ -143,6 +145,7 @@ export function Navbar(props: NavbarProps) {
                 GitHub
               </a>
             </li>
+            <li><a class="zk-nav-link" href="/playground/">Playground</a></li>
           </ul>
 
           <a
@@ -154,6 +157,7 @@ export function Navbar(props: NavbarProps) {
             <span>Get Started</span>
           </a>
 
+          <ThemeToggle />
           <button
             id="mobile-menu-trigger"
             type="button"
@@ -247,6 +251,8 @@ export function Navbar(props: NavbarProps) {
                 GitHub
               </a>
             </li>
+            <li><a class="zk-mobile-nav-link" href="/playground/">Playground</a></li>
+            <li><a class="zk-mobile-nav-link" href="/benchmarks/">Benchmarks</a></li>
           </ul>
           <a
             class="zk-btn zk-btn--primary"
