@@ -8,4 +8,14 @@ if (!target) {
   throw new Error("Missing #app mount container");
 }
 
-mount(() => <App />, target);
+const hash = window.location.hash;
+if (hash === "#docs" || hash.startsWith("#doc-")) {
+  window.location.replace("/docs/" + (hash === "#docs" ? "" : hash));
+} else {
+  mount(() => <App />, target);
+  if (hash.length > 1) {
+    requestAnimationFrame(() => {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+    });
+  }
+}

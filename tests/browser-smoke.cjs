@@ -1,0 +1,75 @@
+const assert = require("node:assert/strict");
+const { createServer } = require("node:http");
+const { readFile, stat } = require("node:fs/promises");
+const path = require("node:path");
+const playwright = require("playwright");
+const { AxeBuilder } = require("@axe-core/playwright");
+
+const root = path.resolve("dist");
+const types = { ".html":"text/html; charset=utf-8", ".js":"text/javascript; charset=utf-8", ".css":"text/css; charset=utf-8", ".svg":"image/svg+xml", ".json":"application/json", ".xml":"application/xml", ".txt":"text/plain" };
+const server = createServer(async (req, res) => {
+  try {
+    const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+    let file = path.resolve(root, "." + pathname);
+    if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
+    try { if ((await stat(file)).isDirectory()) file = path.join(file,"index.html"); }
+    catch { if (pathname === "/docs") file = path.join(root,"index.html"); }
+    const data = await readFile(file);
+    res.writeHead(200, {"Content-Type": types[path.extname(file)] || "application/octet-stream"}).end(data);
+  } catch { res.writeHead(404).end("Not found"); }
+});
+
+(async () => {
+  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+  let browser;
+  try {
+    const origin = "http://127.0.0.1:" + server.address().port;
+    const name = process.env.BROWSER || "chromium";
+    assert.ok(["chromium","firefox","webkit"].includes(name));
+    browser = await playwright[name].launch();
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+    // Fonts are external in the existing site. Tests exercise fallback fonts deterministically.
+    await page.route(/https:\/\/fonts\.(googleapis|gstatic)\.com\//, route => route.abort());
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(origin + "/");
+    await page.locator("#hero-heading").waitFor();
+    assert.equal(await page.locator("h1:visible").count(), 1);
+    assert.equal(await page.locator(".zk-docs-title").count(),0,"Docs must not mount on homepage");
+    await page.locator("#pipeline-tab-0").focus();
+    await page.keyboard.press("ArrowRight");
+    assert.equal(await page.locator("#pipeline-tab-1").getAttribute("aria-selected"),"true");
+    const counter = page.locator("#live-signal-value");
+    await counter.scrollIntoViewIfNeeded();
+    const before = await counter.textContent();
+    await page.getByRole("button", { name: /increment/i }).first().click();
+    assert.notEqual(await counter.textContent(), before, "Counter must update");
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({width, height: 900});
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Horizontal overflow at " + width);
+    }
+    await page.setViewportSize({width: 1440, height: 900});
+    await page.locator(".zk-hero-actions").getByRole("link", {name: /get started/i}).click();
+    await page.locator(".zk-docs-title").waitFor();
+    assert.equal(new URL(page.url()).pathname, "/docs/");
+    assert.equal(await page.locator("#hero-heading").count(),0,"Homepage must not mount in docs");
+    await page.locator("#doc-chapter-filter").fill("signals");
+    assert.equal(await page.locator("#docs-chapter-list li:visible").count(),1);
+    await page.locator("#doc-chapter-filter").fill("");
+    assert.equal(await page.locator("h1:visible").count(), 1);
+    await page.locator('a[href="#doc-signals"]').click();
+    await page.locator("#doc-signals").waitFor();
+    assert.equal(new URL(page.url()).hash, "#doc-signals");
+    await page.getByRole("button", {name: /back to homepage/i}).click();
+    await page.locator("#hero-heading").waitFor();
+    assert.deepEqual(errors, [], "Uncaught browser errors");
+    // Report known accessibility issues without claiming a passing WCAG audit.
+    const results = await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();
+    console.log(JSON.stringify({browser:name, accessibilityViolations:results.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length}))},null,2));
+    assert.equal(results.violations.filter(v=>v.impact==="critical").length,0,"Critical accessibility violations");
+    console.log("Browser smoke passed:", name);
+  } finally {
+    await browser?.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });

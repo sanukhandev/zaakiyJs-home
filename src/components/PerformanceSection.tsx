@@ -13,7 +13,8 @@ export function PerformanceSection() {
           </p>
         </div>
 
-        <div class="zk-cert-strip" data-reveal="true" aria-label="Main integration certificate summary">
+        <p class="zk-section-lead">Historical framework certification snapshot; not a live homepage measurement. See the <a href="https://github.com/sanukhandev/zaakiyjs/tree/main/benchmarks/h4-hydration">benchmark evidence contract</a> for methodology and scope.</p>
+        <div class="zk-cert-strip" data-reveal="true" aria-label="Historical integration certificate summary">
           <div class="zk-cert-item">
             <span class="zk-cert-num">24</span>
             <span class="zk-cert-label">Validated internal packages (184 matching build hashes)</span>

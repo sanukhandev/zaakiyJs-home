@@ -71,7 +71,7 @@ export function CommunitySection(props: CommunitySectionProps) {
 
           <a
             class="zk-community-card"
-            href="#docs"
+            href="/docs/"
             onClick={(e) => {
               e.preventDefault();
               props.onOpenDocs();

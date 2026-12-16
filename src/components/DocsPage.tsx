@@ -1,3 +1,4 @@
+import { signal } from "@zaakiyjs/signals";
 import {
   DOC_BRAND_THEME_SNIPPET,
   DOC_CLI_GEN_SNIPPET,
@@ -19,7 +20,17 @@ export interface DocsPageProps {
   readonly onBackHome: () => void;
 }
 
+function matchesChapter(title: string, query: string): boolean {
+  return title.toLowerCase().includes(query.trim().toLowerCase());
+}
+
 export function DocsPage(props: DocsPageProps) {
+  const chapterQuery = signal("");
+  const filterChapters = (event: InputEvent) => {
+    if (event.currentTarget instanceof HTMLInputElement) {
+      chapterQuery.value = event.currentTarget.value;
+    }
+  };
   return (
     <div class="zk-docs-page">
       <div class="zk-container">
@@ -62,20 +73,23 @@ export function DocsPage(props: DocsPageProps) {
           {/* Left Sticky Sidebar Navigation */}
           <aside class="zk-docs-sidebar" aria-label="Documentation chapters">
             <nav class="zk-docs-toc">
-              <span class="zk-docs-toc-label">Complete Guide (12 Chapters)</span>
-              <ul class="zk-docs-toc-list">
-                <li><a href="#doc-overview">1. Overview</a></li>
-                <li><a href="#doc-quickstart">2. Installation, Config & CLI</a></li>
-                <li><a href="#doc-compiler">3. How It Works: Compiler & IR</a></li>
-                <li><a href="#doc-signals">4. Signals, Ownership & Stores</a></li>
-                <li><a href="#doc-mvvm-router">5. SOLID/MVVM & Routing</a></li>
-                <li><a href="#doc-forms">6. Forms & Validation</a></li>
-                <li><a href="#doc-http-async">7. HTTP & Abortable Async</a></li>
-                <li><a href="#doc-auth-security">8. Auth, Proxy & Security</a></li>
-                <li><a href="#doc-theming-branding">9. Theming, Config & Branding</a></li>
-                <li><a href="#doc-motion-a11y">10. Native Motion & A11y</a></li>
-                <li><a href="#doc-ssr-seo">11. SSR, Hydration & SEO</a></li>
-                <li><a href="#doc-benchmarks">12. Benchmarks, Roadmap & Issues</a></li>
+              <span class="zk-docs-toc-label">Complete Guide (13 Chapters)</span>
+              <label for="doc-chapter-filter">Find a chapter</label>
+              <input id="doc-chapter-filter" type="search" placeholder="Search chapter titles" aria-controls="docs-chapter-list" onInput={filterChapters} />
+              <ul id="docs-chapter-list" class="zk-docs-toc-list">
+                <li hidden={!matchesChapter("1. Overview", chapterQuery.value)}><a href="#doc-overview">1. Overview</a></li>
+                <li hidden={!matchesChapter("2. Installation, Config & CLI", chapterQuery.value)}><a href="#doc-quickstart">2. Installation, Config & CLI</a></li>
+                <li hidden={!matchesChapter("3. How It Works: Compiler & IR", chapterQuery.value)}><a href="#doc-compiler">3. How It Works: Compiler & IR</a></li>
+                <li hidden={!matchesChapter("4. Signals, Ownership & Stores", chapterQuery.value)}><a href="#doc-signals">4. Signals, Ownership & Stores</a></li>
+                <li hidden={!matchesChapter("5. SOLID/MVVM & Routing", chapterQuery.value)}><a href="#doc-mvvm-router">5. SOLID/MVVM & Routing</a></li>
+                <li hidden={!matchesChapter("6. Forms & Validation", chapterQuery.value)}><a href="#doc-forms">6. Forms & Validation</a></li>
+                <li hidden={!matchesChapter("7. HTTP & Abortable Async", chapterQuery.value)}><a href="#doc-http-async">7. HTTP & Abortable Async</a></li>
+                <li hidden={!matchesChapter("8. Auth, Proxy & Security", chapterQuery.value)}><a href="#doc-auth-security">8. Auth, Proxy & Security</a></li>
+                <li hidden={!matchesChapter("9. Theming, Config & Branding", chapterQuery.value)}><a href="#doc-theming-branding">9. Theming, Config & Branding</a></li>
+                <li hidden={!matchesChapter("10. Native Motion & A11y", chapterQuery.value)}><a href="#doc-motion-a11y">10. Native Motion & A11y</a></li>
+                <li hidden={!matchesChapter("11. SSR, Hydration & SEO", chapterQuery.value)}><a href="#doc-ssr-seo">11. SSR, Hydration & SEO</a></li>
+                <li hidden={!matchesChapter("12. Benchmarks, Roadmap & Issues", chapterQuery.value)}><a href="#doc-benchmarks">12. Benchmarks, Roadmap & Issues</a></li>
+                <li hidden={!matchesChapter("13. Package Ecosystem", chapterQuery.value)}><a href="#doc-ecosystem">13. Package Ecosystem</a></li>
               </ul>
 
               <div class="zk-docs-sidebar-cta">
@@ -181,14 +195,13 @@ export function DocsPage(props: DocsPageProps) {
                 <code>--dry-run</code>.
               </p>
 
-              <h3>Quick start with npm & ZaakiyJS CLI</h3>
+              <h3>Quick start after beta publication</h3>
               <CodeCanvas file="terminal — bash" lang="CLI" code={DOC_NPM_INSTALL_SNIPPET} />
 
               <p class="zk-doc-note">
-                <strong>Release note:</strong> Public npm publication is currently pending
-                registry verification (packages are staged at <code>0.0.0-stage</code>). Until
-                the public beta release is published, use the workspace checkout flow below to
-                scaffold and build from source.
+                <strong>Release note:</strong> These commands target the planned <code>0.1.0-beta.0</code> release.
+                Check the public npm registry before installing. If the version is unavailable,
+                use the workspace checkout flow below to scaffold and build from source.
               </p>
 
               <h3>Workspace setup (pre-release source checkout)</h3>
@@ -540,6 +553,23 @@ export function DocsPage(props: DocsPageProps) {
                   </button>
                 </div>
               </div>
+            </section>
+
+            <section id="doc-ecosystem" class="zk-doc-section" aria-labelledby="doc-ecosystem-h">
+              <h2 id="doc-ecosystem-h">13. Package Ecosystem</h2>
+              <p>ZaakiyJS packages are independently importable. The following inventory describes repository modules, not guaranteed public npm availability.</p>
+              <ul>
+                <li><strong>Reactive foundation:</strong> core, signals, dom, store.</li>
+                <li><strong>Build tooling:</strong> compiler, compat, vite-plugin, cli.</li>
+                <li><strong>Application architecture:</strong> router, http, async, proxy.</li>
+                <li><strong>Design:</strong> styles, ui, ui-primitives, motion.</li>
+                <li><strong>Rendering and content:</strong> ssr, seo, image, templates.</li>
+                <li><strong>Application features:</strong> forms, analytics, ads, consent.</li>
+              </ul>
+              <p><a href="https://github.com/sanukhandev/zaakiyjs/tree/main/packages">Browse package source and contracts</a>.</p>
+              <p><a href="https://github.com/sanukhandev/zaakiyjs/releases">Review framework releases</a> before selecting a version.</p>
+              <h3>Optional design intelligence</h3>
+              <p>Antigravity is a separate developer plugin, not a browser runtime dependency. Requires Node 22 or later and the installed Antigravity CLI. Follow the <a href="https://github.com/sanukhandev/zaakiyjs/tree/main/plugins/antigravity">plugin guide</a> for its separately gated installation and release.</p>
             </section>
           </div>
         </div>
