@@ -1,14 +1,15 @@
 const p = (name: string) => ["@zaakiyjs", name].join("/");
 
 export const DOC_NPM_INSTALL_SNIPPET = `# 1. Scaffold a new ZaakiyJS app with the CLI (Minimal | Standard | Enterprise)
-npx ${p("cli")}@latest start --project my-app
+npm view ${p("cli")}@0.1.0-beta.0 version
+npx ${p("cli")}@0.1.0-beta.0 start --project my-app
 cd my-app
 npm install
 npm run dev
 
 # Or install core packages into an existing TypeScript + Vite project
-npm install ${p("core")} ${p("signals")} ${p("dom")} ${p("motion")}
-npm install -D ${p("vite-plugin")} ${p("styles")} ${p("compiler")} typescript vite`;
+npm install --save-exact ${p("core")}@0.1.0-beta.0 ${p("signals")}@0.1.0-beta.0 ${p("dom")}@0.1.0-beta.0 ${p("motion")}@0.1.0-beta.0
+npm install -D --save-exact ${p("vite-plugin")}@0.1.0-beta.0 ${p("styles")}@0.1.0-beta.0 ${p("compiler")}@0.1.0-beta.0 typescript@5.9.3 vite@6.4.5`;
 
 export const DOC_WORKSPACE_SNIPPET = `# Workspace / pre-release source checkout (Node 22, pnpm 10.20.0)
 pnpm install --frozen-lockfile

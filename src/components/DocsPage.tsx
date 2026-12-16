@@ -62,7 +62,7 @@ export function DocsPage(props: DocsPageProps) {
           {/* Left Sticky Sidebar Navigation */}
           <aside class="zk-docs-sidebar" aria-label="Documentation chapters">
             <nav class="zk-docs-toc">
-              <span class="zk-docs-toc-label">Complete Guide (12 Chapters)</span>
+              <span class="zk-docs-toc-label">Complete Guide (13 Chapters)</span>
               <ul class="zk-docs-toc-list">
                 <li><a href="#doc-overview">1. Overview</a></li>
                 <li><a href="#doc-quickstart">2. Installation, Config & CLI</a></li>
@@ -76,6 +76,7 @@ export function DocsPage(props: DocsPageProps) {
                 <li><a href="#doc-motion-a11y">10. Native Motion & A11y</a></li>
                 <li><a href="#doc-ssr-seo">11. SSR, Hydration & SEO</a></li>
                 <li><a href="#doc-benchmarks">12. Benchmarks, Roadmap & Issues</a></li>
+                <li><a href="#doc-ecosystem">13. Package Ecosystem</a></li>
               </ul>
 
               <div class="zk-docs-sidebar-cta">
@@ -181,14 +182,13 @@ export function DocsPage(props: DocsPageProps) {
                 <code>--dry-run</code>.
               </p>
 
-              <h3>Quick start with npm & ZaakiyJS CLI</h3>
+              <h3>Quick start after beta publication</h3>
               <CodeCanvas file="terminal — bash" lang="CLI" code={DOC_NPM_INSTALL_SNIPPET} />
 
               <p class="zk-doc-note">
-                <strong>Release note:</strong> Public npm publication is currently pending
-                registry verification (packages are staged at <code>0.0.0-stage</code>). Until
-                the public beta release is published, use the workspace checkout flow below to
-                scaffold and build from source.
+                <strong>Release note:</strong> These commands target the planned <code>0.1.0-beta.0</code> release.
+                Check the public npm registry before installing. If the version is unavailable,
+                use the workspace checkout flow below to scaffold and build from source.
               </p>
 
               <h3>Workspace setup (pre-release source checkout)</h3>
@@ -540,6 +540,23 @@ export function DocsPage(props: DocsPageProps) {
                   </button>
                 </div>
               </div>
+            </section>
+
+            <section id="doc-ecosystem" class="zk-doc-section" aria-labelledby="doc-ecosystem-h">
+              <h2 id="doc-ecosystem-h">13. Package Ecosystem</h2>
+              <p>ZaakiyJS packages are independently importable. The following inventory describes repository modules, not guaranteed public npm availability.</p>
+              <ul>
+                <li><strong>Reactive foundation:</strong> core, signals, dom, store.</li>
+                <li><strong>Build tooling:</strong> compiler, compat, vite-plugin, cli.</li>
+                <li><strong>Application architecture:</strong> router, http, async, proxy.</li>
+                <li><strong>Design:</strong> styles, ui, ui-primitives, motion.</li>
+                <li><strong>Rendering and content:</strong> ssr, seo, image, templates.</li>
+                <li><strong>Application features:</strong> forms, analytics, ads, consent.</li>
+              </ul>
+              <p><a href="https://github.com/sanukhandev/zaakiyjs/tree/main/packages">Browse package source and contracts</a>.</p>
+              <p><a href="https://github.com/sanukhandev/zaakiyjs/releases">Review framework releases</a> before selecting a version.</p>
+              <h3>Optional design intelligence</h3>
+              <p>Antigravity is a separate developer plugin, not a browser runtime dependency. Requires Node 22 or later and the installed Antigravity CLI. Follow the <a href="https://github.com/sanukhandev/zaakiyjs/tree/main/plugins/antigravity">plugin guide</a> for its separately gated installation and release.</p>
             </section>
           </div>
         </div>

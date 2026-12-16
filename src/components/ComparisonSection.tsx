@@ -88,6 +88,7 @@ export function ComparisonSection() {
                 Angular 21.2.26). Measures fixture hydration only — not general framework
                 superiority.
               </p>
+              <p class="zk-bench-meta">Review the <a href="https://github.com/sanukhandev/zaakiyjs/tree/main/benchmarks/h4-hydration">benchmark methodology and reproduction scripts</a>. These historical results are not a measurement of this homepage; the WebKit React result is a fixture-specific outlier that requires raw sample review.</p>
             </div>
             <div class="zk-bench-grid">
               <div class="zk-bench-stat">

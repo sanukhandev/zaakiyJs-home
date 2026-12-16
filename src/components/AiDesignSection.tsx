@@ -65,7 +65,7 @@ export function AiDesignSection() {
             <h3>Accessibility validation</h3>
             <p>
               Validates opaque sRGB color pairs against WCAG 2.2 AA/AAA contrast ratios and
-              checks keyboard, focus and landmark semantics.
+              provides advisory guidance for keyboard, focus and landmark semantics. Automated browser and screen-reader testing remain separate.
             </p>
           </article>
 
@@ -86,14 +86,14 @@ export function AiDesignSection() {
             </h3>
             <p class="zk-banner-copy">
               The ZaakiyJS Design Intelligence plugin for Antigravity is currently available
-              in the project repository (public npm release coming soon). All design tools
+              in the project repository. Verify public npm availability before installation. All design tools
               run strictly in the developer environment and are never bundled into browser
               output.
             </p>
           </div>
           <a
             class="zk-btn zk-btn--accent"
-            href="https://github.com/sanukhandev/zaakiyjs"
+            href="https://github.com/sanukhandev/zaakiyjs/tree/main/plugins/antigravity"
             target="_blank"
             rel="noopener noreferrer"
           >
