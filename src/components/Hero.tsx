@@ -1,3 +1,4 @@
+import { onMount } from "@zaakiyjs/core";
 import { signal } from "@zaakiyjs/signals";
 import { HeroIllustration } from "./Illustrations";
 import { IconGitHub, IconRocket } from "./Icons";
@@ -9,16 +10,21 @@ export interface HeroProps {
 }
 
 export function Hero(props: HeroProps) {
-  const copied = signal(false);
+  const copyState = signal<"idle" | "copying" | "copied" | "failed">("idle");
+  let disposed = false;
+  onMount(() => {
+    return () => { disposed = true; };
+  });
 
-  const copyCommand = () => {
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      void navigator.clipboard.writeText(CLI_CMD);
+  const copyCommand = async () => {
+    copyState.value = "copying";
+    try {
+      if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(CLI_CMD);
+      if (!disposed) copyState.value = "copied";
+    } catch {
+      if (!disposed) copyState.value = "failed";
     }
-    copied.value = true;
-    setTimeout(() => {
-      copied.value = false;
-    }, 1800);
   };
 
   return (
@@ -70,11 +76,16 @@ export function Hero(props: HeroProps) {
                 type="button"
                 class="zk-hero-cli-copy"
                 onClick={copyCommand}
+                disabled={copyState.value === "copying"}
                 aria-label="Copy ZaakiyJS CLI command"
               >
-                {copied.value ? "Copied!" : "Copy"}
+                {copyState.value === "copied" ? "Copied!" : copyState.value === "copying" ? "Copying…" : "Copy"}
               </button>
             </div>
+
+            <p role="status" aria-live="polite">
+              {copyState.value === "failed" ? "Could not access clipboard. Select and copy the command manually." : copyState.value === "copied" ? "Command copied to clipboard." : ""}
+            </p>
 
             <div class="zk-hero-strip" aria-label="Core framework attributes">
               <span class="zk-pill-label">

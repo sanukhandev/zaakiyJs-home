@@ -69,6 +69,18 @@ export function DeveloperExperienceSection() {
     codeTab.value === "source" ? SOURCE_CODE : COMPILED_CODE
   );
 
+  const onTabKey = (event: KeyboardEvent) => {
+    let next = codeTab.value;
+    if (event.key === "Home") next = "source";
+    else if (event.key === "End") next = "compiled";
+    else if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      next = next === "source" ? "compiled" : "source";
+    } else return;
+    event.preventDefault();
+    codeTab.value = next;
+    document.getElementById("dx-tab-" + next)?.focus();
+  };
+
   const bump = (direction: number) => {
     count.value = Math.max(0, count.value + direction * step.value);
     updates.value += 1;
@@ -123,6 +135,10 @@ export function DeveloperExperienceSection() {
                 <button
                   type="button"
                   role="tab"
+                  id="dx-tab-source"
+                  aria-controls="dx-code-panel"
+                  tabindex={codeTab.value === "source" ? 0 : -1}
+                  onKeyDown={onTabKey}
                   aria-selected={codeTab.value === "source" ? "true" : "false"}
                   class={
                     codeTab.value === "source"
@@ -138,6 +154,10 @@ export function DeveloperExperienceSection() {
                 <button
                   type="button"
                   role="tab"
+                  id="dx-tab-compiled"
+                  aria-controls="dx-code-panel"
+                  tabindex={codeTab.value === "compiled" ? 0 : -1}
+                  onKeyDown={onTabKey}
                   aria-selected={codeTab.value === "compiled" ? "true" : "false"}
                   class={
                     codeTab.value === "compiled"
@@ -157,7 +177,7 @@ export function DeveloperExperienceSection() {
               </span>
             </div>
 
-            <pre class="zk-code-pre">
+            <pre id="dx-code-panel" class="zk-code-pre" role="tabpanel" aria-labelledby={"dx-tab-" + codeTab.value} tabindex={0}>
               <code id="dx-playground-code">{SOURCE_CODE}</code>
             </pre>
           </div>
