@@ -45,10 +45,20 @@ const server = createServer(async (req, res) => {
     const before = await counter.textContent();
     await page.locator("#developer-experience").getByRole("button", { name: /increment/i }).first().click();
     assert.notEqual(await counter.textContent(), before, "Counter must update");
+    let previousBodySize = 0;
     for (const width of [320, 390, 768, 1080, 1440, 1920, 2560]) {
       await page.setViewportSize({width, height: 900});
       const overflow = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, viewport: innerWidth, elements: [...document.querySelectorAll("body *")].filter(el => { const r = el.getBoundingClientRect(); if (!r.width || r.right <= innerWidth + 1) return false; for (let p=el.parentElement; p && p!==document.body; p=p.parentElement) { if (/^(auto|scroll|hidden|clip)$/.test(getComputedStyle(p).overflowX) && p.getBoundingClientRect().right <= innerWidth + 1) return false; } return true; }).map(el=>({tag:el.tagName, class:el.getAttribute("class"), right:Math.round(el.getBoundingClientRect().right), width:Math.round(el.getBoundingClientRect().width)})).sort((a,b)=>b.right-a.right).slice(0,20) }));
       assert.ok(overflow.width <= overflow.viewport + 1, "Horizontal overflow at " + width + ": " + JSON.stringify(overflow));
+      const type = await page.evaluate(() => {
+        const body = getComputedStyle(document.body);
+        const card = getComputedStyle(document.querySelector(".zk-feature-desc"));
+        const hero = getComputedStyle(document.querySelector("#hero-heading"));
+        return { body: parseFloat(body.fontSize), bodyLine: parseFloat(body.lineHeight), card: parseFloat(card.fontSize), hero: parseFloat(hero.fontSize) };
+      });
+      assert.ok(type.body >= 16 && type.card >= 16 && type.bodyLine / type.body >= 1.6, "Readable body and card typography at " + width);
+      assert.ok(type.body >= previousBodySize && type.body <= 18.1 && type.hero <= 56.1, "Bounded fluid typography at " + width);
+      previousBodySize = type.body;
     }
     const navShell = await page.locator(".zk-header > .zk-container").boundingBox();
     assert.ok(navShell && navShell.width >= 2559 && Math.abs(navShell.x) <= 1, "Navbar must span the full desktop viewport");
@@ -70,12 +80,19 @@ const server = createServer(async (req, res) => {
     assert.ok(docShell && docShell.width <= 1241, "Documentation shell must be capped");
     assert.ok(sidebar && sidebar.height <= 789, "Sticky chapter list must fit in the viewport");
     await page.setViewportSize({width: 390, height: 844});
+    const docType = await page.locator(".zk-doc-section p").first().evaluate(el => {
+      const style = getComputedStyle(el);
+      return { size: parseFloat(style.fontSize), line: parseFloat(style.lineHeight) };
+    });
+    assert.ok(docType.size >= 16 && docType.line / docType.size >= 1.7, "Mobile docs prose must remain readable");
     const mobileReader = await page.locator(".zk-docs-content").boundingBox();
     assert.ok(mobileReader && mobileReader.x >= 0 && mobileReader.x + mobileReader.width <= 391, "Documentation must fit mobile viewport");
     await page.setViewportSize({width: 1440, height: 900});
     const editor = page.locator(".zk-docs-content .zk-mac-code").first();
     await editor.scrollIntoViewIfNeeded();
     await editor.locator(".gh-line").first().waitFor();
+    const codeSize = await editor.locator("pre").evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+    assert.ok(codeSize >= 14, "Editor typography must remain readable");
     assert.equal(await editor.locator(".zk-code-dot").count(), 3, "macOS editor chrome");
     assert.ok(await editor.locator(".gh-line").count() > 1, "Code must have numbered lines");
     assert.equal(await editor.locator(".gh-ln").first().getAttribute("data-line"), "1");

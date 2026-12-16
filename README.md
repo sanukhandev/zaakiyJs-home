@@ -54,3 +54,7 @@ The homepage's seven informational sections are delivered as static HTML. Intera
 The shared site shell is centered at a maximum outer width of 1240px, with fluid gutters. Documentation limits its reading column to 800px and prose to 72ch, with a scrollable sticky desktop chapter sidebar and bounded mobile chapter list. Responsive smoke tests cover wide displays up to 2560px. Backgrounds can span the viewport; content is constrained.
 
 The documentation, playground and Antigravity installation panels use shared macOS-style editor chrome and GitHub Dark syntax colors. Documentation is highlighted lazily using safe DOM text nodes, with the original static source retained for exact copying and search. No new runtime dependency or code execution is introduced.
+
+### Responsive typography and visual rhythm
+
+Use rem-based fluid type tokens, a 16–18px body scale at default browser settings, 17–20px lead text, a bounded 34–56px hero scale (32px minimum on narrow phones), and 14–15px editor text. Content cards reflow to fewer columns rather than shrinking type. Shared section/grid/card spacing scales with viewport size. The navbar remains full width and the content and handbook retain their existing width caps. Browser checks verify minimum text size, line-height, bounded scaling, code readability, and overflow at 320–2560px. These are automated checks, not a comprehensive accessibility or visual audit.
