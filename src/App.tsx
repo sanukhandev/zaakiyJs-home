@@ -24,7 +24,7 @@ export function App() {
   return (
     <div>
       <Navbar activePage={activePage} onOpenDocs={openDocs} onGoHome={goHome} />
-      <main id="main-content" tabindex={-1}>
+      <main id="main-content" tabIndex={-1}>
         <Hero onOpenDocs={openDocs} />
         <AdvantageSection />
         <ComparisonSection />

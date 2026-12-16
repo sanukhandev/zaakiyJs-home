@@ -15,7 +15,7 @@ function DocsApp() {
   return (
     <div>
       <Navbar activePage={activePage} onOpenDocs={openDocs} onGoHome={goHome} />
-      <main id="main-content" tabindex={-1}>
+      <main id="main-content" tabIndex={-1}>
         <DocsPage onBackHome={goHome} />
       </main>
       <FinalCtaAndFooter onOpenDocs={openDocs} onGoHome={goHome} />
