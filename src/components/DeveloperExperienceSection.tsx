@@ -1,4 +1,4 @@
-import { onMount } from "@zaakiyjs/core";
+import { onMount, onCleanup } from "@zaakiyjs/core";
 import { computed, effect, signal } from "@zaakiyjs/signals";
 import { pulseElement } from "../motion/reveal";
 import { renderHighlightedCode } from "../utils/highlight";
@@ -69,6 +69,18 @@ export function DeveloperExperienceSection() {
     codeTab.value === "source" ? SOURCE_CODE : COMPILED_CODE
   );
 
+  const onTabKey = (event: KeyboardEvent) => {
+    let next = codeTab.value;
+    if (event.key === "Home") next = "source";
+    else if (event.key === "End") next = "compiled";
+    else if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      next = next === "source" ? "compiled" : "source";
+    } else return;
+    event.preventDefault();
+    codeTab.value = next;
+    document.getElementById("dx-tab-" + next)?.focus();
+  };
+
   const bump = (direction: number) => {
     count.value = Math.max(0, count.value + direction * step.value);
     updates.value += 1;
@@ -91,7 +103,7 @@ export function DeveloperExperienceSection() {
       const el = document.getElementById("dx-playground-code");
       renderHighlightedCode(el, activeCode.value, "TypeScript");
     });
-    return () => stop.dispose();
+    onCleanup(() => stop.dispose());
   });
 
   return (
@@ -104,7 +116,7 @@ export function DeveloperExperienceSection() {
           </h2>
           <p class="zk-section-lead">
             Write strict TypeScript and TSX you already know. ZaakiyJS compiles reactive
-            expressions into surgical native DOM bindings—inspect the emitted output and test
+            expressions into surgical native DOM bindings—inspect illustrative emitted output and test
             the live signal runtime side by side.
           </p>
         </div>
@@ -123,6 +135,10 @@ export function DeveloperExperienceSection() {
                 <button
                   type="button"
                   role="tab"
+                  id="dx-tab-source"
+                  aria-controls="dx-code-panel"
+                  tabIndex={codeTab.value === "source" ? 0 : -1}
+                  onKeyDown={onTabKey}
                   aria-selected={codeTab.value === "source" ? "true" : "false"}
                   class={
                     codeTab.value === "source"
@@ -138,6 +154,10 @@ export function DeveloperExperienceSection() {
                 <button
                   type="button"
                   role="tab"
+                  id="dx-tab-compiled"
+                  aria-controls="dx-code-panel"
+                  tabIndex={codeTab.value === "compiled" ? 0 : -1}
+                  onKeyDown={onTabKey}
                   aria-selected={codeTab.value === "compiled" ? "true" : "false"}
                   class={
                     codeTab.value === "compiled"
@@ -148,7 +168,7 @@ export function DeveloperExperienceSection() {
                     codeTab.value = "compiled";
                   }}
                 >
-                  Compiled Output.js
+                  Illustrative Output.js
                 </button>
               </div>
 
@@ -157,7 +177,7 @@ export function DeveloperExperienceSection() {
               </span>
             </div>
 
-            <pre class="zk-code-pre">
+            <pre id="dx-code-panel" class="zk-code-pre" role="tabpanel" aria-labelledby={"dx-tab-" + codeTab.value} tabIndex={0}>
               <code id="dx-playground-code">{SOURCE_CODE}</code>
             </pre>
           </div>
@@ -261,8 +281,8 @@ export function DeveloperExperienceSection() {
                 <strong>{updates.value}</strong>
               </div>
               <div class="zk-telemetry-cell">
-                <span>Parent re-mounts</span>
-                <strong>0</strong>
+                <span>Rendering model</span>
+                <strong>Native DOM</strong>
               </div>
             </div>
           </div>

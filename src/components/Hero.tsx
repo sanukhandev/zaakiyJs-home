@@ -1,24 +1,29 @@
+import { onCleanup } from "@zaakiyjs/core";
 import { signal } from "@zaakiyjs/signals";
 import { HeroIllustration } from "./Illustrations";
 import { IconGitHub, IconRocket } from "./Icons";
 
-const CLI_CMD = `npx ${["@zaakiyjs", "cli"].join("/")}@latest start --project my-app`;
+const CLI_CMD = `npx ${["@zaakiyjs", "cli"].join("/")}@0.1.0-beta.0 start --project my-app`;
 
 export interface HeroProps {
   readonly onOpenDocs: () => void;
 }
 
 export function Hero(props: HeroProps) {
-  const copied = signal(false);
+  const heroCount = signal(0);
+  const copyState = signal<"idle" | "copying" | "copied" | "failed">("idle");
+  let disposed = false;
+  onCleanup(() => { disposed = true; });
 
-  const copyCommand = () => {
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      void navigator.clipboard.writeText(CLI_CMD);
+  const copyCommand = async () => {
+    copyState.value = "copying";
+    try {
+      if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(CLI_CMD);
+      if (!disposed) copyState.value = "copied";
+    } catch {
+      if (!disposed) copyState.value = "failed";
     }
-    copied.value = true;
-    setTimeout(() => {
-      copied.value = false;
-    }, 1800);
   };
 
   return (
@@ -35,19 +40,13 @@ export function Hero(props: HeroProps) {
             <p class="zk-hero-desc">
               ZaakiyJS is an independent, compiler-first frontend framework designed to
               transform TypeScript and TSX into efficient, targeted native DOM updates.
-              Combining fine-grained reactivity, intelligent development tools and a modern
-              styling system, ZaakiyJS gives developers greater control over how their
-              applications are built and rendered.
+              Fine-grained signals update targeted DOM bindings. This website is itself built with ZaakiyJS, without a React or Vue runtime.
             </p>
 
             <div class="zk-hero-actions">
               <a
                 class="zk-btn zk-btn--primary"
-                href="#docs"
-                onClick={(e) => {
-                  e.preventDefault();
-                  props.onOpenDocs();
-                }}
+                href="/docs/"
               >
                 <IconRocket />
                 <span>Get Started</span>
@@ -63,6 +62,8 @@ export function Hero(props: HeroProps) {
               </a>
             </div>
 
+            <p>Beta quick start — use after the version is publicly available. See the installation guide for source builds.</p>
+            <a class="zk-nav-link" href="/playground/">Try the compiler playground →</a>
             <div class="zk-hero-cli" aria-label="Quick start CLI command">
               <span class="zk-hero-cli-prompt" aria-hidden="true">$</span>
               <code class="zk-hero-cli-cmd">{CLI_CMD}</code>
@@ -70,11 +71,16 @@ export function Hero(props: HeroProps) {
                 type="button"
                 class="zk-hero-cli-copy"
                 onClick={copyCommand}
+                disabled={copyState.value === "copying"}
                 aria-label="Copy ZaakiyJS CLI command"
               >
-                {copied.value ? "Copied!" : "Copy"}
+                {copyState.value === "copied" ? "Copied!" : copyState.value === "copying" ? "Copying…" : "Copy"}
               </button>
             </div>
+
+            <p role="status" aria-live="polite">
+              {copyState.value === "failed" ? "Could not access clipboard. Select and copy the command manually." : copyState.value === "copied" ? "Command copied to clipboard." : ""}
+            </p>
 
             <div class="zk-hero-strip" aria-label="Core framework attributes">
               <span class="zk-pill-label">
@@ -108,6 +114,10 @@ export function Hero(props: HeroProps) {
             </div>
             <div class="zk-hero-visual">
               <HeroIllustration />
+            </div>
+            <div class="zk-hero-live">
+              <div><span class="zk-status-pill">Live native signal</span><p><code>count.value</code>: <strong aria-live="polite">{heroCount.value}</strong></p></div>
+              <div class="zk-resource-controls"><button type="button" onClick={() => { heroCount.value += 1; }}>Increment</button><button type="button" onClick={() => { heroCount.value = 0; }}>Reset</button></div>
             </div>
           </div>
         </div>

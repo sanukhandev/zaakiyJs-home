@@ -1,4 +1,4 @@
-import { onMount } from "@zaakiyjs/core";
+import { onMount, onCleanup } from "@zaakiyjs/core";
 import { animateElement, observeViewport } from "@zaakiyjs/motion";
 
 const MOTION_EASING = "cubic-bezier(0.2, 0, 0, 1)";
@@ -47,9 +47,9 @@ export function registerViewportReveals(rootSelector = "[data-reveal]"): void {
       disposers.push(() => handle.dispose());
     });
 
-    return () => {
+    onCleanup(() => {
       for (const dispose of disposers) dispose();
-    };
+    });
   });
 }
 

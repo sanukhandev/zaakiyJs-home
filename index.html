@@ -8,6 +8,8 @@
       name="description"
       content="Discover ZaakiyJS, an independent compiler-first frontend framework combining TypeScript, fine-grained signals, native DOM rendering and intelligent development tools."
     />
+    <link rel="canonical" href="https://zaakiy-js-home.vercel.app/" />
+    <meta property="og:url" content="https://zaakiy-js-home.vercel.app/" />
     <meta name="author" content="Sanu Khan" />
     <meta name="theme-color" content="#191A23" />
 
@@ -56,9 +58,739 @@
         }
       }
     </script>
+    <script src="/theme-init.js"></script>
+    <meta property="og:image" content="https://zaakiy-js-home.vercel.app/social-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content="https://zaakiy-js-home.vercel.app/social-card.png" />
   </head>
   <body>
-    <div id="app"></div>
+    <div id="home-nav"></div>
+    <main id="main-content" tabindex="-1">
+      <div id="home-hero"></div>
+      <section id="advantage" class="zk-section" aria-labelledby="advantage-heading">
+      <div class="zk-container">
+        <div class="zk-section-head">
+          <h2 id="advantage-heading" class="zk-chip-heading">
+            <span class="zk-chip-mark">A different approach</span> 
+            <span>to building the web.</span>
+          </h2>
+          <p class="zk-section-lead">
+            Modern applications deserve an architecture that does more at build time and less
+            unnecessary work at runtime.
+          </p>
+        </div>
+
+        <div class="zk-advantage-grid">
+          
+          <article class="zk-feature-card zk-feature-card--grey zk-feature-card--wide" data-reveal="true">
+            <div class="zk-feature-content">
+              <div>
+                <h3 class="zk-feature-title">
+                  <span class="zk-feature-chip zk-feature-chip--green">Compiler-first</span>
+                  <span class="zk-feature-chip zk-feature-chip--green">architecture</span>
+                </h3>
+                <p class="zk-feature-desc">
+                  Move eligible application analysis and optimization into the build pipeline,
+                  producing efficient browser-ready output.
+                </p>
+              </div>
+              <a class="zk-feature-link" href="#architecture">
+                <span class="zk-feature-arrow zk-feature-arrow--dark" aria-hidden="true">
+                  ↗
+                </span>
+                <span>Inspect pipeline</span>
+              </a>
+            </div>
+            <div class="zk-feature-art">
+              <img
+      src="/assets/card-compiler.svg"
+      alt=""
+      width="180"
+      height="132"
+      loading="lazy"
+    >
+            </div>
+          </article>
+
+          
+          <article class="zk-feature-card zk-feature-card--green zk-feature-card--compact" data-reveal="true">
+            <div class="zk-feature-content">
+              <div>
+                <h3 class="zk-feature-title">
+                  <span class="zk-feature-chip zk-feature-chip--white">Fine-grained</span>
+                  <span class="zk-feature-chip zk-feature-chip--white">reactivity</span>
+                </h3>
+                <p class="zk-feature-desc">
+                  Signals establish explicit reactive dependencies, allowing affected bindings
+                  to update without requiring unrelated component work.
+                </p>
+              </div>
+              <a class="zk-feature-link" href="#developer-experience">
+                <span class="zk-feature-arrow zk-feature-arrow--dark" aria-hidden="true">
+                  ↗
+                </span>
+                <span>Try live signals</span>
+              </a>
+            </div>
+            <div class="zk-feature-art">
+              <img
+      src="/assets/card-signals.svg"
+      alt=""
+      width="180"
+      height="132"
+      loading="lazy"
+    >
+            </div>
+          </article>
+
+          
+          <article class="zk-feature-card zk-feature-card--dark zk-feature-card--compact" data-reveal="true">
+            <div class="zk-feature-content">
+              <div>
+                <h3 class="zk-feature-title">
+                  <span class="zk-feature-chip zk-feature-chip--white">Native DOM</span>
+                  <span class="zk-feature-chip zk-feature-chip--white">rendering</span>
+                </h3>
+                <p class="zk-feature-desc">
+                  Compile supported UI expressions into targeted DOM operations without
+                  requiring a virtual DOM runtime.
+                </p>
+              </div>
+              <a class="zk-feature-link" href="#comparison">
+                <span class="zk-feature-arrow zk-feature-arrow--light" aria-hidden="true">
+                  ↗
+                </span>
+                <span>Compare runtime</span>
+              </a>
+            </div>
+            <div class="zk-feature-art">
+              <img
+      src="/assets/card-dom.svg"
+      alt=""
+      width="180"
+      height="132"
+      loading="lazy"
+    >
+            </div>
+          </article>
+
+          
+          <article class="zk-feature-card zk-feature-card--grey zk-feature-card--wide" data-reveal="true">
+            <div class="zk-feature-content">
+              <div>
+                <h3 class="zk-feature-title">
+                  <span class="zk-feature-chip zk-feature-chip--green">Integrated</span>
+                  <span class="zk-feature-chip zk-feature-chip--green">styling</span>
+                </h3>
+                <p class="zk-feature-desc">
+                  Build consistent, responsive interfaces using brand tokens, utility styling
+                  and deterministic CSS generation.
+                </p>
+              </div>
+              <a class="zk-feature-link" href="#performance">
+                <span class="zk-feature-arrow zk-feature-arrow--dark" aria-hidden="true">
+                  ↗
+                </span>
+                <span>Explore principles</span>
+              </a>
+            </div>
+            <div class="zk-feature-art">
+              <img
+      src="/assets/card-styles.svg"
+      alt=""
+      width="180"
+      height="132"
+      loading="lazy"
+    >
+            </div>
+          </article>
+
+          
+          <article class="zk-feature-card zk-feature-card--green zk-feature-card--wide" data-reveal="true">
+            <div class="zk-feature-content">
+              <div>
+                <h3 class="zk-feature-title">
+                  <span class="zk-feature-chip zk-feature-chip--white">Native</span>
+                  <span class="zk-feature-chip zk-feature-chip--white">motion</span>
+                </h3>
+                <p class="zk-feature-desc">
+                  Create expressive animations, transitions, gestures and micro-interactions
+                  using browser-native capabilities and ZaakiyJS Motion.
+                </p>
+              </div>
+              <a class="zk-feature-link" href="#architecture">
+                <span class="zk-feature-arrow zk-feature-arrow--dark" aria-hidden="true">
+                  ↗
+                </span>
+                <span>See motion flow</span>
+              </a>
+            </div>
+            <div class="zk-feature-art">
+              <img
+      src="/assets/card-motion.svg"
+      alt=""
+      width="180"
+      height="132"
+      loading="lazy"
+    >
+            </div>
+          </article>
+
+          
+          <article class="zk-feature-card zk-feature-card--dark zk-feature-card--compact" data-reveal="true">
+            <div class="zk-feature-content">
+              <div>
+                <h3 class="zk-feature-title">
+                  <span class="zk-feature-chip zk-feature-chip--green">AI-native</span>
+                  <span class="zk-feature-chip zk-feature-chip--green">development</span>
+                </h3>
+                <p class="zk-feature-desc">
+                  Use optional AI-assisted design and development intelligence while keeping
+                  production applications independent of AI services.
+                </p>
+              </div>
+              <a class="zk-feature-link" href="#ai-design">
+                <span class="zk-feature-arrow zk-feature-arrow--light" aria-hidden="true">
+                  ↗
+                </span>
+                <span>Discover plugin</span>
+              </a>
+            </div>
+            <div class="zk-feature-art">
+              <img
+      src="/assets/card-ai.svg"
+      alt=""
+      width="180"
+      height="132"
+      loading="lazy"
+    >
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+      <section id="comparison" class="zk-section" aria-labelledby="comparison-heading">
+      <div class="zk-container">
+        <div class="zk-section-head">
+          <h2 id="comparison-heading" class="zk-chip-heading">
+            <span class="zk-chip-mark">Rethinking</span> 
+            <span>the frontend runtime.</span>
+          </h2>
+          <p class="zk-section-lead">
+            An architectural comparison focused on compilation, reactivity and runtime
+            responsibilities rather than hype.
+          </p>
+        </div>
+
+        <div class="zk-compare-shell" data-reveal="true">
+          <div
+            class="zk-table-wrap"
+            role="region"
+            aria-label="ZaakiyJS versus React architectural comparison"
+            tabindex="0"
+          >
+            <table class="zk-compare-table">
+              <caption class="sr-only">
+                Architectural comparison between ZaakiyJS and React across rendering, reactivity,
+                compiler, styling, animation, AI integration and runtime design.
+              </caption>
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th class="zk-col-zaakiy">ZaakiyJS</th>
+                  <th>React</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th class="zk-compare-cap">Rendering model</th>
+                  <td class="zk-compare-zaakiy">Compiler-generated targeted DOM bindings</td>
+                  <td class="zk-compare-react">Component rendering and reconciliation</td>
+                </tr>
+                <tr>
+                  <th class="zk-compare-cap">Reactivity</th>
+                  <td class="zk-compare-zaakiy">Fine-grained signals</td>
+                  <td class="zk-compare-react">State-driven rendering with optimization mechanisms</td>
+                </tr>
+                <tr>
+                  <th class="zk-compare-cap">Compiler</th>
+                  <td class="zk-compare-zaakiy">Framework-specific compiler-first pipeline</td>
+                  <td class="zk-compare-react">React Compiler optimizations where enabled</td>
+                </tr>
+                <tr>
+                  <th class="zk-compare-cap">Styling</th>
+                  <td class="zk-compare-zaakiy">Integrated brand and utility styling capabilities</td>
+                  <td class="zk-compare-react">Multiple external or application-selected styling solutions</td>
+                </tr>
+                <tr>
+                  <th class="zk-compare-cap">Animation</th>
+                  <td class="zk-compare-zaakiy">Native-first optional motion package</td>
+                  <td class="zk-compare-react">CSS, browser APIs and ecosystem libraries</td>
+                </tr>
+                <tr>
+                  <th class="zk-compare-cap">AI integration</th>
+                  <td class="zk-compare-zaakiy">Optional framework-aware development intelligence</td>
+                  <td class="zk-compare-react">AI tooling primarily through the broader ecosystem</td>
+                </tr>
+                <tr>
+                  <th class="zk-compare-cap">Runtime design</th>
+                  <td class="zk-compare-zaakiy">No mandatory virtual DOM</td>
+                  <td class="zk-compare-react">React rendering runtime</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="zk-compare-note">
+            <strong>A balanced perspective:</strong> React remains a mature and widely adopted
+            ecosystem. ZaakiyJS explores a different architectural direction, emphasizing
+            compile-time optimization, explicit reactive dependencies and targeted native DOM
+            updates.
+          </div>
+
+          <div class="zk-bench-block">
+            <div class="zk-bench-head">
+              <span class="zk-status-pill">Pinned CI Evidence · H4 10,000-Row Hydration (2026-11-26)</span>
+              <p class="zk-bench-meta">
+                50 measured samples + 10 warmups per case across Chromium 156.0.8078.4,
+                Firefox 157.0 and WebKit 27.2 on Node 22.23.5 (React 19.2.4, Vue 3.5.44,
+                Angular 21.2.26). Measures fixture hydration only — not general framework
+                superiority.
+              </p>
+              <p class="zk-bench-meta">Review the <a href="https://github.com/sanukhandev/zaakiyjs/tree/main/benchmarks/h4-hydration">benchmark methodology and reproduction scripts</a>. These historical results are not a measurement of this homepage; the WebKit React result is a fixture-specific outlier that requires raw sample review.</p>
+            </div>
+            <p class="zk-bench-meta"><a href="/benchmarks/">Explore the full benchmark dashboard</a></p>
+            <div class="zk-bench-grid">
+              <div class="zk-bench-stat">
+                <span class="zk-bench-browser">Chromium p95</span>
+                <strong class="zk-bench-val">22.86 ms</strong>
+                <span class="zk-bench-sub">vs 30.86 ms React · 32.00 ms Vue</span>
+              </div>
+              <div class="zk-bench-stat">
+                <span class="zk-bench-browser">Firefox p95</span>
+                <strong class="zk-bench-val">17.00 ms</strong>
+                <span class="zk-bench-sub">vs 19.55 ms React · 26.00 ms Vue</span>
+              </div>
+              <div class="zk-bench-stat">
+                <span class="zk-bench-browser">WebKit p95</span>
+                <strong class="zk-bench-val">24.00 ms</strong>
+                <span class="zk-bench-sub">vs 438.00 ms React · 40.00 ms Vue</span>
+              </div>
+              <div class="zk-bench-stat">
+                <span class="zk-bench-browser">Hydration JS (gzip)</span>
+                <strong class="zk-bench-val">13.40 KiB</strong>
+                <span class="zk-bench-sub">vs 70.91 KiB React · 40.33 KiB Vue</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+      <div id="home-architecture"></div>
+      <div id="home-dx"></div>
+      <section id="performance" class="zk-section" aria-labelledby="performance-heading">
+      <div class="zk-container">
+        <div class="zk-section-head">
+          <h2 id="performance-heading" class="zk-chip-heading">
+            <span class="zk-chip-mark">Performance</span> 
+            <span>is an architectural decision.</span>
+          </h2>
+          <p class="zk-section-lead">
+            Fast web applications come from doing less unnecessary work by design—not from
+            marketing claims or unverified benchmark numbers.
+          </p>
+        </div>
+
+        <p class="zk-section-lead">Historical framework certification snapshot; not a live homepage measurement. See the <a href="https://github.com/sanukhandev/zaakiyjs/tree/main/benchmarks/h4-hydration">benchmark evidence contract</a> for methodology and scope.</p>
+        <div class="zk-cert-strip" data-reveal="true" aria-label="Historical integration certificate summary">
+          <div class="zk-cert-item">
+            <span class="zk-cert-num">24</span>
+            <span class="zk-cert-label">Validated internal packages (184 matching build hashes)</span>
+          </div>
+          <div class="zk-cert-item">
+            <span class="zk-cert-num">1,035</span>
+            <span class="zk-cert-label">Passing tests across 131 test files (0 failed)</span>
+          </div>
+          <div class="zk-cert-item">
+            <span class="zk-cert-num">11.28 KiB</span>
+            <span class="zk-cert-label">Clean application hydration JS gzip (pinned H4 fixture)</span>
+          </div>
+          <div class="zk-cert-item">
+            <span class="zk-cert-num">0 B</span>
+            <span class="zk-cert-label">AI SDK bytes in production browser runtime core</span>
+          </div>
+        </div>
+
+        <div class="zk-perf-grid">
+          <article class="zk-perf-item" data-reveal="true">
+            <span class="zk-perf-num">01</span>
+            <div>
+              <h3>Perform eligible optimization at compile time</h3>
+              <p>
+                Hoist static subtrees, extract style tokens and validate bindings during the
+                build rather than repeating work in the browser.
+              </p>
+            </div>
+          </article>
+
+          <article class="zk-perf-item" data-reveal="true">
+            <span class="zk-perf-num">02</span>
+            <div>
+              <h3>Update only the affected reactive bindings</h3>
+              <p>
+                Signals track explicit readers so state changes update only the exact DOM
+                text or attribute binding that depends on them.
+              </p>
+            </div>
+          </article>
+
+          <article class="zk-perf-item" data-reveal="true">
+            <span class="zk-perf-num">03</span>
+            <div>
+              <h3>Preserve native browser behavior</h3>
+              <p>
+                Work directly with standard HTML elements, native events, CSS custom
+                properties and browser-native WAAPI animations.
+              </p>
+            </div>
+          </article>
+
+          <article class="zk-perf-item" data-reveal="true">
+            <span class="zk-perf-num">04</span>
+            <div>
+              <h3>Reduce unnecessary runtime work</h3>
+              <p>
+                Avoid mandatory virtual DOM tree construction and diff passes when targeted
+                native DOM bindings express the update directly.
+              </p>
+            </div>
+          </article>
+
+          <article class="zk-perf-item" data-reveal="true">
+            <span class="zk-perf-num">05</span>
+            <div>
+              <h3>Keep optional features independently importable</h3>
+              <p>
+                Adopt motion, SEO, forms, routing or SSR only where needed so smaller apps
+                ship only what they actually use.
+              </p>
+            </div>
+          </article>
+
+          <article class="zk-perf-item" data-reveal="true">
+            <span class="zk-perf-num">06</span>
+            <div>
+              <h3>Prioritize memory management and owner-scoped cleanup</h3>
+              <p>
+                Bind effects, observers and animation handles to explicit 
+                <code>@zaakiyjs/core</code> owners so disposal is predictable and leak-free.
+              </p>
+            </div>
+          </article>
+
+          <article class="zk-perf-item zk-perf-item--wide" data-reveal="true">
+            <span class="zk-perf-num">07</span>
+            <div>
+              <h3>Keep development AI outside production browser bundles</h3>
+              <p>
+                Design intelligence and MCP tooling remain strictly development-time aids;
+                shipped browser bundles stay clean and self-contained.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+      <section id="ecosystem" class="zk-section" aria-labelledby="ecosystem-heading">
+      <div class="zk-container">
+        <div class="zk-section-head">
+          <h2 id="ecosystem-heading" class="zk-chip-heading"><span class="zk-chip-mark">One ecosystem.</span> Modular by design.</h2>
+          <p class="zk-section-lead">Choose the packages your application needs. These modules are in the framework repository; check release status before installing from npm.</p>
+        </div>
+        <div class="zk-perf-grid">
+          <article class="zk-perf-item"><span class="zk-perf-num">01</span><div><h3>Core &amp; reactivity</h3><p>core · signals · dom · store</p><a href="/docs/#doc-signals">Explore signals and ownership</a></div></article>
+          <article class="zk-perf-item"><span class="zk-perf-num">02</span><div><h3>Compiler &amp; tooling</h3><p>compiler · compat · vite-plugin · cli</p><a href="/docs/#doc-compiler">Explore the compiler</a></div></article>
+          <article class="zk-perf-item"><span class="zk-perf-num">03</span><div><h3>Application architecture</h3><p>router · http · async · proxy</p><a href="/docs/#doc-mvvm-router">Explore routing</a></div></article>
+          <article class="zk-perf-item"><span class="zk-perf-num">04</span><div><h3>UI &amp; design</h3><p>styles · ui · ui-primitives · motion</p><a href="/docs/#doc-theming-branding">Explore theming</a></div></article>
+          <article class="zk-perf-item"><span class="zk-perf-num">05</span><div><h3>Rendering &amp; content</h3><p>ssr · seo · image · templates</p><a href="/docs/#doc-ssr-seo">Explore rendering and SEO</a></div></article>
+          <article class="zk-perf-item"><span class="zk-perf-num">06</span><div><h3>Application features</h3><p>forms · analytics · ads · consent</p><a href="/docs/#doc-ecosystem">Explore the package inventory</a></div></article>
+        </div>
+        <div class="zk-hero-actions">
+          <a class="zk-btn zk-btn--secondary" href="https://github.com/sanukhandev/zaakiyjs/tree/main/packages">Browse package source</a>
+          <a class="zk-btn zk-btn--secondary" href="https://github.com/sanukhandev/zaakiyjs/releases">View releases</a>
+        </div>
+      </div>
+    </section>
+      <section id="ai-design" class="zk-section" aria-labelledby="ai-design-heading">
+      <div class="zk-container">
+        <div class="zk-section-head">
+          <h2 id="ai-design-heading" class="zk-chip-heading">
+            <span class="zk-chip-mark">From design intent</span> 
+            <span>to intelligent implementation.</span>
+          </h2>
+          <p class="zk-section-lead">
+            The optional ZaakiyJS Design Intelligence plugin pairs local MCP design tools
+            with compiler-aware skills inside Antigravity—while keeping production browser
+            bundles completely free of AI dependencies.
+          </p>
+        </div>
+
+        <div class="zk-workflow-rail" aria-label="AI Design Intelligence workflow">
+          <span class="zk-workflow-step">1. Figma Design</span>
+          <span class="zk-workflow-arrow" aria-hidden="true">→</span>
+          <span class="zk-workflow-step zk-workflow-step--highlight">2. Design Intelligence</span>
+          <span class="zk-workflow-arrow" aria-hidden="true">→</span>
+          <span class="zk-workflow-step">3. ZaakiyJS Builder</span>
+          <span class="zk-workflow-arrow" aria-hidden="true">→</span>
+          <span class="zk-workflow-step">4. Native Application</span>
+          <span class="zk-workflow-arrow" aria-hidden="true">→</span>
+          <span class="zk-workflow-step">5. Quality Review</span>
+        </div>
+
+        <div class="zk-ai-grid">
+          <article class="zk-ai-card" data-reveal="true">
+            <h3>UI/UX design intelligence</h3>
+            <p>
+              Generates deterministic semantic token baselines and layout playbooks tailored
+              to brand identity rather than generic templates.
+            </p>
+          </article>
+
+          <article class="zk-ai-card" data-reveal="true">
+            <h3>Figma-driven development</h3>
+            <p>
+              Inspects Figma frames, spacing, typography and color variables directly via
+              Figma MCP and maps them to ZaakiyJS brand tokens.
+            </p>
+          </article>
+
+          <article class="zk-ai-card" data-reveal="true">
+            <h3>Native motion recommendations</h3>
+            <p>
+              Recommends CSS-first and WAAPI timing, easing and reduced-motion policies
+              aligned with <code>@zaakiyjs/motion</code>.
+            </p>
+          </article>
+
+          <article class="zk-ai-card" data-reveal="true">
+            <h3>Compiler-aware development</h3>
+            <p>
+              Builds native TSX components against verified compiler contracts, strict
+              TypeScript and owner-scoped signal lifecycles.
+            </p>
+          </article>
+
+          <article class="zk-ai-card" data-reveal="true">
+            <h3>Accessibility validation</h3>
+            <p>
+              Validates opaque sRGB color pairs against WCAG 2.2 AA/AAA contrast ratios and
+              provides advisory guidance for keyboard, focus and landmark semantics. Automated browser and screen-reader testing remain separate.
+            </p>
+          </article>
+
+          <article class="zk-ai-card" data-reveal="true">
+            <h3>Performance & local MCP tools</h3>
+            <p>
+              Runs deterministic local MCP tools for component discovery, budget checks and
+              structured review—with zero external AI calls in production.
+            </p>
+          </article>
+        </div>
+
+        <div class="zk-ai-status-banner" data-reveal="true">
+          <div>
+            <span class="zk-status-pill">Repository Preview · Antigravity Plugin</span>
+            <h3 class="zk-stage-heading zk-banner-title">
+              Development-time intelligence. Zero runtime AI lock-in.
+            </h3>
+            <p class="zk-banner-copy">
+              The ZaakiyJS Design Intelligence plugin for Antigravity is currently available
+              in the project repository. Verify public npm availability before installation. All design tools
+              run strictly in the developer environment and are never bundled into browser
+              output.
+            </p>
+          </div>
+          <a
+            class="zk-btn zk-btn--accent"
+            href="/plugins/antigravity/"
+          >
+            <svg class="zk-btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2C6.48 2 2 6.58 2 12.23C2 16.75 4.87 20.58 8.84 21.93C9.34 22.02 9.52 21.71 9.52 21.44C9.52 21.2 9.51 20.4 9.51 19.55C7 20.02 6.35 18.92 6.15 18.35C6.04 18.06 5.55 17.16 5.12 16.92C4.77 16.73 4.27 16.26 5.11 16.25C5.9 16.24 6.46 16.99 6.65 17.3C7.55 18.85 8.99 18.41 9.56 18.14C9.65 17.48 9.91 17.03 10.2 16.77C7.98 16.51 5.66 15.63 5.66 11.73C5.66 10.62 6.05 9.7 6.69 8.99C6.59 8.73 6.24 7.68 6.79 6.27C6.79 6.27 7.63 6 9.54 7.32C10.34 7.09 11.19 6.98 12.04 6.98C12.89 6.98 13.74 7.09 14.54 7.32C16.45 5.99 17.29 6.27 17.29 6.27C17.84 7.68 17.49 8.73 17.39 8.99C18.03 9.7 18.42 10.61 18.42 11.73C18.42 15.64 16.09 16.51 13.87 16.77C14.23 17.09 14.54 17.7 14.54 18.66C14.54 20.03 14.53 21.13 14.53 21.44C14.53 21.71 14.71 22.03 15.22 21.93C19.18 20.58 22 16.74 22 12.23C22 6.58 17.52 2 12 2Z" />
+    </svg>
+            <span>Explore Antigravity</span>
+          </a>
+        </div>
+      </div>
+    </section>
+      <section id="about" class="zk-section" aria-labelledby="about-heading">
+      <div class="zk-container">
+        <div class="zk-section-head">
+          <h2 id="about-heading" class="zk-chip-heading">
+            <span class="zk-chip-mark">Built with purpose.</span> 
+            <span>Named with love.</span>
+          </h2>
+          <p class="zk-section-lead">
+            The personal origin behind an independent open-source frontend framework.
+          </p>
+        </div>
+
+        <div class="zk-about-card" data-reveal="true">
+          <div class="zk-founder-story">
+            <p>
+              ZaakiyJS began as an exploration of how modern frontend development could
+              become more intentional, efficient and intelligent.
+            </p>
+
+            <p>
+              Created by Sanu Khan — shaped by firsthand experience in design systems,
+              frontend architecture and solution engineering — ZaakiyJS emerged from deeply
+              understanding the real-world bottlenecks of modern web runtimes. It represents
+              a next-generation, compiler-focused frontend technology built to deliver
+              sharper, faster and more expressive interactive presentations without
+              unnecessary complexity.
+            </p>
+
+            <p>But behind its technical ambition lies something deeply personal.</p>
+
+            <blockquote class="zk-founder-quote">
+              “The name Zaakiy comes from my son's last name. What began as a personal
+              inspiration has grown into a vision for an independent frontend framework —
+              one built around curiosity, precision, craftsmanship and the desire to create
+              something meaningful. ZaakiyJS is more than a framework to me. It is a small
+              legacy, built one line of code at a time.”
+            </blockquote>
+
+            <div class="zk-founder-sig">
+              <p class="zk-founder-name">— Sanu Khan</p>
+              <p class="zk-founder-role">Creator & Developer, ZaakiyJS</p>
+              <div class="zk-founder-links">
+                <a
+                  class="zk-btn zk-btn--secondary zk-btn--nav"
+                  href="https://sanukhan.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg class="zk-btn-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+      <path d="M3 12H21M12 3C14.5 5.5 15.5 8.5 15.5 12C15.5 15.5 14.5 18.5 12 21C9.5 18.5 8.5 15.5 8.5 12C8.5 8.5 9.5 5.5 12 3Z" stroke="currentColor" stroke-width="1.8" />
+    </svg>
+                  <span>sanukhan.dev</span>
+                </a>
+                <a
+                  class="zk-btn zk-btn--secondary zk-btn--nav"
+                  href="https://github.com/sanukhandev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg class="zk-btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2C6.48 2 2 6.58 2 12.23C2 16.75 4.87 20.58 8.84 21.93C9.34 22.02 9.52 21.71 9.52 21.44C9.52 21.2 9.51 20.4 9.51 19.55C7 20.02 6.35 18.92 6.15 18.35C6.04 18.06 5.55 17.16 5.12 16.92C4.77 16.73 4.27 16.26 5.11 16.25C5.9 16.24 6.46 16.99 6.65 17.3C7.55 18.85 8.99 18.41 9.56 18.14C9.65 17.48 9.91 17.03 10.2 16.77C7.98 16.51 5.66 15.63 5.66 11.73C5.66 10.62 6.05 9.7 6.69 8.99C6.59 8.73 6.24 7.68 6.79 6.27C6.79 6.27 7.63 6 9.54 7.32C10.34 7.09 11.19 6.98 12.04 6.98C12.89 6.98 13.74 7.09 14.54 7.32C16.45 5.99 17.29 6.27 17.29 6.27C17.84 7.68 17.49 8.73 17.39 8.99C18.03 9.7 18.42 10.61 18.42 11.73C18.42 15.64 16.09 16.51 13.87 16.77C14.23 17.09 14.54 17.7 14.54 18.66C14.54 20.03 14.53 21.13 14.53 21.44C14.53 21.71 14.71 22.03 15.22 21.93C19.18 20.58 22 16.74 22 12.23C22 6.58 17.52 2 12 2Z" />
+    </svg>
+                  <span>github.com/sanukhandev</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <aside class="zk-founder-aside" aria-label="Founder engineering philosophy">
+            <img src="/assets/logo-light.svg" alt="" width="52" height="52" loading="lazy" >
+            <span class="zk-founder-aside-label">Part of ZaakiyV3RSE · MIT Licensed</span>
+            <h3 class="zk-founder-aside-title">
+              Crafted for clarity, longevity and respect for the web platform.
+            </h3>
+            <p class="zk-founder-aside-text">
+              Every package boundary, compiler contract and motion primitive is shaped with
+              long-term maintainability in mind — built one deliberate line of code at a time.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+      <section id="community" class="zk-section" aria-labelledby="community-heading">
+      <div class="zk-container">
+        <div class="zk-section-head">
+          <h2 id="community-heading" class="zk-chip-heading">
+            <span class="zk-chip-mark">Built openly.</span> 
+            <span>Designed for what comes next.</span>
+          </h2>
+          <p class="zk-section-lead">
+            ZaakiyJS is developed openly under the MIT License. Explore the architecture,
+            test ideas, report edge cases and help shape a compiler-first future.
+          </p>
+        </div>
+
+        <div class="zk-community-grid">
+          <a
+            class="zk-community-card"
+            href="https://github.com/sanukhandev/zaakiyjs"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-reveal="true"
+          >
+            <div>
+              <h3>Explore source code</h3>
+              <p>
+                Inspect the compiler, signals runtime, styles engine, motion package and
+                strict TypeScript contracts on GitHub.
+              </p>
+            </div>
+            <span class="zk-community-cta">View repository ↗</span>
+          </a>
+
+          <a
+            class="zk-community-card"
+            href="https://github.com/sanukhandev/zaakiyjs/pulls"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-reveal="true"
+          >
+            <div>
+              <h3>Contribute on GitHub</h3>
+              <p>
+                Propose improvements, add behavioral tests or refine documentation in an
+                independent MIT-licensed codebase.
+              </p>
+            </div>
+            <span class="zk-community-cta">Open pull requests ↗</span>
+          </a>
+
+          <a
+            class="zk-community-card"
+            href="https://github.com/sanukhandev/zaakiyjs/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-reveal="true"
+          >
+            <div>
+              <h3>Report an issue</h3>
+              <p>
+                Found a compiler diagnostic gap, browser quirk or ergonomics issue? Share a
+                reproducible report directly.
+              </p>
+            </div>
+            <span class="zk-community-cta">File an issue ↗</span>
+          </a>
+
+          <a
+            class="zk-community-card"
+            href="/docs/"
+            
+            data-reveal="true"
+          >
+            <div>
+              <h3>Read the documentation</h3>
+              <p>
+                Explore CLI scaffolding, all 24 validated packages, signals, MVVM contracts
+                and pinned CI benchmark evidence.
+              </p>
+            </div>
+            <span class="zk-community-cta">Open docs →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    </main>
+    <div id="home-footer"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

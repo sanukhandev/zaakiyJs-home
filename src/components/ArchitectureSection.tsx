@@ -1,4 +1,4 @@
-import { onMount } from "@zaakiyjs/core";
+import { onMount, onCleanup } from "@zaakiyjs/core";
 import { computed, effect, signal } from "@zaakiyjs/signals";
 import { PIPELINE_STAGES } from "../data/site-content";
 import { pulseElement } from "../motion/reveal";
@@ -19,6 +19,19 @@ export function ArchitectureSection() {
     if (typeof document !== "undefined") {
       pulseElement(document.getElementById("pipeline-inspector-card"));
     }
+  };
+
+  const onTabKey = (event: KeyboardEvent) => {
+    let next = activeIndex.value;
+    if (event.key === "ArrowRight") next = (next + 1) % PIPELINE_STAGES.length;
+    else if (event.key === "ArrowLeft") next = (next - 1 + PIPELINE_STAGES.length) % PIPELINE_STAGES.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = PIPELINE_STAGES.length - 1;
+    else return;
+    event.preventDefault();
+    autoPlay.value = false;
+    selectStage(next);
+    document.getElementById("pipeline-tab-" + next)?.focus();
   };
 
   const stepForward = () => {
@@ -48,15 +61,15 @@ export function ArchitectureSection() {
     });
 
     const timer = window.setInterval(() => {
-      if (autoPlay.value) {
+      if (autoPlay.value && !document.hidden) {
         activeIndex.value = (activeIndex.value + 1) % PIPELINE_STAGES.length;
       }
     }, 2800);
 
-    return () => {
+    onCleanup(() => {
       stopHighlight.dispose();
       window.clearInterval(timer);
-    };
+    });
   });
 
   return (
@@ -83,6 +96,10 @@ export function ArchitectureSection() {
             <button
               type="button"
               role="tab"
+              id="pipeline-tab-0"
+              aria-controls="pipeline-inspector-card"
+              tabIndex={activeIndex.value === 0 ? 0 : -1}
+              onKeyDown={onTabKey}
               aria-selected={activeIndex.value === 0 ? "true" : "false"}
               class={activeIndex.value === 0 ? "zk-stage-btn zk-stage-btn--active" : "zk-stage-btn"}
               onClick={() => selectStage(0)}
@@ -97,6 +114,10 @@ export function ArchitectureSection() {
             <button
               type="button"
               role="tab"
+              id="pipeline-tab-1"
+              aria-controls="pipeline-inspector-card"
+              tabIndex={activeIndex.value === 1 ? 0 : -1}
+              onKeyDown={onTabKey}
               aria-selected={activeIndex.value === 1 ? "true" : "false"}
               class={activeIndex.value === 1 ? "zk-stage-btn zk-stage-btn--active" : "zk-stage-btn"}
               onClick={() => selectStage(1)}
@@ -111,6 +132,10 @@ export function ArchitectureSection() {
             <button
               type="button"
               role="tab"
+              id="pipeline-tab-2"
+              aria-controls="pipeline-inspector-card"
+              tabIndex={activeIndex.value === 2 ? 0 : -1}
+              onKeyDown={onTabKey}
               aria-selected={activeIndex.value === 2 ? "true" : "false"}
               class={activeIndex.value === 2 ? "zk-stage-btn zk-stage-btn--active" : "zk-stage-btn"}
               onClick={() => selectStage(2)}
@@ -125,6 +150,10 @@ export function ArchitectureSection() {
             <button
               type="button"
               role="tab"
+              id="pipeline-tab-3"
+              aria-controls="pipeline-inspector-card"
+              tabIndex={activeIndex.value === 3 ? 0 : -1}
+              onKeyDown={onTabKey}
               aria-selected={activeIndex.value === 3 ? "true" : "false"}
               class={activeIndex.value === 3 ? "zk-stage-btn zk-stage-btn--active" : "zk-stage-btn"}
               onClick={() => selectStage(3)}
@@ -139,6 +168,10 @@ export function ArchitectureSection() {
             <button
               type="button"
               role="tab"
+              id="pipeline-tab-4"
+              aria-controls="pipeline-inspector-card"
+              tabIndex={activeIndex.value === 4 ? 0 : -1}
+              onKeyDown={onTabKey}
               aria-selected={activeIndex.value === 4 ? "true" : "false"}
               class={activeIndex.value === 4 ? "zk-stage-btn zk-stage-btn--active" : "zk-stage-btn"}
               onClick={() => selectStage(4)}
@@ -153,6 +186,10 @@ export function ArchitectureSection() {
             <button
               type="button"
               role="tab"
+              id="pipeline-tab-5"
+              aria-controls="pipeline-inspector-card"
+              tabIndex={activeIndex.value === 5 ? 0 : -1}
+              onKeyDown={onTabKey}
               aria-selected={activeIndex.value === 5 ? "true" : "false"}
               class={activeIndex.value === 5 ? "zk-stage-btn zk-stage-btn--active" : "zk-stage-btn"}
               onClick={() => selectStage(5)}
@@ -171,7 +208,8 @@ export function ArchitectureSection() {
           id="pipeline-inspector-card"
           class="zk-arch-bento"
           role="tabpanel"
-          aria-live="polite"
+          aria-labelledby={"pipeline-tab-" + activeIndex.value}
+          tabIndex={0}
         >
           <div class="zk-arch-toolbar">
             <span class="zk-stage-badge">

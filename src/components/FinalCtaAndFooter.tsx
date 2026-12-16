@@ -25,7 +25,7 @@ export function FinalCtaAndFooter(props: FinalCtaAndFooterProps) {
               <div class="zk-hero-actions zk-hero-actions--flush">
                 <a
                   class="zk-btn zk-btn--primary"
-                  href="#docs"
+                  href="/docs/"
                   onClick={(e) => {
                     e.preventDefault();
                     props.onOpenDocs();
@@ -59,7 +59,7 @@ export function FinalCtaAndFooter(props: FinalCtaAndFooterProps) {
             <div class="zk-footer-top">
               <div class="zk-footer-brand">
                 <a
-                  href="#top"
+                  href="/#top"
                   aria-label="Back to top of ZaakiyJS homepage"
                   onClick={(e) => {
                     e.preventDefault();
@@ -79,9 +79,12 @@ export function FinalCtaAndFooter(props: FinalCtaAndFooterProps) {
                 <nav class="zk-footer-col" aria-label="Framework links">
                   <span class="zk-footer-col-title">Framework</span>
                   <ul class="zk-footer-links">
+                    <li><a href="/playground/">Playground</a></li>
+                    <li><a href="/benchmarks/">Benchmarks</a></li>
+                    <li><a href="/examples/">Examples</a></li>
                     <li>
                       <a
-                        href="#docs"
+                        href="/docs/"
                         onClick={(e) => {
                           e.preventDefault();
                           props.onOpenDocs();
@@ -92,7 +95,7 @@ export function FinalCtaAndFooter(props: FinalCtaAndFooterProps) {
                     </li>
                     <li>
                       <a
-                        href="#architecture"
+                        href="/#architecture"
                         onClick={(e) => {
                           e.preventDefault();
                           props.onGoHome("architecture");
@@ -145,7 +148,7 @@ export function FinalCtaAndFooter(props: FinalCtaAndFooterProps) {
                     </li>
                     <li>
                       <a
-                        href="#about"
+                        href="/#about"
                         onClick={(e) => {
                           e.preventDefault();
                           props.onGoHome("about");

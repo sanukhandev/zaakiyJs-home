@@ -1,7 +1,8 @@
-import { onMount, type ReadonlySignal } from "@zaakiyjs/core";
+import { onMount, onCleanup, type ReadonlySignal } from "@zaakiyjs/core";
 import { signal } from "@zaakiyjs/signals";
 import { animateElement } from "@zaakiyjs/motion";
 import { BrandLogoDark } from "./BrandLogo";
+import { ThemeToggle } from "./ThemeToggle";
 import { IconRocket } from "./Icons";
 
 export interface NavbarProps {
@@ -37,12 +38,14 @@ export function Navbar(props: NavbarProps) {
   };
 
   const handleHomeAnchor = (event: MouseEvent, anchor?: string) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
     closeMenu();
     props.onGoHome(anchor);
   };
 
   const handleOpenDocs = (event: MouseEvent) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
     closeMenu();
     props.onOpenDocs();
@@ -57,9 +60,9 @@ export function Navbar(props: NavbarProps) {
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => {
+    onCleanup(() => {
       window.removeEventListener("keydown", onKeyDown);
-    };
+    });
   });
 
   return (
@@ -70,7 +73,7 @@ export function Navbar(props: NavbarProps) {
       <div class="zk-container">
         <nav class="zk-nav-inner" aria-label="Primary navigation">
           <a
-            href="#top"
+            href="/#top"
             aria-label="ZaakiyJS Home"
             onClick={(e) => handleHomeAnchor(e)}
           >
@@ -81,7 +84,7 @@ export function Navbar(props: NavbarProps) {
             <li>
               <a
                 class="zk-nav-link"
-                href="#advantage"
+                href="/#advantage"
                 onClick={(e) => handleHomeAnchor(e, "advantage")}
               >
                 Features
@@ -90,7 +93,7 @@ export function Navbar(props: NavbarProps) {
             <li>
               <a
                 class="zk-nav-link"
-                href="#comparison"
+                href="/#comparison"
                 onClick={(e) => handleHomeAnchor(e, "comparison")}
               >
                 Why ZaakiyJS
@@ -99,7 +102,7 @@ export function Navbar(props: NavbarProps) {
             <li>
               <a
                 class="zk-nav-link"
-                href="#architecture"
+                href="/#architecture"
                 onClick={(e) => handleHomeAnchor(e, "architecture")}
               >
                 Architecture
@@ -108,7 +111,7 @@ export function Navbar(props: NavbarProps) {
             <li>
               <a
                 class="zk-nav-link"
-                href="#ai-design"
+                href="/#ai-design"
                 onClick={(e) => handleHomeAnchor(e, "ai-design")}
               >
                 AI Design
@@ -117,7 +120,7 @@ export function Navbar(props: NavbarProps) {
             <li>
               <a
                 class={props.activePage.value === "docs" ? "zk-nav-link zk-nav-link--active" : "zk-nav-link"}
-                href="#docs"
+                href="/docs/"
                 aria-current={props.activePage.value === "docs" ? "page" : undefined}
                 onClick={handleOpenDocs}
               >
@@ -127,7 +130,7 @@ export function Navbar(props: NavbarProps) {
             <li>
               <a
                 class="zk-nav-link"
-                href="#about"
+                href="/#about"
                 onClick={(e) => handleHomeAnchor(e, "about")}
               >
                 About
@@ -143,17 +146,19 @@ export function Navbar(props: NavbarProps) {
                 GitHub
               </a>
             </li>
+            <li><a class="zk-nav-link" href="/playground/">Playground</a></li>
           </ul>
 
           <a
             class="zk-btn zk-btn--secondary zk-btn--nav zk-nav-cta"
-            href="#docs"
+            href="/docs/"
             onClick={handleOpenDocs}
           >
             <IconRocket />
             <span>Get Started</span>
           </a>
 
+          <ThemeToggle />
           <button
             id="mobile-menu-trigger"
             type="button"
@@ -185,7 +190,7 @@ export function Navbar(props: NavbarProps) {
             <li>
               <a
                 class="zk-mobile-nav-link"
-                href="#advantage"
+                href="/#advantage"
                 onClick={(e) => handleHomeAnchor(e, "advantage")}
               >
                 Features
@@ -194,7 +199,7 @@ export function Navbar(props: NavbarProps) {
             <li>
               <a
                 class="zk-mobile-nav-link"
-                href="#comparison"
+                href="/#comparison"
                 onClick={(e) => handleHomeAnchor(e, "comparison")}
               >
                 Why ZaakiyJS
@@ -203,7 +208,7 @@ export function Navbar(props: NavbarProps) {
             <li>
               <a
                 class="zk-mobile-nav-link"
-                href="#architecture"
+                href="/#architecture"
                 onClick={(e) => handleHomeAnchor(e, "architecture")}
               >
                 Architecture
@@ -212,7 +217,7 @@ export function Navbar(props: NavbarProps) {
             <li>
               <a
                 class="zk-mobile-nav-link"
-                href="#ai-design"
+                href="/#ai-design"
                 onClick={(e) => handleHomeAnchor(e, "ai-design")}
               >
                 AI Design
@@ -221,7 +226,7 @@ export function Navbar(props: NavbarProps) {
             <li>
               <a
                 class="zk-mobile-nav-link"
-                href="#docs"
+                href="/docs/"
                 onClick={handleOpenDocs}
               >
                 Documentation
@@ -230,7 +235,7 @@ export function Navbar(props: NavbarProps) {
             <li>
               <a
                 class="zk-mobile-nav-link"
-                href="#about"
+                href="/#about"
                 onClick={(e) => handleHomeAnchor(e, "about")}
               >
                 About
@@ -247,10 +252,12 @@ export function Navbar(props: NavbarProps) {
                 GitHub
               </a>
             </li>
+            <li><a class="zk-mobile-nav-link" href="/playground/">Playground</a></li>
+            <li><a class="zk-mobile-nav-link" href="/benchmarks/">Benchmarks</a></li>
           </ul>
           <a
             class="zk-btn zk-btn--primary"
-            href="#docs"
+            href="/docs/"
             onClick={handleOpenDocs}
           >
             <IconRocket />
