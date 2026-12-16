@@ -3,7 +3,7 @@ import { signal } from "@zaakiyjs/signals";
 import { HeroIllustration } from "./Illustrations";
 import { IconGitHub, IconRocket } from "./Icons";
 
-const CLI_CMD = `npx ${["@zaakiyjs", "cli"].join("/")}@latest start --project my-app`;
+const CLI_CMD = `npx ${["@zaakiyjs", "cli"].join("/")}@0.1.0-beta.0 start --project my-app`;
 
 export interface HeroProps {
   readonly onOpenDocs: () => void;
@@ -41,9 +41,7 @@ export function Hero(props: HeroProps) {
             <p class="zk-hero-desc">
               ZaakiyJS is an independent, compiler-first frontend framework designed to
               transform TypeScript and TSX into efficient, targeted native DOM updates.
-              Combining fine-grained reactivity, intelligent development tools and a modern
-              styling system, ZaakiyJS gives developers greater control over how their
-              applications are built and rendered.
+              Fine-grained signals update targeted DOM bindings. This website is itself built with ZaakiyJS, without a React or Vue runtime.
             </p>
 
             <div class="zk-hero-actions">
@@ -69,6 +67,8 @@ export function Hero(props: HeroProps) {
               </a>
             </div>
 
+            <p>Beta quick start — use after the version is publicly available. See the installation guide for source builds.</p>
+            <a class="zk-nav-link" href="#developer-experience">Try the live signal demo →</a>
             <div class="zk-hero-cli" aria-label="Quick start CLI command">
               <span class="zk-hero-cli-prompt" aria-hidden="true">$</span>
               <code class="zk-hero-cli-cmd">{CLI_CMD}</code>

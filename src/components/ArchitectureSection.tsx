@@ -98,7 +98,7 @@ export function ArchitectureSection() {
               role="tab"
               id="pipeline-tab-0"
               aria-controls="pipeline-inspector-card"
-              tabindex={activeIndex.value === 0 ? 0 : -1}
+              tabIndex={activeIndex.value === 0 ? 0 : -1}
               onKeyDown={onTabKey}
               aria-selected={activeIndex.value === 0 ? "true" : "false"}
               class={activeIndex.value === 0 ? "zk-stage-btn zk-stage-btn--active" : "zk-stage-btn"}
@@ -116,7 +116,7 @@ export function ArchitectureSection() {
               role="tab"
               id="pipeline-tab-1"
               aria-controls="pipeline-inspector-card"
-              tabindex={activeIndex.value === 1 ? 0 : -1}
+              tabIndex={activeIndex.value === 1 ? 0 : -1}
               onKeyDown={onTabKey}
               aria-selected={activeIndex.value === 1 ? "true" : "false"}
               class={activeIndex.value === 1 ? "zk-stage-btn zk-stage-btn--active" : "zk-stage-btn"}
@@ -134,7 +134,7 @@ export function ArchitectureSection() {
               role="tab"
               id="pipeline-tab-2"
               aria-controls="pipeline-inspector-card"
-              tabindex={activeIndex.value === 2 ? 0 : -1}
+              tabIndex={activeIndex.value === 2 ? 0 : -1}
               onKeyDown={onTabKey}
               aria-selected={activeIndex.value === 2 ? "true" : "false"}
               class={activeIndex.value === 2 ? "zk-stage-btn zk-stage-btn--active" : "zk-stage-btn"}
@@ -152,7 +152,7 @@ export function ArchitectureSection() {
               role="tab"
               id="pipeline-tab-3"
               aria-controls="pipeline-inspector-card"
-              tabindex={activeIndex.value === 3 ? 0 : -1}
+              tabIndex={activeIndex.value === 3 ? 0 : -1}
               onKeyDown={onTabKey}
               aria-selected={activeIndex.value === 3 ? "true" : "false"}
               class={activeIndex.value === 3 ? "zk-stage-btn zk-stage-btn--active" : "zk-stage-btn"}
@@ -170,7 +170,7 @@ export function ArchitectureSection() {
               role="tab"
               id="pipeline-tab-4"
               aria-controls="pipeline-inspector-card"
-              tabindex={activeIndex.value === 4 ? 0 : -1}
+              tabIndex={activeIndex.value === 4 ? 0 : -1}
               onKeyDown={onTabKey}
               aria-selected={activeIndex.value === 4 ? "true" : "false"}
               class={activeIndex.value === 4 ? "zk-stage-btn zk-stage-btn--active" : "zk-stage-btn"}
@@ -188,7 +188,7 @@ export function ArchitectureSection() {
               role="tab"
               id="pipeline-tab-5"
               aria-controls="pipeline-inspector-card"
-              tabindex={activeIndex.value === 5 ? 0 : -1}
+              tabIndex={activeIndex.value === 5 ? 0 : -1}
               onKeyDown={onTabKey}
               aria-selected={activeIndex.value === 5 ? "true" : "false"}
               class={activeIndex.value === 5 ? "zk-stage-btn zk-stage-btn--active" : "zk-stage-btn"}
@@ -209,7 +209,7 @@ export function ArchitectureSection() {
           class="zk-arch-bento"
           role="tabpanel"
           aria-labelledby={"pipeline-tab-" + activeIndex.value}
-          tabindex={0}
+          tabIndex={0}
         >
           <div class="zk-arch-toolbar">
             <span class="zk-stage-badge">

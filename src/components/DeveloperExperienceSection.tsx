@@ -116,7 +116,7 @@ export function DeveloperExperienceSection() {
           </h2>
           <p class="zk-section-lead">
             Write strict TypeScript and TSX you already know. ZaakiyJS compiles reactive
-            expressions into surgical native DOM bindings—inspect the emitted output and test
+            expressions into surgical native DOM bindings—inspect illustrative emitted output and test
             the live signal runtime side by side.
           </p>
         </div>
@@ -137,7 +137,7 @@ export function DeveloperExperienceSection() {
                   role="tab"
                   id="dx-tab-source"
                   aria-controls="dx-code-panel"
-                  tabindex={codeTab.value === "source" ? 0 : -1}
+                  tabIndex={codeTab.value === "source" ? 0 : -1}
                   onKeyDown={onTabKey}
                   aria-selected={codeTab.value === "source" ? "true" : "false"}
                   class={
@@ -156,7 +156,7 @@ export function DeveloperExperienceSection() {
                   role="tab"
                   id="dx-tab-compiled"
                   aria-controls="dx-code-panel"
-                  tabindex={codeTab.value === "compiled" ? 0 : -1}
+                  tabIndex={codeTab.value === "compiled" ? 0 : -1}
                   onKeyDown={onTabKey}
                   aria-selected={codeTab.value === "compiled" ? "true" : "false"}
                   class={
@@ -168,7 +168,7 @@ export function DeveloperExperienceSection() {
                     codeTab.value = "compiled";
                   }}
                 >
-                  Compiled Output.js
+                  Illustrative Output.js
                 </button>
               </div>
 
@@ -177,7 +177,7 @@ export function DeveloperExperienceSection() {
               </span>
             </div>
 
-            <pre id="dx-code-panel" class="zk-code-pre" role="tabpanel" aria-labelledby={"dx-tab-" + codeTab.value} tabindex={0}>
+            <pre id="dx-code-panel" class="zk-code-pre" role="tabpanel" aria-labelledby={"dx-tab-" + codeTab.value} tabIndex={0}>
               <code id="dx-playground-code">{SOURCE_CODE}</code>
             </pre>
           </div>
@@ -281,8 +281,8 @@ export function DeveloperExperienceSection() {
                 <strong>{updates.value}</strong>
               </div>
               <div class="zk-telemetry-cell">
-                <span>Parent re-mounts</span>
-                <strong>0</strong>
+                <span>Rendering model</span>
+                <strong>Native DOM</strong>
               </div>
             </div>
           </div>
