@@ -1,5 +1,8 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
+import { gzipSync } from "node:zlib";
+import { generateSitemaps } from "@zaakiyjs/seo";
+import { generateSocialCard } from "./social-card.mjs";
 import { compile, parseToIR, optimizeIR } from "@zaakiyjs/compiler";
 
 const root = process.cwd();
@@ -22,6 +25,7 @@ for (const [id, name] of samples) {
     css: compiled.css.map(asset => asset.code).join("\n"),
     diagnostics: scrub(diagnostics),
     manifest: scrub(compiled.manifest ?? {}),
+    emittedGzipBytes: gzipSync(compiled.js.map(asset => asset.code).join("\n")).length,
     status: diagnostics.some(d => d.severity === "error") ? "Compiler reported errors" : "Compiled successfully"
   };
   if (diagnostics.some(d => d.severity === "error")) {
@@ -30,3 +34,12 @@ for (const [id, name] of samples) {
   await writeFile(resolve(output, id + ".json"), JSON.stringify(artifacts, null, 2) + "\n");
   await writeFile(resolve(output, id + ".tsx"), source);
 }
+
+const siteURL = "https://zaakiy-js-home.vercel.app";
+const urls = ["/", "/docs/", "/playground/", "/benchmarks/", "/plugins/antigravity/", "/roadmap/", "/changelog/", "/examples/"];
+const sitemap = await generateSitemaps(urls.map(loc => ({loc, published: true})), {siteURL});
+if (sitemap.files.length !== 1 || sitemap.files[0].filename !== "sitemap.xml" || sitemap.files[0].count !== urls.length) {
+  throw new Error("Unexpected site sitemap output");
+}
+await writeFile(resolve(root, "public/sitemap.xml"), sitemap.files[0].xml + "\n");
+await writeFile(resolve(root, "public/social-card.png"), generateSocialCard());

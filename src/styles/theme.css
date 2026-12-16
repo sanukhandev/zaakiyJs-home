@@ -233,7 +233,7 @@ samp {
 .zk-chip-mark {
   display: inline;
   background-color: var(--zk-accent);
-  color: var(--zk-ink);
+  color: #191a23;
   padding: 0.04em 0.34em 0.08em;
   border-radius: var(--zk-radius-chip);
   box-decoration-break: clone;
@@ -296,7 +296,7 @@ samp {
 
 .zk-btn--primary:hover {
   background-color: var(--zk-accent);
-  color: var(--zk-ink);
+  color: #191a23;
   box-shadow: var(--zk-shadow-hard-sm);
 }
 
@@ -313,7 +313,7 @@ samp {
 
 .zk-btn--accent {
   background-color: var(--zk-accent);
-  color: var(--zk-ink);
+  color: #191a23;
   border-color: var(--zk-accent);
 }
 
@@ -378,7 +378,7 @@ samp {
   padding: 0.08em 0.28em;
   border-radius: 6px;
   background: var(--zk-accent);
-  color: var(--zk-ink);
+  color: #191a23;
   font-size: 0.78em;
   vertical-align: 0.04em;
 }
@@ -393,7 +393,7 @@ samp {
   font-style: normal;
   letter-spacing: 0.015em;
   background-color: var(--zk-accent);
-  color: var(--zk-ink);
+  color: #191a23;
   padding: 0.03em 0.34em;
   border-radius: 6px;
   display: inline;
@@ -403,7 +403,7 @@ samp {
 
 .zk-brand--light .zk-brand-js {
   background: var(--zk-accent);
-  color: var(--zk-ink);
+  color: #191a23;
 }
 
 @keyframes zkStarOrbit {
@@ -623,7 +623,7 @@ samp {
 .zk-hero-mark {
   display: inline-block;
   background-color: var(--zk-accent);
-  color: var(--zk-ink);
+  color: #191a23;
   padding: 0.02em 0.24em 0.06em;
   border-radius: 10px;
 }
@@ -681,7 +681,7 @@ samp {
 
 .zk-hero-cli-copy:hover {
   background: var(--zk-accent);
-  color: var(--zk-ink);
+  color: #191a23;
   border-color: var(--zk-accent);
 }
 
@@ -717,7 +717,7 @@ samp {
   font-size: 0.72rem;
   font-weight: 700;
   background: var(--zk-accent);
-  color: var(--zk-ink);
+  color: #191a23;
   padding: 0.18rem 0.55rem;
   border-radius: 999px;
   border: 1px solid var(--zk-border);
@@ -880,7 +880,7 @@ samp {
 
 .zk-feature-card--green {
   background-color: var(--zk-accent);
-  color: var(--zk-ink);
+  color: #191a23;
 }
 
 .zk-feature-card--dark {
@@ -915,7 +915,7 @@ samp {
 
 .zk-feature-chip--green {
   background-color: var(--zk-accent);
-  color: var(--zk-ink);
+  color: #191a23;
 }
 
 .zk-feature-chip--white {
@@ -1138,7 +1138,7 @@ samp {
 
 .zk-stage-btn--active {
   background: var(--zk-accent);
-  color: var(--zk-ink);
+  color: #191a23;
   box-shadow: var(--zk-shadow-hard);
 }
 
@@ -1249,7 +1249,7 @@ samp {
 
 .zk-arch-ctrl-btn--primary:hover {
   background: var(--zk-accent);
-  color: var(--zk-ink);
+  color: #191a23;
 }
 
 .zk-arch-grid {
@@ -1314,7 +1314,7 @@ samp {
 
 .zk-pulse-chip--lime {
   background: var(--zk-accent);
-  color: var(--zk-ink);
+  color: #191a23;
 }
 
 .zk-pulse-wire {
@@ -1363,7 +1363,7 @@ samp {
   font-size: 0.82rem;
   font-weight: 600;
   background: var(--zk-accent);
-  color: var(--zk-ink);
+  color: #191a23;
   padding: 0.25rem 0.65rem;
   border-radius: var(--zk-radius-chip);
   margin-bottom: 0.9rem;
@@ -1927,7 +1927,7 @@ samp {
   padding: 0.3rem 0.75rem;
   border-radius: 999px;
   background: var(--zk-accent);
-  color: var(--zk-ink);
+  color: #191a23;
   font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -1978,7 +1978,7 @@ samp {
   font-size: 1.1rem;
   font-weight: 700;
   background: var(--zk-accent);
-  color: var(--zk-ink);
+  color: #191a23;
   padding: 0.3rem 0.6rem;
   border-radius: 10px;
   flex-shrink: 0;
@@ -2770,3 +2770,8 @@ samp {
 :root[data-appearance="dark"] .zk-header { background:var(--zk-bg); }
 :root[data-appearance="dark"] .zk-btn--secondary { border-color:var(--zk-border); }
 :root[data-appearance="dark"] .zk-resource-card .zk-doc-table { color:var(--zk-ink); }
+
+/* Keep light fallback assets readable in dark mode without changing their artwork. */
+:root[data-appearance="dark"] .zk-hero-visual { background:#f3f3f3; border-radius:18px; }
+:root[data-appearance="dark"] .zk-btn--secondary:hover { color:var(--zk-ink); }
+.zk-resource-code code { color:inherit; }

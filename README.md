@@ -26,3 +26,13 @@ The existing `PLUGIN_ACCEPTANCE_REPORT.md` is historical local evidence, not a C
 ## Release
 
 Review and merge only after build and browser checks pass. No npm publication or production deployment is triggered by these quality gates.
+
+## Developer resources
+
+The site has separate static HTML entrypoints for home, docs, playground, benchmarks, Antigravity, examples, roadmap and changelog. Each contains an indexable summary and navigation before JavaScript; the client replaces the summary on mount. This is not full-page SSR or hydration.
+
+`pnpm generate:site` generates the compiler playground artifacts using the pinned Node-only compiler, creates a deterministic PNG social card, and generates a sitemap with `@zaakiyjs/seo`. The playground renders three trusted TSX fixtures with actual native ZaakiyJS components. It displays optimized IR, emitted code, diagnostics, manifest, standalone emitted gzip bytes and a scoped MutationObserver count. It does not evaluate arbitrary visitor input or ship the compiler into the browser.
+
+The dark/light choice is applied before mounting and persisted locally. Benchmark values are historical fixtures, not fresh measurements.
+
+Native Router and general SSR/hydration integration require compatible certified tarballs not present in this repository. Do not silently replace the pinned runtime or represent the static fallback as hydration. Full arbitrary-source playground, downloadable project bundles, per-release documentation snapshots, font self-hosting, and new performance certification are later work.

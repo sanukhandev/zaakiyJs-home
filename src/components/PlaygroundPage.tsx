@@ -8,7 +8,7 @@ type ExampleId = "signals" | "conditional" | "keyed";
 type ArtifactKey = "source" | "ir" | "javascript" | "css" | "diagnostics" | "manifest";
 interface Artifacts {
   source: string; ir: string; javascript: string; css: string;
-  diagnostics: string; manifest: string; status: string;
+  diagnostics: string; manifest: string; status: string; emittedGzipBytes: number;
 }
 
 export function PlaygroundPage() {
@@ -16,6 +16,9 @@ export function PlaygroundPage() {
   const view = signal<ArtifactKey>("source");
   const code = signal("");
   const status = signal("Loading compiler artifacts…");
+  const gzipBytes = signal(0);
+  const mutations = signal(0);
+  let observer: MutationObserver | undefined;
   let current: Artifacts | undefined;
   let controller: AbortController | undefined;
   let disposed = false;
@@ -32,6 +35,7 @@ export function PlaygroundPage() {
     example.value = id;
     current = undefined;
     code.value = "";
+    gzipBytes.value = 0;
     status.value = "Loading compiler artifacts…";
     try {
       const response = await fetch("/playground-data/" + id + ".json", { signal: request.signal });
@@ -43,14 +47,20 @@ export function PlaygroundPage() {
       if (disposed || request.signal.aborted) return;
       current = data;
       status.value = data.status;
+      gzipBytes.value = Number.isFinite(data.emittedGzipBytes) ? data.emittedGzipBytes : 0;
       showArtifact(view.value);
     } catch {
       if (!disposed && !request.signal.aborted) status.value = "Compiler artifacts unavailable. Run the site generation step and reload.";
     }
   };
   onMount(() => {
+    const preview = document.getElementById("playground-preview");
+    if (preview && typeof MutationObserver !== "undefined") {
+      observer = new MutationObserver(records => { mutations.value += records.length; });
+      observer.observe(preview, {subtree: true, attributes: true, childList: true, characterData: true});
+    }
     void load("signals");
-    return () => { disposed = true; controller?.abort(); };
+    return () => { disposed = true; controller?.abort(); observer?.disconnect(); };
   });
 
   return (
@@ -77,14 +87,20 @@ export function PlaygroundPage() {
               <button type="button" aria-pressed={view.value === "manifest"} onClick={() => showArtifact("manifest")}>Manifest</button>
             </div>
             <p role="status">{status.value}</p>
+            <p>Standalone emitted JavaScript (gzip, not a full bundled application): {gzipBytes.value} bytes</p>
             <pre class="zk-resource-code" tabIndex={0}><code>{code.value}</code></pre>
             <a class="zk-btn zk-btn--secondary" href={"/playground-data/" + example.value + ".tsx"} download={true}>Download example</a>
           </div>
           <div class="zk-resource-card">
             <h2>Live native DOM preview</h2>
-            <div hidden={example.value !== "signals"}><SignalExample /></div>
-            <div hidden={example.value !== "conditional"}><ConditionalExample /></div>
-            <div hidden={example.value !== "keyed"}><KeyedExample /></div>
+            <div id="playground-preview">
+              <div hidden={example.value !== "signals"}><SignalExample /></div>
+              <div hidden={example.value !== "conditional"}><ConditionalExample /></div>
+              <div hidden={example.value !== "keyed"}><KeyedExample /></div>
+            </div>
+            <p>Observed DOM mutation records: <strong>{mutations.value}</strong></p>
+            <button class="zk-btn zk-btn--secondary" type="button" onClick={() => { observer?.takeRecords(); mutations.value = 0; }}>Reset mutation counter</button>
+            <p>Counts MutationObserver records inside the preview, including example switches; not a benchmark or a count of component renders.</p>
             <p>Preview components are compiled using the same checked-in TSX sources at build time. The compiler is not shipped to this browser.</p>
           </div>
         </div>

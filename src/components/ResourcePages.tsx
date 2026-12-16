@@ -2,10 +2,6 @@ import { signal } from "@zaakiyjs/signals";
 
 export function BenchmarksPage() {
   const browser = signal<"chromium" | "firefox" | "webkit">("chromium");
-  const z = () => browser.value === "chromium" ? "22.86" : browser.value === "firefox" ? "17.00" : "24.00";
-  const react = () => browser.value === "chromium" ? "30.86" : browser.value === "firefox" ? "19.55" : "438.00";
-  const vue = () => browser.value === "chromium" ? "32.00" : browser.value === "firefox" ? "26.00" : "40.00";
-  const angular = () => browser.value === "chromium" ? "1813.90" : browser.value === "firefox" ? "2278.10" : "1184.65";
   return (
     <section class="zk-section"><div class="zk-container">
       <h1 class="zk-chip-heading"><span class="zk-chip-mark">Performance</span> evidence</h1>
@@ -17,10 +13,10 @@ export function BenchmarksPage() {
       </div>
       <div class="zk-resource-card"><h2>Hydration p95 (ms)</h2>
         <table class="zk-doc-table"><thead><tr><th>Framework</th><th>p95</th></tr></thead><tbody>
-          <tr><th>ZaakiyJS</th><td>{z()}</td></tr>
-          <tr><th>React 19.2.4</th><td>{react()}</td></tr>
-          <tr><th>Vue 3.5.44</th><td>{vue()}</td></tr>
-          <tr><th>Angular 21.2.26</th><td>{angular()}</td></tr>
+          <tr><th>ZaakiyJS</th><td>{browser.value === "chromium" ? "22.86" : browser.value === "firefox" ? "17.00" : "24.00"}</td></tr>
+          <tr><th>React 19.2.4</th><td>{browser.value === "chromium" ? "30.86" : browser.value === "firefox" ? "19.55" : "438.00"}</td></tr>
+          <tr><th>Vue 3.5.44</th><td>{browser.value === "chromium" ? "32.00" : browser.value === "firefox" ? "26.00" : "40.00"}</td></tr>
+          <tr><th>Angular 21.2.26</th><td>{browser.value === "chromium" ? "1813.90" : browser.value === "firefox" ? "2278.10" : "1184.65"}</td></tr>
         </tbody></table>
         <p>React WebKit and Angular results should be interpreted only in the context of the matched fixture. Investigate raw distributions before drawing conclusions.</p>
       </div>
