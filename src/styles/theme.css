@@ -331,6 +331,12 @@ samp {
 /* ==========================================================================
    Section A — Navigation
    ========================================================================== */
+.zk-header > .zk-container,
+.zk-header .zk-mobile-drawer > .zk-container {
+  max-width: none;
+  width: 100%;
+}
+
 .zk-header {
   position: sticky;
   top: 0;

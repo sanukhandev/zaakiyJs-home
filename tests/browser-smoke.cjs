@@ -50,6 +50,8 @@ const server = createServer(async (req, res) => {
       const overflow = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, viewport: innerWidth, elements: [...document.querySelectorAll("body *")].filter(el => { const r = el.getBoundingClientRect(); if (!r.width || r.right <= innerWidth + 1) return false; for (let p=el.parentElement; p && p!==document.body; p=p.parentElement) { if (/^(auto|scroll|hidden|clip)$/.test(getComputedStyle(p).overflowX) && p.getBoundingClientRect().right <= innerWidth + 1) return false; } return true; }).map(el=>({tag:el.tagName, class:el.getAttribute("class"), right:Math.round(el.getBoundingClientRect().right), width:Math.round(el.getBoundingClientRect().width)})).sort((a,b)=>b.right-a.right).slice(0,20) }));
       assert.ok(overflow.width <= overflow.viewport + 1, "Horizontal overflow at " + width + ": " + JSON.stringify(overflow));
     }
+    const navShell = await page.locator(".zk-header > .zk-container").boundingBox();
+    assert.ok(navShell && navShell.width >= 2559 && Math.abs(navShell.x) <= 1, "Navbar must span the full desktop viewport");
     const shell = await page.locator("#home-hero .zk-container").boundingBox();
     assert.ok(shell && shell.width <= 1241, "Homepage must retain a contained desktop layout");
     assert.ok(Math.abs(shell.x - (2560 - shell.x - shell.width)) <= 2, "Homepage shell must be centered");
@@ -59,6 +61,8 @@ const server = createServer(async (req, res) => {
     assert.equal(new URL(page.url()).pathname, "/docs/");
     assert.equal(await page.locator("#hero-heading").count(),0,"Homepage must not mount in docs");
     await page.setViewportSize({width: 2560, height: 900});
+    const docsNav = await page.locator(".zk-header > .zk-container").boundingBox();
+    assert.ok(docsNav && docsNav.width >= 2559, "Docs navbar must span the full viewport");
     const reader = await page.locator(".zk-docs-content").boundingBox();
     const docShell = await page.locator(".zk-docs-page > .zk-container").boundingBox();
     const sidebar = await page.locator(".zk-docs-sidebar").boundingBox();
