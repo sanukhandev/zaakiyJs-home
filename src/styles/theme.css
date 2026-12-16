@@ -2793,3 +2793,15 @@ samp {
 .zk-table-wrap, .zk-doc-table-shell, .zk-resource-code, .zk-code-box { max-width:100%; overflow-x:auto; }
 .zk-resource-card, .zk-docs-content, .zk-docs-sidebar { min-width:0; }
 @media(max-width:480px) { .zk-brand { font-size:1.15rem; gap:.3rem; } .zk-brand-mark { width:28px; height:28px; } .zk-theme-toggle { padding:.4rem .5rem; } .zk-menu-toggle { width:38px; height:38px; } }
+
+/* Long display words must wrap inside the mobile hero instead of extending the page. */
+.zk-hero-copy-col { min-width:0; max-width:100%; }
+.zk-hero-title { white-space:normal; overflow-wrap:anywhere; }
+.zk-hero-italic, .zk-hero-mark { max-width:100%; overflow-wrap:anywhere; }
+@media(max-width:480px) {
+  .zk-hero-title { font-size:clamp(1.8rem, 8.5vw, 2.5rem); }
+  .zk-hero-italic { display:inline-block; }
+  .zk-hero-mark { white-space:normal; }
+  .zk-nav-inner { flex-wrap:wrap; }
+  .zk-compare-shell { min-width:0; max-width:100%; padding:1rem; }
+}

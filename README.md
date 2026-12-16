@@ -46,3 +46,5 @@ The website guide now includes 30 chapters, including a multi-file catalog tutor
 Additional recipes cover a runnable local read-only Node catalog endpoint, Vite development proxy, validated data repository, asynchronous native page, template plans, lazy route adapters and consent-gated telemetry. Production write endpoints, identity, persistence and payment infrastructure remain application responsibilities.
 
 The handbook is maintained as semantic HTML in docs/index.html. Code examples are escaped inert text, not JavaScript imports; ZaakiyJS mounts the navigation/footer and owns search/copy listeners. This avoids shipping 30 chapters as executable DOM construction code and preserves the compiler server-only import guard.
+
+The homepage's seven informational sections are delivered as static HTML. Interactive navigation, hero, compiler pipeline, developer demo and footer are compiled ZaakiyJS components mounted into independent owners. This preserves the native framework demonstrations while avoiding executable code for immutable content; it is not full SSR or hydration.
