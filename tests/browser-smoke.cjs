@@ -45,20 +45,24 @@ const server = createServer(async (req, res) => {
     const before = await counter.textContent();
     await page.locator("#developer-experience").getByRole("button", { name: /increment/i }).first().click();
     assert.notEqual(await counter.textContent(), before, "Counter must update");
-    let previousBodySize = 0;
     for (const width of [320, 390, 768, 1080, 1440, 1920, 2560]) {
       await page.setViewportSize({width, height: 900});
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       const overflow = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, viewport: innerWidth, elements: [...document.querySelectorAll("body *")].filter(el => { const r = el.getBoundingClientRect(); if (!r.width || r.right <= innerWidth + 1) return false; for (let p=el.parentElement; p && p!==document.body; p=p.parentElement) { if (/^(auto|scroll|hidden|clip)$/.test(getComputedStyle(p).overflowX) && p.getBoundingClientRect().right <= innerWidth + 1) return false; } return true; }).map(el=>({tag:el.tagName, class:el.getAttribute("class"), right:Math.round(el.getBoundingClientRect().right), width:Math.round(el.getBoundingClientRect().width)})).sort((a,b)=>b.right-a.right).slice(0,20) }));
       assert.ok(overflow.width <= overflow.viewport + 1, "Horizontal overflow at " + width + ": " + JSON.stringify(overflow));
       const type = await page.evaluate(() => {
         const body = getComputedStyle(document.body);
         const card = getComputedStyle(document.querySelector(".zk-feature-desc"));
         const hero = getComputedStyle(document.querySelector("#hero-heading"));
-        return { body: parseFloat(body.fontSize), bodyLine: parseFloat(body.lineHeight), card: parseFloat(card.fontSize), hero: parseFloat(hero.fontSize) };
+        return { body: parseFloat(body.fontSize), bodyLine: parseFloat(body.lineHeight), card: parseFloat(card.fontSize), hero: parseFloat(hero.fontSize), root: parseFloat(getComputedStyle(document.documentElement).fontSize), viewport: innerWidth };
       });
       assert.ok(type.body >= 16 && type.card >= 16 && type.bodyLine / type.body >= 1.6, "Readable body and card typography at " + width);
-      assert.ok(type.body >= previousBodySize && type.body <= 18.1 && type.hero <= 56.1, "Bounded fluid typography at " + width);
-      previousBodySize = type.body;
+      assert.equal(type.viewport, width, "Viewport resize must settle before sampling type");
+      // Evaluate the declared fluid scale at this viewport independently.
+      // Allow only subpixel rounding and classic scrollbar differences.
+      const expectedBody = Math.min(type.root * 1.125, Math.max(type.root, type.root * .97 + width * .0016));
+      assert.ok(Math.abs(type.body - expectedBody) <= .15 && type.body <= 18.1 && type.hero <= 56.1,
+        "Bounded fluid typography at " + width + ": " + JSON.stringify({ ...type, expectedBody }));
     }
     const navShell = await page.locator(".zk-header > .zk-container").boundingBox();
     assert.ok(navShell && navShell.width >= 2559 && Math.abs(navShell.x) <= 1, "Navbar must span the full desktop viewport");
