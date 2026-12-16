@@ -10,6 +10,7 @@ export interface HeroProps {
 }
 
 export function Hero(props: HeroProps) {
+  const heroCount = signal(0);
   const copyState = signal<"idle" | "copying" | "copied" | "failed">("idle");
   let disposed = false;
   onMount(() => {
@@ -115,6 +116,10 @@ export function Hero(props: HeroProps) {
             </div>
             <div class="zk-hero-visual">
               <HeroIllustration />
+            </div>
+            <div class="zk-hero-live">
+              <div><span class="zk-status-pill">Live native signal</span><p><code>count.value</code>: <strong aria-live="polite">{heroCount.value}</strong></p></div>
+              <div class="zk-resource-controls"><button type="button" onClick={() => { heroCount.value += 1; }}>Increment</button><button type="button" onClick={() => { heroCount.value = 0; }}>Reset</button></div>
             </div>
           </div>
         </div>

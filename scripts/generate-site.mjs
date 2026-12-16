@@ -18,14 +18,15 @@ for (const [id, name] of samples) {
   const diagnostics = compiled.diagnostics.map(d => ({ code: d.code, severity: d.severity, message: d.message, line: d.span?.start.line, column: d.span?.start.column }));
   // Never publish the checkout path or source-map absolute paths.
   const scrub = value => JSON.stringify(value, null, 2).split(root.replaceAll("\\", "/")).join(".").split(root.replaceAll("\\", "\\\\")).join(".");
+  const emitted = compiled.js.map(asset => asset.code.replace(/^\/\/# sourceMappingURL=.*$/gm, "")).join("\n");
   const artifacts = {
     source,
     ir: scrub(optimizeIR(parsed.document)),
-    javascript: compiled.js.map(asset => asset.code.replace(/^\/\/# sourceMappingURL=.*$/gm, "")).join("\n"),
+    javascript: emitted,
     css: compiled.css.map(asset => asset.code).join("\n"),
     diagnostics: scrub(diagnostics),
     manifest: scrub(compiled.manifest ?? {}),
-    emittedGzipBytes: gzipSync(compiled.js.map(asset => asset.code).join("\n")).length,
+    emittedGzipBytes: gzipSync(emitted).length,
     status: diagnostics.some(d => d.severity === "error") ? "Compiler reported errors" : "Compiled successfully"
   };
   if (diagnostics.some(d => d.severity === "error")) {
@@ -37,7 +38,7 @@ for (const [id, name] of samples) {
 
 const siteURL = "https://zaakiy-js-home.vercel.app";
 const urls = ["/", "/docs/", "/playground/", "/benchmarks/", "/plugins/antigravity/", "/roadmap/", "/changelog/", "/examples/"];
-const sitemap = await generateSitemaps(urls.map(loc => ({loc, published: true})), {siteURL});
+const sitemap = await generateSitemaps(urls.map(loc => ({loc, published: true})), {siteURL, trailingSlash: "always"});
 if (sitemap.files.length !== 1 || sitemap.files[0].filename !== "sitemap.xml" || sitemap.files[0].count !== urls.length) {
   throw new Error("Unexpected site sitemap output");
 }

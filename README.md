@@ -36,3 +36,5 @@ The site has separate static HTML entrypoints for home, docs, playground, benchm
 The dark/light choice is applied before mounting and persisted locally. Benchmark values are historical fixtures, not fresh measurements.
 
 Native Router and general SSR/hydration integration require compatible certified tarballs not present in this repository. Do not silently replace the pinned runtime or represent the static fallback as hydration. Full arbitrary-source playground, downloadable project bundles, per-release documentation snapshots, font self-hosting, and new performance certification are later work.
+
+The documentation includes title and optional full-content chapter search, source-baseline labeling, copyable snippets and migration/troubleshooting guidance. This is one beta source guide, not a multi-release documentation archive. The homepage also includes a live signal counter.

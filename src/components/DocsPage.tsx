@@ -1,3 +1,4 @@
+import { onMount } from "@zaakiyjs/core";
 import { signal } from "@zaakiyjs/signals";
 import {
   DOC_BRAND_THEME_SNIPPET,
@@ -20,12 +21,21 @@ export interface DocsPageProps {
   readonly onBackHome: () => void;
 }
 
-function matchesChapter(title: string, query: string): boolean {
-  return title.toLowerCase().includes(query.trim().toLowerCase());
+function matchesChapter(title: string, query: string, body: string): boolean {
+  return (title + " " + body).toLowerCase().includes(query.trim().toLowerCase());
 }
 
 export function DocsPage(props: DocsPageProps) {
   const chapterQuery = signal("");
+  const searchBody = signal(false);
+  const chapterIndex = signal<Readonly<Record<string, string>>>({});
+  onMount(() => {
+    const index: Record<string, string> = {};
+    document.querySelectorAll<HTMLElement>(".zk-doc-section[id]").forEach(section => {
+      index[section.id] = section.textContent ?? "";
+    });
+    chapterIndex.value = index;
+  });
   const filterChapters = (event: InputEvent) => {
     if (event.currentTarget instanceof HTMLInputElement) {
       chapterQuery.value = event.currentTarget.value;
@@ -56,7 +66,7 @@ export function DocsPage(props: DocsPageProps) {
                 <span>Report an Issue</span>
               </a>
             </div>
-            <span class="zk-status-pill">MIT Open Source · ZaakiyV3RSE</span>
+            <span class="zk-status-pill">MIT Open Source · 0.1.0-beta.0 source guide</span>
           </div>
 
           <h1 class="zk-docs-title">
@@ -73,23 +83,25 @@ export function DocsPage(props: DocsPageProps) {
           {/* Left Sticky Sidebar Navigation */}
           <aside class="zk-docs-sidebar" aria-label="Documentation chapters">
             <nav class="zk-docs-toc">
-              <span class="zk-docs-toc-label">Complete Guide (13 Chapters)</span>
+              <span class="zk-docs-toc-label">Complete Guide (14 Chapters)</span>
               <label htmlFor="doc-chapter-filter">Find a chapter</label>
-              <input id="doc-chapter-filter" type="search" placeholder="Search chapter titles" aria-controls="docs-chapter-list" onInput={filterChapters} />
+              <input id="doc-chapter-filter" type="search" placeholder="Search documentation" aria-controls="docs-chapter-list" onInput={filterChapters} />
+              <button type="button" class="zk-theme-toggle" aria-pressed={searchBody.value} onClick={() => { searchBody.value = !searchBody.value; }}>{searchBody.value ? "Search titles only" : "Include chapter content"}</button>
               <ul id="docs-chapter-list" class="zk-docs-toc-list">
-                <li hidden={!matchesChapter("1. Overview", chapterQuery.value)}><a href="#doc-overview">1. Overview</a></li>
-                <li hidden={!matchesChapter("2. Installation, Config & CLI", chapterQuery.value)}><a href="#doc-quickstart">2. Installation, Config & CLI</a></li>
-                <li hidden={!matchesChapter("3. How It Works: Compiler & IR", chapterQuery.value)}><a href="#doc-compiler">3. How It Works: Compiler & IR</a></li>
-                <li hidden={!matchesChapter("4. Signals, Ownership & Stores", chapterQuery.value)}><a href="#doc-signals">4. Signals, Ownership & Stores</a></li>
-                <li hidden={!matchesChapter("5. SOLID/MVVM & Routing", chapterQuery.value)}><a href="#doc-mvvm-router">5. SOLID/MVVM & Routing</a></li>
-                <li hidden={!matchesChapter("6. Forms & Validation", chapterQuery.value)}><a href="#doc-forms">6. Forms & Validation</a></li>
-                <li hidden={!matchesChapter("7. HTTP & Abortable Async", chapterQuery.value)}><a href="#doc-http-async">7. HTTP & Abortable Async</a></li>
-                <li hidden={!matchesChapter("8. Auth, Proxy & Security", chapterQuery.value)}><a href="#doc-auth-security">8. Auth, Proxy & Security</a></li>
-                <li hidden={!matchesChapter("9. Theming, Config & Branding", chapterQuery.value)}><a href="#doc-theming-branding">9. Theming, Config & Branding</a></li>
-                <li hidden={!matchesChapter("10. Native Motion & A11y", chapterQuery.value)}><a href="#doc-motion-a11y">10. Native Motion & A11y</a></li>
-                <li hidden={!matchesChapter("11. SSR, Hydration & SEO", chapterQuery.value)}><a href="#doc-ssr-seo">11. SSR, Hydration & SEO</a></li>
-                <li hidden={!matchesChapter("12. Benchmarks, Roadmap & Issues", chapterQuery.value)}><a href="#doc-benchmarks">12. Benchmarks, Roadmap & Issues</a></li>
-                <li hidden={!matchesChapter("13. Package Ecosystem", chapterQuery.value)}><a href="#doc-ecosystem">13. Package Ecosystem</a></li>
+                <li hidden={!matchesChapter("1. Overview", chapterQuery.value, searchBody.value ? chapterIndex.value["doc-overview"] ?? "" : "")}><a href="#doc-overview">1. Overview</a></li>
+                <li hidden={!matchesChapter("2. Installation, Config & CLI", chapterQuery.value, searchBody.value ? chapterIndex.value["doc-quickstart"] ?? "" : "")}><a href="#doc-quickstart">2. Installation, Config & CLI</a></li>
+                <li hidden={!matchesChapter("3. How It Works: Compiler & IR", chapterQuery.value, searchBody.value ? chapterIndex.value["doc-compiler"] ?? "" : "")}><a href="#doc-compiler">3. How It Works: Compiler & IR</a></li>
+                <li hidden={!matchesChapter("4. Signals, Ownership & Stores", chapterQuery.value, searchBody.value ? chapterIndex.value["doc-signals"] ?? "" : "")}><a href="#doc-signals">4. Signals, Ownership & Stores</a></li>
+                <li hidden={!matchesChapter("5. SOLID/MVVM & Routing", chapterQuery.value, searchBody.value ? chapterIndex.value["doc-mvvm-router"] ?? "" : "")}><a href="#doc-mvvm-router">5. SOLID/MVVM & Routing</a></li>
+                <li hidden={!matchesChapter("6. Forms & Validation", chapterQuery.value, searchBody.value ? chapterIndex.value["doc-forms"] ?? "" : "")}><a href="#doc-forms">6. Forms & Validation</a></li>
+                <li hidden={!matchesChapter("7. HTTP & Abortable Async", chapterQuery.value, searchBody.value ? chapterIndex.value["doc-http-async"] ?? "" : "")}><a href="#doc-http-async">7. HTTP & Abortable Async</a></li>
+                <li hidden={!matchesChapter("8. Auth, Proxy & Security", chapterQuery.value, searchBody.value ? chapterIndex.value["doc-auth-security"] ?? "" : "")}><a href="#doc-auth-security">8. Auth, Proxy & Security</a></li>
+                <li hidden={!matchesChapter("9. Theming, Config & Branding", chapterQuery.value, searchBody.value ? chapterIndex.value["doc-theming-branding"] ?? "" : "")}><a href="#doc-theming-branding">9. Theming, Config & Branding</a></li>
+                <li hidden={!matchesChapter("10. Native Motion & A11y", chapterQuery.value, searchBody.value ? chapterIndex.value["doc-motion-a11y"] ?? "" : "")}><a href="#doc-motion-a11y">10. Native Motion & A11y</a></li>
+                <li hidden={!matchesChapter("11. SSR, Hydration & SEO", chapterQuery.value, searchBody.value ? chapterIndex.value["doc-ssr-seo"] ?? "" : "")}><a href="#doc-ssr-seo">11. SSR, Hydration & SEO</a></li>
+                <li hidden={!matchesChapter("12. Benchmarks, Roadmap & Issues", chapterQuery.value, searchBody.value ? chapterIndex.value["doc-benchmarks"] ?? "" : "")}><a href="#doc-benchmarks">12. Benchmarks, Roadmap & Issues</a></li>
+                <li hidden={!matchesChapter("13. Package Ecosystem", chapterQuery.value, searchBody.value ? chapterIndex.value["doc-ecosystem"] ?? "" : "")}><a href="#doc-ecosystem">13. Package Ecosystem</a></li>
+                <li hidden={!matchesChapter("14. Migration and troubleshooting", chapterQuery.value, searchBody.value ? chapterIndex.value["doc-migration"] ?? "" : "")}><a href="#doc-migration">14. Migration and troubleshooting</a></li>
               </ul>
 
               <div class="zk-docs-sidebar-cta">
@@ -570,6 +582,19 @@ export function DocsPage(props: DocsPageProps) {
               <p><a href="https://github.com/sanukhandev/zaakiyjs/releases">Review framework releases</a> before selecting a version.</p>
               <h3>Optional design intelligence</h3>
               <p>Antigravity is a separate developer plugin, not a browser runtime dependency. Requires Node 22 or later and the installed Antigravity CLI. Follow the <a href="https://github.com/sanukhandev/zaakiyjs/tree/main/plugins/antigravity">plugin guide</a> for its separately gated installation and release.</p>
+            </section>
+
+            <section id="doc-migration" class="zk-doc-section" aria-labelledby="doc-migration-h">
+              <h2 id="doc-migration-h">14. Migration and troubleshooting</h2>
+              <h3>From React</h3>
+              <p>ZaakiyJS components initialize per owner, rather than rerunning on every state update. Replace component render-state dependencies with signals and computed values. Use native event names and the compiler's supported TSX constructs. React hooks and React component libraries are not drop-in compatible.</p>
+              <h3>From Vue</h3>
+              <p>Translate reactive refs and computed values to ZaakiyJS signals. Use explicit TSX expressions and owner-scoped cleanup instead of assuming Vue directives, single-file component support or Vue lifecycle behavior.</p>
+              <h3>Build diagnostics</h3>
+              <p>Preserve TSX in TypeScript, configure jsxImportSource for ZaakiyJS core, and install the matching Vite plugin. Run the typecheck and inspect compiler diagnostics before changing runtime behavior. Do not silence unsupported TSX errors with casts or an alternate JSX runtime.</p>
+              <h3>Installation and release matching</h3>
+              <p>Confirm exact versions in the public registry before installing. If a beta is unavailable, use the documented workspace setup. Keep core, signals, DOM, compiler and Vite plugin versions compatible. This guide describes the 0.1.0-beta.0 source baseline; later releases may change APIs.</p>
+              <p><a href="/playground/">Inspect native examples</a> · <a href="/changelog/">Review release history</a> · <a href="https://github.com/sanukhandev/zaakiyjs/issues">Report reproducible issues</a>.</p>
             </section>
           </div>
         </div>

@@ -45,6 +45,7 @@ export function Navbar(props: NavbarProps) {
   };
 
   const handleOpenDocs = (event: MouseEvent) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
     closeMenu();
     props.onOpenDocs();

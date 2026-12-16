@@ -2775,3 +2775,9 @@ samp {
 :root[data-appearance="dark"] .zk-hero-visual { background:#f3f3f3; border-radius:18px; }
 :root[data-appearance="dark"] .zk-btn--secondary:hover { color:var(--zk-ink); }
 .zk-resource-code code { color:inherit; }
+
+.zk-hero-live { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:.75rem; border-top:1px solid var(--zk-border-subtle); background:var(--zk-bg); padding:1rem 1.25rem; }
+.zk-hero-live p { margin:.5rem 0 0; }
+.zk-hero-live .zk-resource-controls { margin:0; }
+.zk-code-copy-status { display:block; color:#d1d5db; font-size:.8rem; padding:0 .75rem; }
+.zk-code-copy-status:empty { display:none; }
