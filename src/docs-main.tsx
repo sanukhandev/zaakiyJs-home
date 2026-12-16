@@ -3,6 +3,7 @@ import { onMount, onCleanup } from "@zaakiyjs/core";
 import { effect, signal } from "@zaakiyjs/signals";
 import "virtual:zaakiy-styles.css";
 import "./styles/theme.css";
+import { readHighlightedCode, renderHighlightedCode } from "./utils/highlight";
 import { Navbar } from "./components/Navbar";
 import { FinalCtaAndFooter } from "./components/FinalCtaAndFooter";
 
@@ -22,6 +23,29 @@ function DocsNavigation() {
       item: link.parentElement, title: link.textContent ?? "",
       body: document.getElementById(link.hash.slice(1))?.textContent ?? ""
     }));
+    // Keep the original static HTML readable and indexable. Highlight only nearby editors.
+    const editors = Array.from(content.querySelectorAll<HTMLElement>(".zk-mac-code"));
+    const highlight = (editor: HTMLElement) => {
+      const code = editor.querySelector<HTMLElement>("pre code");
+      const language = editor.querySelector(".zk-code-lang")?.textContent ?? "TypeScript";
+      if (code && !code.querySelector(".gh-line")) {
+        renderHighlightedCode(code, code.textContent ?? "", language);
+      }
+    };
+    let editorObserver: IntersectionObserver | undefined;
+    if (typeof IntersectionObserver !== "undefined") {
+      editorObserver = new IntersectionObserver(records => {
+        for (const record of records) {
+          if (record.isIntersecting && record.target instanceof HTMLElement) {
+            highlight(record.target);
+            editorObserver?.unobserve(record.target);
+          }
+        }
+      }, { rootMargin: "400px 0px" });
+      editors.forEach(editor => editorObserver?.observe(editor));
+    } else {
+      editors.forEach(highlight);
+    }
     const updateQuery = () => { query.value = input.value; };
     const toggleMode = () => { includeBody.value = !includeBody.value; };
     const search = effect(() => {
@@ -42,13 +66,13 @@ function DocsNavigation() {
       if (event.target.closest("[data-doc-home]")) { goHome(); return; }
       const button = event.target.closest<HTMLButtonElement>("[data-doc-copy]");
       const block = button?.closest(".zk-mac-code");
-      const code = block?.querySelector("pre code");
+      const code = block?.querySelector<HTMLElement>("pre code");
       const feedback = block?.querySelector(".zk-code-copy-status");
       if (!button || !code || !feedback) return;
       button.disabled = true;
       try {
         if (!navigator.clipboard) throw new Error("Clipboard unavailable");
-        await navigator.clipboard.writeText(code.textContent ?? "");
+        await navigator.clipboard.writeText(readHighlightedCode(code));
         if (button.isConnected) { button.textContent = "Copied"; feedback.textContent = "Code copied."; }
       } catch {
         if (button.isConnected) feedback.textContent = "Clipboard unavailable; select and copy the code manually.";
@@ -58,6 +82,7 @@ function DocsNavigation() {
     mode.addEventListener("click", toggleMode);
     content.addEventListener("click", click);
     onCleanup(() => {
+      editorObserver?.disconnect();
       search.dispose();
       input.removeEventListener("input", updateQuery);
       mode.removeEventListener("click", toggleMode);

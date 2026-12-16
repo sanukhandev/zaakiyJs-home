@@ -48,3 +48,9 @@ Additional recipes cover a runnable local read-only Node catalog endpoint, Vite 
 The handbook is maintained as semantic HTML in docs/index.html. Code examples are escaped inert text, not JavaScript imports; ZaakiyJS mounts the navigation/footer and owns search/copy listeners. This avoids shipping 30 chapters as executable DOM construction code and preserves the compiler server-only import guard.
 
 The homepage's seven informational sections are delivered as static HTML. Interactive navigation, hero, compiler pipeline, developer demo and footer are compiled ZaakiyJS components mounted into independent owners. This preserves the native framework demonstrations while avoiding executable code for immutable content; it is not full SSR or hydration.
+
+### Content width and reading layout
+
+The shared site shell is centered at a maximum outer width of 1240px, with fluid gutters. Documentation limits its reading column to 800px and prose to 72ch, with a scrollable sticky desktop chapter sidebar and bounded mobile chapter list. Responsive smoke tests cover wide displays up to 2560px. Backgrounds can span the viewport; content is constrained.
+
+The documentation, playground and Antigravity installation panels use shared macOS-style editor chrome and GitHub Dark syntax colors. Documentation is highlighted lazily using safe DOM text nodes, with the original static source retained for exact copying and search. No new runtime dependency or code execution is introduced.

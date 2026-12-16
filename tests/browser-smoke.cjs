@@ -45,16 +45,48 @@ const server = createServer(async (req, res) => {
     const before = await counter.textContent();
     await page.locator("#developer-experience").getByRole("button", { name: /increment/i }).first().click();
     assert.notEqual(await counter.textContent(), before, "Counter must update");
-    for (const width of [320, 390, 768, 1440]) {
+    for (const width of [320, 390, 768, 1080, 1440, 1920, 2560]) {
       await page.setViewportSize({width, height: 900});
       const overflow = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, viewport: innerWidth, elements: [...document.querySelectorAll("body *")].filter(el => { const r = el.getBoundingClientRect(); if (!r.width || r.right <= innerWidth + 1) return false; for (let p=el.parentElement; p && p!==document.body; p=p.parentElement) { if (/^(auto|scroll|hidden|clip)$/.test(getComputedStyle(p).overflowX) && p.getBoundingClientRect().right <= innerWidth + 1) return false; } return true; }).map(el=>({tag:el.tagName, class:el.getAttribute("class"), right:Math.round(el.getBoundingClientRect().right), width:Math.round(el.getBoundingClientRect().width)})).sort((a,b)=>b.right-a.right).slice(0,20) }));
       assert.ok(overflow.width <= overflow.viewport + 1, "Horizontal overflow at " + width + ": " + JSON.stringify(overflow));
     }
+    const shell = await page.locator("#home-hero .zk-container").boundingBox();
+    assert.ok(shell && shell.width <= 1241, "Homepage must retain a contained desktop layout");
+    assert.ok(Math.abs(shell.x - (2560 - shell.x - shell.width)) <= 2, "Homepage shell must be centered");
     await page.setViewportSize({width: 1440, height: 900});
     await page.locator(".zk-hero-actions").getByRole("link", {name: /get started/i}).click();
     await page.locator(".zk-docs-title").waitFor();
     assert.equal(new URL(page.url()).pathname, "/docs/");
     assert.equal(await page.locator("#hero-heading").count(),0,"Homepage must not mount in docs");
+    await page.setViewportSize({width: 2560, height: 900});
+    const reader = await page.locator(".zk-docs-content").boundingBox();
+    const docShell = await page.locator(".zk-docs-page > .zk-container").boundingBox();
+    const sidebar = await page.locator(".zk-docs-sidebar").boundingBox();
+    assert.ok(reader && reader.width <= 801, "Documentation reading column must be capped");
+    assert.ok(docShell && docShell.width <= 1241, "Documentation shell must be capped");
+    assert.ok(sidebar && sidebar.height <= 789, "Sticky chapter list must fit in the viewport");
+    await page.setViewportSize({width: 390, height: 844});
+    const mobileReader = await page.locator(".zk-docs-content").boundingBox();
+    assert.ok(mobileReader && mobileReader.x >= 0 && mobileReader.x + mobileReader.width <= 391, "Documentation must fit mobile viewport");
+    await page.setViewportSize({width: 1440, height: 900});
+    const editor = page.locator(".zk-docs-content .zk-mac-code").first();
+    await editor.scrollIntoViewIfNeeded();
+    await editor.locator(".gh-line").first().waitFor();
+    assert.equal(await editor.locator(".zk-code-dot").count(), 3, "macOS editor chrome");
+    assert.ok(await editor.locator(".gh-line").count() > 1, "Code must have numbered lines");
+    assert.equal(await editor.locator(".gh-ln").first().getAttribute("data-line"), "1");
+    assert.ok(await editor.locator(".gh-cmt, .gh-kw, .gh-fn").count() > 0, "Syntax highlighting");
+    const expectedCode = await page.evaluate(async () => {
+      const raw = await (await fetch("/docs/")).text();
+      const html = new DOMParser().parseFromString(raw, "text/html");
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: {
+        writeText: async value => { window.__copiedEditorSource = value; }
+      } });
+      return html.querySelector(".zk-docs-content .zk-mac-code pre code").textContent;
+    });
+    await editor.getByRole("button", {name:/copy/i}).click();
+    await editor.getByRole("status").filter({hasText:"Code copied."}).waitFor();
+    assert.equal(await page.evaluate(() => window.__copiedEditorSource), expectedCode, "Copy must preserve raw source exactly");
     await page.locator("#doc-chapter-filter").fill("signals");
     assert.equal(await page.locator("#docs-chapter-list li:visible").count(),1);
     await page.locator("#doc-chapter-filter").fill("");

@@ -1,3 +1,5 @@
+import { onMount, onCleanup } from "@zaakiyjs/core";
+import { renderHighlightedCode } from "../utils/highlight";
 import { signal } from "@zaakiyjs/signals";
 
 export function BenchmarksPage() {
@@ -32,13 +34,33 @@ export function BenchmarksPage() {
 }
 
 export function AntigravityPage() {
+  const command = "npm view @zaakiyjs/antigravity@0.1.0 version\nnpx @zaakiyjs/antigravity@0.1.0 install";
+  const copied = signal("");
+  let disposed = false;
+  onMount(() => { renderHighlightedCode(document.getElementById("antigravity-install-code"), command, "Shell"); });
+  onCleanup(() => { disposed = true; });
+  const copy = async () => {
+    try {
+      if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(command);
+      if (!disposed) copied.value = "Copied.";
+    } catch { if (!disposed) copied.value = "Clipboard unavailable. Select the code to copy."; }
+  };
   return (
     <section class="zk-section"><div class="zk-container">
       <h1 class="zk-chip-heading"><span class="zk-chip-mark">Antigravity</span> design intelligence</h1>
       <p class="zk-section-lead">Optional developer-side tooling for design systems, Figma-guided development, native motion and quality review. Not a production browser dependency.</p>
       <div class="zk-resource-card"><h2>Install after registry publication</h2>
         <p>Requires Node 22+ and an installed, signed-in Antigravity CLI. Verify package availability before installing.</p>
-        <pre class="zk-resource-code"><code>{'npm view @zaakiyjs/antigravity@0.1.0 version\nnpx @zaakiyjs/antigravity@0.1.0 install'}</code></pre>
+        <div class="zk-mac-code">
+          <div class="zk-code-header">
+            <div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red" /><span class="zk-code-dot zk-code-dot--yellow" /><span class="zk-code-dot zk-code-dot--green" /></div>
+            <span class="zk-code-tab">terminal.sh</span><span class="zk-code-lang">Shell</span>
+            <button type="button" class="zk-editor-copy" onClick={copy}>Copy</button>
+          </div>
+          <pre class="zk-code-box" tabIndex={0}><code id="antigravity-install-code"></code></pre>
+          <span class="zk-code-copy-status" role="status">{copied.value}</span>
+        </div>
         <p>The explicit installer registers the plugin with Antigravity. No automatic global changes on npm install.</p>
         <p><a href="https://github.com/sanukhandev/zaakiyjs/tree/main/plugins/antigravity">Plugin source, installation and validation guide</a></p>
       </div>
