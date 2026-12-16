@@ -24,13 +24,25 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm build
-      - run: node tests/bundle-budget.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: production-dist
           path: dist
           if-no-files-found: error
           retention-days: 7
+  budget:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: production-dist
+          path: dist
+      - run: node tests/bundle-budget.mjs
   browser:
     needs: build
     runs-on: ubuntu-latest
