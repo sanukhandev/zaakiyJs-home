@@ -74,7 +74,7 @@ export function DocsPage(props: DocsPageProps) {
           <aside class="zk-docs-sidebar" aria-label="Documentation chapters">
             <nav class="zk-docs-toc">
               <span class="zk-docs-toc-label">Complete Guide (13 Chapters)</span>
-              <label for="doc-chapter-filter">Find a chapter</label>
+              <label htmlFor="doc-chapter-filter">Find a chapter</label>
               <input id="doc-chapter-filter" type="search" placeholder="Search chapter titles" aria-controls="docs-chapter-list" onInput={filterChapters} />
               <ul id="docs-chapter-list" class="zk-docs-toc-list">
                 <li hidden={!matchesChapter("1. Overview", chapterQuery.value)}><a href="#doc-overview">1. Overview</a></li>
