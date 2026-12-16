@@ -2859,3 +2859,56 @@ samp {
 @media (min-width: 1080px) and (max-width: 1399px) {
   .zk-nav-links { gap: .65rem; }
 }
+
+/* macOS window chrome + GitHub Dark (VS Code-inspired editor surfaces).
+   Fixed dark palette in both website appearance modes. */
+.zk-mac-code, .zk-code-panel {
+  background: #0d1117;
+  color: #e6edf3;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.13);
+  overflow: hidden;
+  min-width: 0;
+}
+.zk-mac-code .zk-code-header, .zk-code-panel .zk-code-header {
+  background: #161b22;
+  color: #8b949e;
+  padding: .7rem .9rem;
+  gap: .6rem;
+  justify-content: flex-start;
+  min-height: 48px;
+}
+.zk-code-header .zk-code-dots { gap: 6px; flex-shrink: 0; }
+.zk-code-header .zk-code-dot { width: 10px; height: 10px; }
+.zk-code-header .zk-code-tab { background: #0d1117; border: 1px solid #30363d; border-top-color: #58a6ff; border-radius: 5px 5px 0 0; padding: .35rem .65rem; color: #e6edf3; max-width: 100%; }
+.zk-code-header .zk-code-lang { margin-left: auto; color: #a6b0bb; }
+.zk-editor-copy { border: 1px solid #30363d; border-radius: 6px; background: #21262d; color: #e6edf3; padding: .35rem .65rem; font: 500 .75rem/1.4 var(--zk-font-mono); white-space: nowrap; }
+.zk-editor-copy:hover { background: #30363d; border-color: #8b949e; }
+.zk-editor-copy:disabled { opacity: .55; cursor: default; }
+.zk-mac-code .zk-code-box, .zk-docs-content .zk-mac-code .zk-code-box, .zk-code-panel .zk-code-pre {
+  margin: 0; padding: 1rem 0; background: #0d1117; color: #e6edf3;
+  font-family: var(--zk-font-mono); font-size: .825rem; line-height: 1.7; tab-size: 2;
+  white-space: pre; overflow-x: auto; overflow-wrap: normal; word-break: normal;
+  scrollbar-color: #484f58 #0d1117;
+}
+.zk-mac-code pre > code, .zk-code-panel pre > code { display: block; color: inherit; font: inherit; padding: 0; background: transparent; border: 0; }
+.zk-mac-code pre > code:not(:has(.gh-line)) { padding-inline: 1rem; }
+.gh-line { min-height: 1.7em; padding: 0 1rem 0 0; align-items: baseline; }
+.gh-ln { width: 3.1rem; margin-right: .9rem; padding-right: .65rem; border-right: 1px solid #21262d; color: #8b949e; user-select: none; }
+.gh-ln::before { content: attr(data-line); }
+.gh-code { color: #e6edf3; white-space: pre; }
+.gh-kw { color: #ff7b72; }
+.gh-str { color: #a5d6ff; }
+.gh-fn { color: #d2a8ff; }
+.gh-tag { color: #7ee787; }
+.gh-num, .gh-flag, .gh-prop { color: #79c0ff; }
+.gh-cmt { color: #8b949e; }
+.zk-mac-code .zk-code-copy-status { padding: .45rem .9rem; border-top: 1px solid #21262d; color: #a6b0bb; }
+.zk-mac-code .zk-code-copy-status:empty { display: none; }
+.zk-editor-playground .zk-code-box { max-height: 36rem; overflow: auto; }
+@media (max-width: 480px) {
+  .zk-code-header .zk-code-tab { flex: 1 1 8rem; min-width: 0; }
+  .zk-code-header .zk-code-lang { margin-left: 0; }
+  .gh-ln { width: 2.35rem; margin-right: .6rem; padding-right: .4rem; }
+}

@@ -232,7 +232,7 @@
               </p>
 
               <h3>Quick start after beta publication</h3>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">terminal — bash</span><span class="zk-code-lang">CLI</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy terminal — bash">Copy</button></div><pre class="zk-code-box" tabindex="0"><code># 1. Scaffold a new ZaakiyJS app with the CLI (Minimal | Standard | Enterprise)
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">terminal — bash</span><span class="zk-code-lang">CLI</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy terminal — bash">Copy</button></div><pre class="zk-code-box" tabindex="0"><code># 1. Scaffold a new ZaakiyJS app with the CLI (Minimal | Standard | Enterprise)
 npm view @zaakiyjs/cli@0.1.0-beta.0 version
 npx @zaakiyjs/cli@0.1.0-beta.0 start --project my-app
 cd my-app
@@ -250,7 +250,7 @@ npm install -D --save-exact @zaakiyjs/vite-plugin@0.1.0-beta.0 @zaakiyjs/styles@
               </p>
 
               <h3>Workspace setup (pre-release source checkout)</h3>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">workspace-setup.sh</span><span class="zk-code-lang">pnpm</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy workspace-setup.sh">Copy</button></div><pre class="zk-code-box" tabindex="0"><code># Workspace / pre-release source checkout (Node 22, pnpm 10.20.0)
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">workspace-setup.sh</span><span class="zk-code-lang">pnpm</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy workspace-setup.sh">Copy</button></div><pre class="zk-code-box" tabindex="0"><code># Workspace / pre-release source checkout (Node 22, pnpm 10.20.0)
 pnpm install --frozen-lockfile
 pnpm build
 
@@ -267,7 +267,7 @@ pnpm --dir apps/my-app build</code></pre><span class="zk-code-copy-status" role=
                 <code>jsxImportSource: "@zaakiyjs/core"</code> so <code>zaakiyPlugin()</code> 
                 compiles TSX directly into native DOM bindings—never use a React JSX runtime:
               </p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">vite.config.ts + tsconfig.json</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy vite.config.ts + tsconfig.json">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// vite.config.ts
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">vite.config.ts + tsconfig.json</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy vite.config.ts + tsconfig.json">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// vite.config.ts
 import { defineConfig } from &quot;vite&quot;;
 import { zaakiyPlugin } from &quot;@zaakiyjs/vite-plugin&quot;;
 
@@ -287,7 +287,7 @@ export default defineConfig({
 }</code></pre><span class="zk-code-copy-status" role="status"></span></div>
 
               <h3>CLI generators</h3>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">zaakiy-generators.sh</span><span class="zk-code-lang">CLI</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy zaakiy-generators.sh">Copy</button></div><pre class="zk-code-box" tabindex="0"><code># Run inside a scaffolded project; preview writes first.
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">zaakiy-generators.sh</span><span class="zk-code-lang">CLI</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy zaakiy-generators.sh">Copy</button></div><pre class="zk-code-box" tabindex="0"><code># Run inside a scaffolded project; preview writes first.
 zaakiy g component UserCard --dry-run
 zaakiy g feature users --architecture mvvm
 zaakiy g page Products
@@ -338,7 +338,7 @@ zaakiy analyze bundle</code></pre><span class="zk-code-copy-status" role="status
                 listener, observer and resource to a synchronous hierarchical 
                 <code>OwnerScope</code> so registered resources can be disposed deterministically.
               </p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">signals-owner.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy signals-owner.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { signal, computed, effect, batch, flushSync } from &quot;@zaakiyjs/signals&quot;;
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">signals-owner.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy signals-owner.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { signal, computed, effect, batch, flushSync } from &quot;@zaakiyjs/signals&quot;;
 import { createOwner, runWithOwner, ownEffect, onCleanup, disposeOwner } from &quot;@zaakiyjs/core&quot;;
 
 const owner = createOwner();
@@ -386,7 +386,7 @@ disposeOwner(owner); // Dispose registered owned resources</code></pre><span cla
               </ul>
 
               <h3>Owner-scoped routing with guards & abortable loaders</h3>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">routes.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy routes.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// src/routes.tsx — optional Router package, not required for static sites
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">routes.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy routes.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// src/routes.tsx — optional Router package, not required for static sites
 import { createOwner, disposeOwner } from &quot;@zaakiyjs/core&quot;;
 import { createRouter, createBrowserHistory, defineRoute } from &quot;@zaakiyjs/router&quot;;
 
@@ -428,7 +428,7 @@ export async function startSiteRouter(host: Element) {
                 field and array handles, configurable validation triggers, accessible error
                 association and abortable submission handlers.
               </p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">login-form.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy login-form.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// ContactForm.tsx — requires @zaakiyjs/forms and a real server endpoint
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">login-form.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy login-form.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// ContactForm.tsx — requires @zaakiyjs/forms and a real server endpoint
 import { createForm } from &quot;@zaakiyjs/forms&quot;;
 import { signal } from &quot;@zaakiyjs/signals&quot;;
 
@@ -498,7 +498,7 @@ export function ContactForm() {
                 cancelling obsolete requests on owner disposal without patching global
                 Promises.
               </p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">api-client.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy api-client.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { createHttpClient } from &quot;@zaakiyjs/http&quot;;
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">api-client.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy api-client.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { createHttpClient } from &quot;@zaakiyjs/http&quot;;
 import { createResource, createTask } from &quot;@zaakiyjs/async&quot;;
 import { onCleanup } from &quot;@zaakiyjs/core&quot;;
 
@@ -549,7 +549,7 @@ export function createProfileViewModel() {
                 hardened response headers (<code>cache-control: no-store</code>, 
                 <code>x-content-type-options: nosniff</code>):
               </p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">proxy.server.ts</span><span class="zk-code-lang">Server Only</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy proxy.server.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// server/gateway.ts (Node only). Application must implement verifySession.
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">proxy.server.ts</span><span class="zk-code-lang">Server Only</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy proxy.server.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// server/gateway.ts (Node only). Application must implement verifySession.
 import { createServer } from &quot;node:http&quot;;
 import { createProxyRouter, createNodeHttpHandler } from &quot;@zaakiyjs/proxy&quot;;
 import { verifySession } from &quot;./session.js&quot;;
@@ -589,7 +589,7 @@ createServer(createNodeHttpHandler(gateway)).listen(8080);</code></pre><span cla
                 <code>import "virtual:zaakiy-styles.css"</code>—no Tailwind CSS dependency
                 required.
               </p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">zaakiy.config.ts</span><span class="zk-code-lang">Brand Config</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy zaakiy.config.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// zaakiy.config.ts — Centralized brand, typography, motion &amp; light/dark tokens
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">zaakiy.config.ts</span><span class="zk-code-lang">Brand Config</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy zaakiy.config.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// zaakiy.config.ts — Centralized brand, typography, motion &amp; light/dark tokens
 import { defineStyleConfig } from &quot;@zaakiyjs/styles&quot;;
 
 export default defineStyleConfig({
@@ -645,7 +645,7 @@ export default defineStyleConfig({
                 on interruption, dispose on owner unmount and always pass 
                 <code>reducedMotion: "respect"</code>.
               </p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">use-reveal.ts</span><span class="zk-code-lang">Motion</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy use-reveal.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { onMount, onCleanup } from &quot;@zaakiyjs/core&quot;;
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">use-reveal.ts</span><span class="zk-code-lang">Motion</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy use-reveal.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { onMount, onCleanup } from &quot;@zaakiyjs/core&quot;;
 import { animateElement, observeViewport } from &quot;@zaakiyjs/motion&quot;;
 
 export function useReveal(selector: string) {
@@ -689,7 +689,7 @@ export function useReveal(selector: string) {
                 <code>flat-v3</code> hydration entries for documented subsets. General reactive TSX SSR and automatic router hydration integration are not guaranteed. Always keep public CDN cache strictly separated
                 from authenticated user responses.
               </p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">seo-metadata.ts</span><span class="zk-code-lang">SEO</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy seo-metadata.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// Build/server only: install the matching SEO package.
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">seo-metadata.ts</span><span class="zk-code-lang">SEO</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy seo-metadata.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// Build/server only: install the matching SEO package.
 import { defineMetadata, renderMetadata, generateSitemaps } from &quot;@zaakiyjs/seo&quot;;
 
 const siteURL = &quot;https://shop.example.com&quot;;
@@ -938,7 +938,7 @@ const sitemap = await generateSitemaps([
               <p>Build Acme Shop, a responsive catalog with search, a local cart, native navigation, accessible controls and derived totals. Start with the minimal CLI template in chapter 2; choose Standard for an organized feature layout. The sample intentionally has no payment, database or authentication. Those belong to a real backend; later chapters explain their boundaries.</p>
               <h3>Step 1 — Entry HTML</h3>
               <p>Create or replace the root index.html. Vite loads the TSX entry; the #app element is the application mount point.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">index.html</span><span class="zk-code-lang">HTML</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy index.html">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>&lt;!doctype html&gt;
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">index.html</span><span class="zk-code-lang">HTML</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy index.html">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
   &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -952,7 +952,7 @@ const sitemap = await generateSitemaps([
 &lt;/html&gt;</code></pre><span class="zk-code-copy-status" role="status"></span></div>
               <h3>Step 2 — Application component</h3>
               <p>Replace src/App.tsx. A component initializes once per owner; signals keep search and selection reactive without rerunning the component. For uses a stable product ID; the local cart intentionally permits one entry per product. Show switches the empty state. No prices or cart totals from a browser should ever authorize a real payment.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">src/App.tsx</span><span class="zk-code-lang">TSX</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy src/App.tsx">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// src/App.tsx
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">src/App.tsx</span><span class="zk-code-lang">TSX</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy src/App.tsx">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// src/App.tsx
 import { computed, signal } from &quot;@zaakiyjs/signals&quot;;
 import { For, Show } from &quot;@zaakiyjs/core&quot;;
 
@@ -1017,7 +1017,7 @@ export function App() {
 }</code></pre><span class="zk-code-copy-status" role="status"></span></div>
               <h3>Step 3 — Mount the application</h3>
               <p>Replace src/main.tsx. Import the generated utility CSS once, then your local styles. The mount handle owns the application; dispose it if an embedding host removes it.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">src/main.tsx</span><span class="zk-code-lang">TSX</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy src/main.tsx">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// src/main.tsx
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">src/main.tsx</span><span class="zk-code-lang">TSX</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy src/main.tsx">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// src/main.tsx
 import { mount } from &quot;@zaakiyjs/dom&quot;;
 import { App } from &quot;./App&quot;;
 import &quot;virtual:zaakiy-styles.css&quot;;
@@ -1030,7 +1030,7 @@ const application = mount(() =&gt; &lt;App /&gt;, host);
 </code></pre><span class="zk-code-copy-status" role="status"></span></div>
               <h3>Step 4 — Responsive layout</h3>
               <p>Create src/site.css. This sample uses semantic HTML and CSS Grid without a third-party UI runtime; the site can also use the framework's build-time utility styles.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">src/site.css</span><span class="zk-code-lang">CSS</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy src/site.css">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>/* src/site.css */
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">src/site.css</span><span class="zk-code-lang">CSS</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy src/site.css">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>/* src/site.css */
 * { box-sizing: border-box; }
 body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; }
 .site { max-width: 70rem; margin: auto; padding: 1rem; }
@@ -1053,7 +1053,7 @@ button, input { font: inherit; padding: .65rem; }
               <p>Use functions with typed props and one native root as the conservative baseline. State is created during setup; compiler-generated bindings subscribe to signals read in supported expressions. Use class rather than className; native event handlers receive DOM events. Avoid passing signal.value as a component prop when the child must stay reactive.</p>
               <h3>Pass signals and typed callbacks</h3>
               <p>A child reads the same signal, while its parent owns the update action. Do not mutate readonly props.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">CounterFeature.tsx</span><span class="zk-code-lang">TSX</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy CounterFeature.tsx">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { signal } from &quot;@zaakiyjs/signals&quot;;
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">CounterFeature.tsx</span><span class="zk-code-lang">TSX</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy CounterFeature.tsx">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { signal } from &quot;@zaakiyjs/signals&quot;;
 import type { ReadonlySignal } from &quot;@zaakiyjs/core&quot;;
 
 interface CounterProps {
@@ -1073,7 +1073,7 @@ export function CounterFeature() {
               <p>Use component props for data, functions for actions, native HTML for layout, Show for conditional regions and For with by for keyed lists. Keys must be unique and stable; array position is not suitable when items reorder. Nested JSX children/slots require the documented optional IR v2 componentSlots mode; do not assume arbitrary React-style children or prop spread.</p>
               <h3>Lifecycle, refs and cleanup</h3>
               <p>Read browser-only APIs in onMount, use typed ref callbacks for individual elements, and dispose listeners, observers, timers and subscriptions. Do not assume ownership context survives await. Use the returned mount handle when integrating with a host application.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">ConnectionStatus.tsx</span><span class="zk-code-lang">TSX</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy ConnectionStatus.tsx">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { onMount, onCleanup } from &quot;@zaakiyjs/core&quot;;
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">ConnectionStatus.tsx</span><span class="zk-code-lang">TSX</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy ConnectionStatus.tsx">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { onMount, onCleanup } from &quot;@zaakiyjs/core&quot;;
 import { signal } from &quot;@zaakiyjs/signals&quot;;
 
 export function ConnectionStatus() {
@@ -1100,7 +1100,7 @@ export function ConnectionStatus() {
               <p>Prefer local signals for transient UI. Use computed for derived values and batch for logically atomic updates. Use scoped stores for cross-feature state and Core context to inject services. Never use a global mutable singleton for private server request state.</p>
               <h3>Store example</h3>
               <p>State snapshots are read-only; updates go through explicit actions. A store created in the feature owner is disposed with that owner. App-wide stores require an app-root owner; provideStore/requireStore support hierarchical injection.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">cart.store.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy cart.store.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { createStore } from &quot;@zaakiyjs/store&quot;;
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">cart.store.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy cart.store.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { createStore } from &quot;@zaakiyjs/store&quot;;
 
 // Call within an existing app/feature owner.
 export function createCart() {
@@ -1125,7 +1125,7 @@ export function createCart() {
               <p>For public content and static hosting, independent HTML entrypoints are a straightforward option with real links. For application-style navigation, use the optional Router with one owner, explicit page adapters and native outlets. Do not mount a second app owner for a route adapter.</p>
               <h3>Static multi-page example</h3>
               <p>Create matching index.html documents and TSX entries for every input. Use real links such as /about/. The deployment must serve folder index files and correct not-found status. This does not constitute server rendering.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">vite.config.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy vite.config.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// vite.config.ts — static multipage deployment (not SSR)
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">vite.config.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy vite.config.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// vite.config.ts — static multipage deployment (not SSR)
 import { defineConfig } from &quot;vite&quot;;
 import { zaakiyPlugin } from &quot;@zaakiyjs/vite-plugin&quot;;
 
@@ -1151,7 +1151,7 @@ export default defineConfig({
               <p>The styles package can generate light/dark brand values; use data-zaakiy-mode on the root for an explicit scope and keep nested overrides within supported semantics. Persist an explicit preference locally, honor system settings when no choice is made, and check contrast, focus, reflow and reduced motion.</p>
               <h3>Optional component library</h3>
               <p>The UI package exposes native styled controls; the primitives package provides headless overlay/focus behavior. Verify matching version and compiler support before installing. Use native inputs/selects where possible; test custom dialogs with keyboard and screen readers.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">Profile.tsx</span><span class="zk-code-lang">TSX</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy Profile.tsx">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { Button, TextField, Badge } from &quot;@zaakiyjs/ui&quot;;
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">Profile.tsx</span><span class="zk-code-lang">TSX</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy Profile.tsx">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { Button, TextField, Badge } from &quot;@zaakiyjs/ui&quot;;
 import { signal } from &quot;@zaakiyjs/signals&quot;;
 
 export function Profile() {
@@ -1185,7 +1185,7 @@ export function Profile() {
               <p>Keep public assets under public/; import processed assets through Vite where appropriate. Prefer SVG for logos/illustrations and responsive raster formats for photographs. Specify width and height, useful alt text, appropriate sizes and lazy loading below the fold; prioritize the actual hero image.</p>
               <h3>Local image optimization</h3>
               <p>The image package produces local content-addressed WebP/AVIF variants at build time using an explicitly installed processor. It is not an on-demand remote image server. Pin the processor and its dependencies, and generate a trusted manifest; do not ship Sharp to the browser.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">scripts/images.mjs</span><span class="zk-code-lang">JavaScript</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy scripts/images.mjs">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// scripts/images.mjs — Node build, not browser runtime
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">scripts/images.mjs</span><span class="zk-code-lang">JavaScript</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy scripts/images.mjs">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// scripts/images.mjs — Node build, not browser runtime
 import sharp from &quot;sharp&quot;;
 import { createSharpProcessor, optimizeLocalImages } from &quot;@zaakiyjs/image/node&quot;;
 const { manifest } = await optimizeLocalImages({
@@ -1233,7 +1233,7 @@ const { manifest } = await optimizeLocalImages({
               <p>Use purpose-specific choices and a clear reject/withdraw path. Do not load optional analytics or ad scripts, pixels, observers or resource hints before permission. Legal policy and essential classifications are deployment decisions; the package does not establish compliance.</p>
               <h3>Consent manager</h3>
               <p>Create the manager during application initialization, inject its capability into analytics/ads, and register disposal with the owner. The grant call is an illustrative response to user action, never an automatic grant.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">consent.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy consent.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { createConsentManager, createCookieConsentStorage } from &quot;@zaakiyjs/consent&quot;;
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">consent.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy consent.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { createConsentManager, createCookieConsentStorage } from &quot;@zaakiyjs/consent&quot;;
 
 const manager = createConsentManager({
   purposes: [&quot;analytics&quot;, &quot;advertising&quot;] as const,
@@ -1256,7 +1256,7 @@ manager.grant(&quot;analytics&quot;);
               <p>Use compatibility analysis with a supported profile and inspect the output manifest. The Polyfill Zone is a build-time analyzer and approved-transform mechanism, not Zone.js. Some APIs cannot be polyfilled; strict mode should fail unsupported features rather than guarantee universal compatibility.</p>
               <h3>Vite configuration</h3>
               <p>Use the documented options of the pinned plugin. Do not assume standalone compiler targetBrowsers has the same behavior as the Vite compatibility integration.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">vite.config.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy vite.config.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// vite.config.ts — verify options against installed Vite plugin version
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">vite.config.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy vite.config.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// vite.config.ts — verify options against installed Vite plugin version
 import { defineConfig } from &quot;vite&quot;;
 import { zaakiyPlugin } from &quot;@zaakiyjs/vite-plugin&quot;;
 
@@ -1269,7 +1269,7 @@ export default defineConfig({
 });</code></pre><span class="zk-code-copy-status" role="status"></span></div>
               <h3>Inspect compiler output</h3>
               <p>Use compiler APIs in Node only. A fatal diagnostic suppresses emitted assets. Read the file/line information, simplify unsupported TSX and inspect IR/JavaScript in the playground. Do not patch private ABI, disable strict typing or introduce a React runtime fallback.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">scripts/inspect.mjs</span><span class="zk-code-lang">JavaScript</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy scripts/inspect.mjs">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// Node-only compiler inspection
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">scripts/inspect.mjs</span><span class="zk-code-lang">JavaScript</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy scripts/inspect.mjs">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// Node-only compiler inspection
 import { compile, parseToIR, optimizeIR } from &quot;@zaakiyjs/compiler&quot;;
 import { readFile } from &quot;node:fs/promises&quot;;
 
@@ -1292,7 +1292,7 @@ else console.log(result.js.map(asset =&gt; asset.code).join(&quot;\n&quot;));</c
               <p>Review the pinned lockfile, validate types, build the production output, inspect dependency and bundle budgets, and confirm no Node-only compiler, proxy, Sharp or AI SDK leaks into the browser. Test route refresh, navigation, keyboard and form errors on Chromium, Firefox and WebKit.</p>
               <h3>Build commands</h3>
               <p>Use the package manager selected by your scaffold. The exact CLI wrappers and scripts depend on the installed version. Preview is for verification, not a production server.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">terminal</span><span class="zk-code-lang">Shell</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy terminal">Copy</button></div><pre class="zk-code-box" tabindex="0"><code># Verify your own project scripts and lockfile
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">terminal</span><span class="zk-code-lang">Shell</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy terminal">Copy</button></div><pre class="zk-code-box" tabindex="0"><code># Verify your own project scripts and lockfile
 pnpm install --frozen-lockfile
 pnpm typecheck
 pnpm build
@@ -1319,7 +1319,7 @@ pnpm exec zaakiy analyze bundle
               <h2 id="doc-backend-lab-h">28. Hands-on lab: connect a website to a backend API</h2>
               <h3>Step 1 — Start an API</h3>
               <p>Create server/catalog.mjs and run it in a second terminal. It serves read-only sample data on the local loopback interface. It is a development exercise, not a database-backed production service.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">server/catalog.mjs</span><span class="zk-code-lang">JavaScript</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy server/catalog.mjs">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// server/catalog.mjs — a read-only local development API
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">server/catalog.mjs</span><span class="zk-code-lang">JavaScript</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy server/catalog.mjs">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// server/catalog.mjs — a read-only local development API
 import { createServer } from &quot;node:http&quot;;
 
 const items = [
@@ -1342,7 +1342,7 @@ server.listen(8080, &quot;127.0.0.1&quot;);
 // Production: use a validated server deployment and real data repository.</code></pre><span class="zk-code-copy-status" role="status"></span></div>
               <h3>Step 2 — Connect local development</h3>
               <p>Update Vite config to forward /api requests to the local server. Restart Vite. Production requires an explicitly configured backend route; never deploy the Vite dev server as a public gateway.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">vite.config.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy vite.config.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { defineConfig } from &quot;vite&quot;;
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">vite.config.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy vite.config.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { defineConfig } from &quot;vite&quot;;
 import { zaakiyPlugin } from &quot;@zaakiyjs/vite-plugin&quot;;
 
 export default defineConfig({
@@ -1353,7 +1353,7 @@ export default defineConfig({
 // reverse proxy or API origin separately; it is not access control.</code></pre><span class="zk-code-copy-status" role="status"></span></div>
               <h3>Step 3 — Validate API data</h3>
               <p>Create a repository with a runtime shape check. A TypeScript interface alone does not validate JSON received from an external service. Enforce unique keys before keyed rendering.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">src/features/catalog/repository.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy src/features/catalog/repository.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// src/features/catalog/repository.ts
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">src/features/catalog/repository.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy src/features/catalog/repository.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// src/features/catalog/repository.ts
 export interface Product { id: string; name: string; price: number }
 function isProduct(value: unknown): value is Product {
   return typeof value === &quot;object&quot; &amp;&amp; value !== null &amp;&amp;
@@ -1375,7 +1375,7 @@ export async function listProducts(signal: AbortSignal): Promise&lt;readonly Pro
 }</code></pre><span class="zk-code-copy-status" role="status"></span></div>
               <h3>Step 4 — Display real remote data</h3>
               <p>Install a compatible async package, render CatalogPage from the tutorial App and remove the duplicate mock list. createResource cancels obsolete work through the owner. The read page shows pending, empty and failed states; errors should not be shown as successful results.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">src/features/catalog/CatalogPage.tsx</span><span class="zk-code-lang">TSX</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy src/features/catalog/CatalogPage.tsx">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// src/features/catalog/CatalogPage.tsx — install @zaakiyjs/async
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">src/features/catalog/CatalogPage.tsx</span><span class="zk-code-lang">TSX</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy src/features/catalog/CatalogPage.tsx">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// src/features/catalog/CatalogPage.tsx — install @zaakiyjs/async
 import { For, Show } from &quot;@zaakiyjs/core&quot;;
 import { createResource } from &quot;@zaakiyjs/async&quot;;
 import { computed } from &quot;@zaakiyjs/signals&quot;;
@@ -1408,7 +1408,7 @@ export function CatalogPage() {
               <h2 id="doc-templates-ui-h">29. Templates, reusable layouts and advanced UI</h2>
               <h3>Start from a template</h3>
               <p>The CLI presets create a project structure. The optional templates package offers draft dashboard, authentication, settings and product CRUD template plans. These are editable source files, not a runtime page builder. Materializing a plan is not the same as authorizing writes or installing dependencies.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">scripts/template-plan.mjs</span><span class="zk-code-lang">JavaScript</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy scripts/template-plan.mjs">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// Node-only: preview a generated application without writing files.
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">scripts/template-plan.mjs</span><span class="zk-code-lang">JavaScript</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy scripts/template-plan.mjs">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// Node-only: preview a generated application without writing files.
 import { createTemplatePlan } from &quot;@zaakiyjs/templates&quot;;
 import { materializeTemplatePlan } from &quot;@zaakiyjs/templates/node&quot;;
 
@@ -1423,7 +1423,7 @@ const files = await materializeTemplatePlan(plan);
               <p>Separate the header, main landmark, sidebar, footer and route outlet. Use one owner for shared layout services. Prefer native controls; use UI primitives for dialogs, popovers and other complex focus behaviors only after verifying the installed API. Use the maintained examples in the package references.</p>
               <h3>Lazy feature modules</h3>
               <p>With the Router package, an imported route module exports a page adapter. It returns an actual native node produced by the compiler. Lazy modules load before setup; cleanup belongs to the route owner. Do not register a browser component as a server-side renderer.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">LazyPage.tsx</span><span class="zk-code-lang">TSX</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy LazyPage.tsx">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// LazyPage.tsx
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">LazyPage.tsx</span><span class="zk-code-lang">TSX</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy LazyPage.tsx">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>// LazyPage.tsx
 import type { PageAdapter } from &quot;@zaakiyjs/router&quot;;
 export const adapter: PageAdapter = {
   render() {
@@ -1440,7 +1440,7 @@ export const adapter: PageAdapter = {
               <h2 id="doc-observability-h">30. Observability and monetization integration recipes</h2>
               <h3>Typed analytics</h3>
               <p>After a real consent decision, pass the manager capability to analytics. An in-memory provider is useful for local validation. A production provider must be separately reviewed, respect purpose changes and support cleanup. Send route templates rather than private resource IDs or full URLs with query strings.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">analytics.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy analytics.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { createAnalytics, createMemoryProvider } from &quot;@zaakiyjs/analytics&quot;;
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">analytics.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy analytics.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { createAnalytics, createMemoryProvider } from &quot;@zaakiyjs/analytics&quot;;
 import type { ConsentCapabilityV1 } from &quot;@zaakiyjs/analytics&quot;;
 
 interface Events { productViewed: { productId: string } }
@@ -1459,7 +1459,7 @@ export function createSiteAnalytics(consent: ConsentCapabilityV1) {
 // not production delivery. Track only approved data, and dispose on app exit.</code></pre><span class="zk-code-copy-status" role="status"></span></div>
               <h3>Advertising</h3>
               <p>Use a reviewed provider with explicit allowed placements, dimensions and consent requirements. The snippet assumes a separately supplied provider and consent capability; it will not serve ads by itself. Reserve space before requesting ads and dispose resources on navigation.</p>
-              <div class="zk-mac-code"><div class="zk-code-header"><span class="zk-code-tab">ads.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-hero-cli-copy" data-doc-copy aria-label="Copy ads.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { createAdsManagerV1 } from &quot;@zaakiyjs/ads&quot;;
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">ads.ts</span><span class="zk-code-lang">TypeScript</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy ads.ts">Copy</button></div><pre class="zk-code-box" tabindex="0"><code>import { createAdsManagerV1 } from &quot;@zaakiyjs/ads&quot;;
 // appConsentCapability and reviewedAdProvider are application-supplied.
 const manager = createAdsManagerV1({
   scopeId: &quot;site&quot;,

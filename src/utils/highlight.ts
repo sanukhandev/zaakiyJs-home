@@ -19,11 +19,19 @@ interface Token {
   readonly value: string;
 }
 
+const originalSources = new WeakMap<HTMLElement, string>();
+
+export function readHighlightedCode(element: HTMLElement): string {
+  return originalSources.get(element) ?? element.textContent ?? "";
+}
+
 const TS_KEYWORDS = new Set([
   "import", "export", "from", "default", "const", "let", "var", "function",
   "return", "async", "await", "if", "else", "for", "of", "in", "new",
   "throw", "try", "catch", "type", "interface", "readonly", "satisfies",
-  "true", "false", "null", "undefined"
+  "true", "false", "null", "undefined", "as", "extends", "implements", "class",
+  "void", "while", "switch", "case", "break", "continue", "finally", "typeof",
+  "instanceof", "keyof", "delete", "using"
 ]);
 
 const CLI_COMMANDS = new Set([
@@ -131,7 +139,8 @@ export function renderHighlightedCode(
   lang: string
 ): void {
   if (!codeEl || typeof document === "undefined") return;
-  const isShell = /cli|bash|sh|pnpm/i.test(lang);
+  const isShell = /^(cli|bash|sh|shell|pnpm|terminal)$/i.test(lang.trim());
+  originalSources.set(codeEl, source);
   const lines = source.replace(/\r\n/g, "\n").split("\n");
   const frag = document.createDocumentFragment();
 
@@ -143,7 +152,7 @@ export function renderHighlightedCode(
     const num = document.createElement("span");
     num.className = "gh-ln";
     num.setAttribute("aria-hidden", "true");
-    num.textContent = String(idx + 1).padStart(2, " ");
+    num.setAttribute("data-line", String(idx + 1));
     row.appendChild(num);
 
     const content = document.createElement("span");
@@ -151,7 +160,7 @@ export function renderHighlightedCode(
 
     const tokens = tokenizeLine(lineText, isShell);
     if (tokens.length === 0) {
-      content.textContent = " ";
+      content.textContent = "";
     } else {
       for (const tok of tokens) {
         if (tok.kind === "plain") {

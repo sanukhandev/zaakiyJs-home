@@ -1,5 +1,6 @@
 import { onMount, onCleanup } from "@zaakiyjs/core";
-import { signal } from "@zaakiyjs/signals";
+import { effect, signal } from "@zaakiyjs/signals";
+import { renderHighlightedCode } from "../utils/highlight";
 import { SignalExample } from "../examples/SignalExample";
 import { ConditionalExample } from "../examples/ConditionalExample";
 import { KeyedExample } from "../examples/KeyedExample";
@@ -15,6 +16,9 @@ export function PlaygroundPage() {
   const example = signal<ExampleId>("signals");
   const view = signal<ArtifactKey>("source");
   const code = signal("");
+  const copyStatus = signal("");
+  const artifactNames: Record<ArtifactKey, string> = { source: "example.tsx", ir: "optimized.ir.json", javascript: "compiled.js", css: "styles.css", diagnostics: "diagnostics.json", manifest: "manifest.json" };
+  const artifactLanguages: Record<ArtifactKey, string> = { source: "TSX", ir: "JSON", javascript: "JavaScript", css: "CSS", diagnostics: "JSON", manifest: "JSON" };
   const status = signal("Loading compiler artifacts…");
   const gzipBytes = signal(0);
   const mutations = signal(0);
@@ -25,6 +29,7 @@ export function PlaygroundPage() {
 
   const showArtifact = (key: ArtifactKey) => {
     view.value = key;
+    copyStatus.value = "";
     code.value = current?.[key] || (key === "css" ? "No CSS emitted by this compiler example. Site styling is generated separately." : "");
   };
 
@@ -35,6 +40,7 @@ export function PlaygroundPage() {
     example.value = id;
     current = undefined;
     code.value = "";
+    copyStatus.value = "";
     gzipBytes.value = 0;
     status.value = "Loading compiler artifacts…";
     try {
@@ -53,14 +59,29 @@ export function PlaygroundPage() {
       if (!disposed && !request.signal.aborted) status.value = "Compiler artifacts unavailable. Run the site generation step and reload.";
     }
   };
+  const copyArtifact = async () => {
+    const original = code.value;
+    const selected = view.value;
+    const sample = example.value;
+    try {
+      if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(original);
+      if (!disposed && selected === view.value && sample === example.value && original === code.value) copyStatus.value = "Copied.";
+    } catch {
+      if (!disposed && selected === view.value && sample === example.value && original === code.value) copyStatus.value = "Clipboard unavailable. Select the code to copy.";
+    }
+  };
   onMount(() => {
+    const highlight = effect(() => {
+      renderHighlightedCode(document.getElementById("playground-artifact-code"), code.value, artifactLanguages[view.value]);
+    });
     const preview = document.getElementById("playground-preview");
     if (preview && typeof MutationObserver !== "undefined") {
       observer = new MutationObserver(records => { mutations.value += records.length; });
       observer.observe(preview, {subtree: true, attributes: true, childList: true, characterData: true});
     }
     void load("signals");
-    onCleanup(() => { disposed = true; controller?.abort(); observer?.disconnect(); });
+    onCleanup(() => { disposed = true; controller?.abort(); observer?.disconnect(); highlight.dispose(); });
   });
 
   return (
@@ -88,7 +109,20 @@ export function PlaygroundPage() {
             </div>
             <p role="status">{status.value}</p>
             <p>Standalone emitted JavaScript (gzip, not a full bundled application): {gzipBytes.value} bytes</p>
-            <pre class="zk-resource-code" tabIndex={0}><code>{code.value}</code></pre>
+            <div class="zk-mac-code zk-editor-playground">
+              <div class="zk-code-header">
+                <div class="zk-code-dots" aria-hidden="true">
+                  <span class="zk-code-dot zk-code-dot--red" />
+                  <span class="zk-code-dot zk-code-dot--yellow" />
+                  <span class="zk-code-dot zk-code-dot--green" />
+                </div>
+                <span class="zk-code-tab">{artifactNames[view.value]}</span>
+                <span class="zk-code-lang">{artifactLanguages[view.value]}</span>
+                <button class="zk-editor-copy" type="button" disabled={!code.value} onClick={copyArtifact}>Copy</button>
+              </div>
+              <pre class="zk-code-box" tabIndex={0}><code id="playground-artifact-code"></code></pre>
+              <span class="zk-code-copy-status" role="status">{copyStatus.value}</span>
+            </div>
             <div hidden={example.value !== "signals"}><a class="zk-btn zk-btn--secondary" href="/playground-data/signals.tsx" download={true}>Download example</a></div>
             <div hidden={example.value !== "conditional"}><a class="zk-btn zk-btn--secondary" href="/playground-data/conditional.tsx" download={true}>Download example</a></div>
             <div hidden={example.value !== "keyed"}><a class="zk-btn zk-btn--secondary" href="/playground-data/keyed.tsx" download={true}>Download example</a></div>

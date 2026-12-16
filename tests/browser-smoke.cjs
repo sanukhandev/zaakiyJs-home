@@ -69,6 +69,24 @@ const server = createServer(async (req, res) => {
     const mobileReader = await page.locator(".zk-docs-content").boundingBox();
     assert.ok(mobileReader && mobileReader.x >= 0 && mobileReader.x + mobileReader.width <= 391, "Documentation must fit mobile viewport");
     await page.setViewportSize({width: 1440, height: 900});
+    const editor = page.locator(".zk-docs-content .zk-mac-code").first();
+    await editor.scrollIntoViewIfNeeded();
+    await editor.locator(".gh-line").first().waitFor();
+    assert.equal(await editor.locator(".zk-code-dot").count(), 3, "macOS editor chrome");
+    assert.ok(await editor.locator(".gh-line").count() > 1, "Code must have numbered lines");
+    assert.equal(await editor.locator(".gh-ln").first().getAttribute("data-line"), "1");
+    assert.ok(await editor.locator(".gh-cmt, .gh-kw, .gh-fn").count() > 0, "Syntax highlighting");
+    const expectedCode = await page.evaluate(async () => {
+      const raw = await (await fetch("/docs/")).text();
+      const html = new DOMParser().parseFromString(raw, "text/html");
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: {
+        writeText: async value => { window.__copiedEditorSource = value; }
+      } });
+      return html.querySelector(".zk-docs-content .zk-mac-code pre code").textContent;
+    });
+    await editor.getByRole("button", {name:/copy/i}).click();
+    await editor.getByRole("status").filter({hasText:"Code copied."}).waitFor();
+    assert.equal(await page.evaluate(() => window.__copiedEditorSource), expectedCode, "Copy must preserve raw source exactly");
     await page.locator("#doc-chapter-filter").fill("signals");
     assert.equal(await page.locator("#docs-chapter-list li:visible").count(),1);
     await page.locator("#doc-chapter-filter").fill("");

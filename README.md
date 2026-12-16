@@ -52,3 +52,5 @@ The homepage's seven informational sections are delivered as static HTML. Intera
 ### Content width and reading layout
 
 The shared site shell is centered at a maximum outer width of 1240px, with fluid gutters. Documentation limits its reading column to 800px and prose to 72ch, with a scrollable sticky desktop chapter sidebar and bounded mobile chapter list. Responsive smoke tests cover wide displays up to 2560px. Backgrounds can span the viewport; content is constrained.
+
+The documentation, playground and Antigravity installation panels use shared macOS-style editor chrome and GitHub Dark syntax colors. Documentation is highlighted lazily using safe DOM text nodes, with the original static source retained for exact copying and search. No new runtime dependency or code execution is introduced.
