@@ -1,34 +1,76 @@
 import { mount } from "@zaakiyjs/dom";
-import { signal } from "@zaakiyjs/signals";
+import { onMount, onCleanup } from "@zaakiyjs/core";
+import { effect, signal } from "@zaakiyjs/signals";
 import "virtual:zaakiy-styles.css";
 import "./styles/theme.css";
 import { Navbar } from "./components/Navbar";
-import { DocsPage } from "./components/DocsPage";
 import { FinalCtaAndFooter } from "./components/FinalCtaAndFooter";
 
-function DocsApp() {
-  const activePage = signal<"home" | "docs">("docs");
-  const openDocs = () => { window.location.assign("/docs/"); };
-  const goHome = (anchor?: string) => {
-    window.location.assign(anchor ? "/#" + anchor : "/");
-  };
-  return (
-    <div>
-      <Navbar activePage={activePage} onOpenDocs={openDocs} onGoHome={goHome} />
-      <main id="main-content" tabIndex={-1}>
-        <DocsPage onBackHome={goHome} />
-      </main>
-      <FinalCtaAndFooter onOpenDocs={openDocs} onGoHome={goHome} />
-    </div>
-  );
-}
-
-const target = document.getElementById("app");
-if (!target) throw new Error("Missing #app mount container");
-target.replaceChildren();
-mount(() => <DocsApp />, target);
-if (window.location.hash.length > 1) {
-  requestAnimationFrame(() => {
-    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+const activePage = signal<"home" | "docs">("docs");
+const openDocs = () => { window.location.assign("/docs/"); };
+const goHome = (anchor?: string) => { window.location.assign(anchor ? "/#" + anchor : "/"); };
+function DocsNavigation() {
+  onMount(() => {
+    const input = document.querySelector<HTMLInputElement>("#doc-chapter-filter");
+    const mode = document.getElementById("docs-search-mode");
+    const status = document.getElementById("docs-search-result");
+    const content = document.getElementById("main-content");
+    if (!input || !mode || !status || !content) throw new Error("Incomplete documentation");
+    const query = signal("");
+    const includeBody = signal(false);
+    const entries = Array.from(document.querySelectorAll<HTMLAnchorElement>("#docs-chapter-list a")).map(link => ({
+      item: link.parentElement, title: link.textContent ?? "",
+      body: document.getElementById(link.hash.slice(1))?.textContent ?? ""
+    }));
+    const updateQuery = () => { query.value = input.value; };
+    const toggleMode = () => { includeBody.value = !includeBody.value; };
+    const search = effect(() => {
+      const q = query.value.trim().toLowerCase();
+      const full = includeBody.value;
+      let visible = 0;
+      for (const entry of entries) {
+        const match = (entry.title + (full ? " " + entry.body : "")).toLowerCase().includes(q);
+        if (entry.item) entry.item.hidden = !match;
+        if (match) visible++;
+      }
+      mode.setAttribute("aria-pressed", String(full));
+      mode.textContent = full ? "Search titles only" : "Include chapter content";
+      status.textContent = visible + " of " + entries.length + " chapters";
+    });
+    const click = async (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+      if (event.target.closest("[data-doc-home]")) { goHome(); return; }
+      const button = event.target.closest<HTMLButtonElement>("[data-doc-copy]");
+      const block = button?.closest(".zk-mac-code");
+      const code = block?.querySelector("pre code");
+      const feedback = block?.querySelector(".zk-code-copy-status");
+      if (!button || !code || !feedback) return;
+      button.disabled = true;
+      try {
+        if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(code.textContent ?? "");
+        if (button.isConnected) { button.textContent = "Copied"; feedback.textContent = "Code copied."; }
+      } catch {
+        if (button.isConnected) feedback.textContent = "Clipboard unavailable; select and copy the code manually.";
+      } finally { if (button.isConnected) button.disabled = false; }
+    };
+    input.addEventListener("input", updateQuery);
+    mode.addEventListener("click", toggleMode);
+    content.addEventListener("click", click);
+    onCleanup(() => {
+      search.dispose();
+      input.removeEventListener("input", updateQuery);
+      mode.removeEventListener("click", toggleMode);
+      content.removeEventListener("click", click);
+    });
   });
+  return <div><Navbar activePage={activePage} onOpenDocs={openDocs} onGoHome={goHome} /></div>;
+}
+const nav = document.getElementById("docs-nav");
+const footer = document.getElementById("docs-footer");
+if (!nav || !footer) throw new Error("Missing documentation shell");
+mount(() => <DocsNavigation />, nav);
+mount(() => <FinalCtaAndFooter onOpenDocs={openDocs} onGoHome={goHome} />, footer);
+if (window.location.hash.length > 1) {
+  requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView());
 }
