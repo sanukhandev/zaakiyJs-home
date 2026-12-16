@@ -22,17 +22,7 @@ pnpm install --no-frozen-lockfile
 pnpm --dir apps/my-app typecheck
 pnpm --dir apps/my-app build`;
 
-export const DOC_CLI_GEN_SNIPPET = `zaakiy g component UserCard
-zaakiy g feature users --architecture mvvm
-zaakiy g page products --layout StoreLayout
-zaakiy g viewmodel Product
-zaakiy g model Product
-zaakiy g store Cart --scope app
-zaakiy g resource Products --abortable
-zaakiy g task SaveProduct --abortable
-zaakiy g proxy Catalog
-zaakiy g form Checkout
-zaakiy g animation FadeUp`;
+export const DOC_CLI_GEN_SNIPPET = "# Run inside a scaffolded project; preview writes first.\nzaakiy g component UserCard --dry-run\nzaakiy g feature users --architecture mvvm\nzaakiy g page Products\nzaakiy g layout StoreLayout\nzaakiy g viewmodel Product\nzaakiy g model Product\nzaakiy g store Cart\nzaakiy g resource Products\nzaakiy g task SaveProduct\nzaakiy g route Orders\nzaakiy g guard AccountAccess\nzaakiy g interceptor Trace\nzaakiy g proxy Catalog\nzaakiy doctor\nzaakiy analyze bundle";
 
 export const DOC_TSCONFIG_VITE_SNIPPET = `// vite.config.ts
 import { defineConfig } from "vite";
@@ -53,7 +43,7 @@ export default defineConfig({
   }
 }`;
 
-export const DOC_SIGNALS_SNIPPET = `import { signal, computed, effect, batch } from "${p("signals")}";
+export const DOC_SIGNALS_SNIPPET = `import { signal, computed, effect, batch, flushSync } from "${p("signals")}";
 import { createOwner, runWithOwner, ownEffect, onCleanup, disposeOwner } from "${p("core")}";
 
 const owner = createOwner();
@@ -75,50 +65,14 @@ batch(() => {
   count.value = 2; // Effect runs once with doubled.value === 4
 });
 
-disposeOwner(owner); // Zero retained effects or listeners`;
+flushSync();
+disposeOwner(owner); // Dispose registered owned resources`;
 
-export const DOC_ROUTER_SNIPPET = `import { defineRoute, definePageAdapter, createRouter, createBrowserHistory } from "${p("router")}";
+export const DOC_ROUTER_SNIPPET = "// src/routes.tsx — optional Router package, not required for static sites\nimport { createOwner, disposeOwner } from \"@zaakiyjs/core\";\nimport { createRouter, createBrowserHistory, defineRoute } from \"@zaakiyjs/router\";\n\nexport async function startSiteRouter(host: Element) {\n  const owner = createOwner();\n  const catalog = defineRoute({\n    id: \"catalog\", path: \"/catalog\",\n    adapter: { render: () => ({\n      node: (<main><h1>Catalog</h1></main>) as unknown as Node\n    }) }\n  });\n  const router = createRouter({\n    owner, history: createBrowserHistory(window),\n    routes: [\n      { id: \"home\", path: \"/\", adapter: { render: () => ({\n        node: (<main><h1>Home</h1></main>) as unknown as Node\n      }) } },\n      catalog,\n      { id: \"not-found\", path: \"/*\", adapter: { render: () => ({\n        node: (<main><h1>Not found</h1></main>) as unknown as Node\n      }) } }\n    ]\n  });\n  router.attachOutlet(host);\n  try { await router.start(); }\n  catch (error) { try { router.dispose(); } finally { disposeOwner(owner); } throw error; }\n  return {\n    navigateToCatalog: () => router.navigate({ route: catalog, params: {} }),\n    dispose: () => { try { router.dispose(); } finally { disposeOwner(owner); } }\n  };\n}";
 
-const dashboardRoute = defineRoute({
-  id: "dashboard",
-  path: "/dashboard/:teamId",
-  guard: ({ services }) => {
-    if (!services.auth.isAuthenticated()) {
-      return { allow: false, redirect: "/login" };
-    }
-    return { allow: true };
-  },
-  loader: async ({ params, signal }) => {
-    const res = await fetch(\`/api/teams/\${params.teamId}\`, { signal });
-    return res.json();
-  }
-});
+export const DOC_FORMS_SNIPPET = "// ContactForm.tsx — requires @zaakiyjs/forms and a real server endpoint\nimport { createForm } from \"@zaakiyjs/forms\";\nimport { signal } from \"@zaakiyjs/signals\";\n\ninterface ContactValues { email: string; message: string }\nexport function ContactForm() {\n  const outcome = signal(\"\");\n  const form = createForm<ContactValues, void>({\n    initialValues: { email: \"\", message: \"\" },\n    errorVisibility: \"touched\",\n    onSubmit: async (values, { signal }) => {\n      const response = await fetch(\"/api/contact\", {\n        method: \"POST\", headers: { \"content-type\": \"application/json\" },\n        body: JSON.stringify(values), signal\n      });\n      if (!response.ok) throw new Error(\"Contact request failed\");\n    }\n  });\n  const email = form.field(\"email\", {\n    required: true, validateOn: [\"change\", \"blur\"],\n    validators: [v => v.includes(\"@\") ? undefined : \"Enter a valid email\"]\n  });\n  const message = form.field(\"message\", { required: true });\n  const submit = async (event: SubmitEvent) => {\n    event.preventDefault();\n    outcome.value = \"\";\n    const result = await form.submit();\n    outcome.value = result.status === \"success\" ? \"Message sent\" :\n      result.status === \"invalid\" ? \"Review the marked fields\" :\n      result.status === \"duplicate\" ? \"Submission already in progress\" :\n      \"Could not submit. Review the request before retrying.\";\n  };\n  return <form onSubmit={submit}>\n    <label>Email\n      <input type=\"email\" required value={email.value.value}\n        aria-invalid={email.ariaInvalid.value}\n        aria-describedby=\"email-error\"\n        onInput={e => {\n          if (e.currentTarget instanceof HTMLInputElement)\n            email.value.value = e.currentTarget.value;\n        }} onBlur={() => email.blur()} />\n    </label>\n    <p id=\"email-error\">{email.visibleErrors.value[0]?.message ?? \"\"}</p>\n    <label>Message\n      <textarea required value={message.value.value}\n        aria-invalid={message.ariaInvalid.value} aria-describedby=\"message-error\"\n        onInput={e => {\n          if (e.currentTarget instanceof HTMLTextAreaElement)\n            message.value.value = e.currentTarget.value;\n        }} onBlur={() => message.blur()} />\n    </label>\n    <p id=\"message-error\">{message.visibleErrors.value[0]?.message ?? \"\"}</p>\n    <button type=\"submit\" disabled={form.submitting.value}>Send</button>\n    <p role=\"status\">{outcome.value}</p>\n  </form>;\n}";
 
-const router = createRouter({
-  routes: [dashboardRoute],
-  history: createBrowserHistory()
-});`;
-
-export const DOC_FORMS_SNIPPET = `import { createForm } from "${p("forms")}";
-
-const loginForm = createForm({
-  initialValues: { email: "", password: "" },
-  validators: {
-    email: (value) => (value.includes("@") ? null : "Enter a valid email address"),
-    password: (value) => (value.length >= 12 ? null : "Use at least 12 characters")
-  },
-  onSubmit: async (values, { signal }) => {
-    await fetch("/api/auth/session", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(values),
-      signal
-    });
-  }
-});`;
-
-export const DOC_HTTP_ASYNC_SNIPPET = `import { createHttpClient } from "${p("http")}";
-import { createResource, createTask } from "${p("async")}";
+export const DOC_HTTP_ASYNC_SNIPPET = "import { createHttpClient } from \"@zaakiyjs/http\";\nimport { createResource, createTask } from \"@zaakiyjs/async\";\nimport { onCleanup } from \"@zaakiyjs/core\";\n\ninterface Profile { name: string }\nconst profileSchema = {\n  parse(value: unknown): Profile {\n    if (typeof value !== \"object\" || value === null ||\n        !(\"name\" in value) || typeof value.name !== \"string\")\n      throw new Error(\"Invalid profile response\");\n    return { name: value.name };\n  }\n};\n// Call inside a component or owner-scoped ViewModel, not at module scope.\nexport function createProfileViewModel() {\n  const http = createHttpClient({ baseURL: \"/api/\", timeoutMs: 10000 });\n  onCleanup(() => http.dispose());\n  const profile = createResource({\n    load: ({ signal }) => http.get<Profile>(\"/api/me\", {\n      signal, responseSchema: profileSchema\n    }),\n    eager: true\n  });\n  const save = createTask<{ name: string }, Profile>({\n    execute: ({ input, signal }) => http.post<Profile, { name: string }>(\n      \"/api/me\", input, { signal, responseSchema: profileSchema }\n    ),\n    concurrency: \"reject\"\n  });\n  return { profile, save };\n}";
 
 export const api = createHttpClient({
   baseUrl: "/api",
@@ -145,8 +99,7 @@ export const saveProfileTask = createTask({
     api.post("/me", { body: payload, signal })
 });`;
 
-export const DOC_PROXY_AUTH_SNIPPET = `// Server-only API Gateway — NEVER import in browser bundles (enforced by ZV3001)
-import { createProxyRouter, MemoryRateLimitStore } from "${p("proxy")}";
+export const DOC_PROXY_AUTH_SNIPPET = "// server/gateway.ts (Node only). Application must implement verifySession.\nimport { createServer } from \"node:http\";\nimport { createProxyRouter, createNodeHttpHandler } from \"@zaakiyjs/proxy\";\nimport { verifySession } from \"./session.js\";\n\nconst origin = process.env.CATALOG_API_URL;\nif (!origin) throw new Error(\"CATALOG_API_URL is required\");\nconst gateway = createProxyRouter({\n  upstreams: { catalog: { origin } },\n  authenticate: ({ request }) => verifySession(request.headers.cookie),\n  routes: [{\n    id: \"catalog-read\", path: \"/api/catalog/*\", upstream: \"catalog\",\n    methods: [\"GET\"], access: \"authenticated\",\n    authorize: ({ principal }) =>\n      principal.permissions?.includes(\"catalog:read\") === true,\n    rateLimit: { by: \"principal\", max: 100, windowMs: 60000 }\n  }]\n});\ncreateServer(createNodeHttpHandler(gateway)).listen(8080);";
 
 export const apiProxy = createProxyRouter({
   upstreams: {
@@ -235,7 +188,7 @@ export function useReveal(selector: string) {
   });
 }`;
 
-export const DOC_SEO_SNIPPET = `import { defineMetadata, defineStructuredData, serializeHeadTags, serializeJsonLd } from "${p("seo")}";
+export const DOC_SEO_SNIPPET = "// Build/server only: install the matching SEO package.\nimport { defineMetadata, renderMetadata, generateSitemaps } from \"@zaakiyjs/seo\";\n\nconst siteURL = \"https://shop.example.com\";\nconst metadata = defineMetadata({\n  title: \"Acme Shop\",\n  description: \"Browse our catalog and product information.\",\n  canonical: \"/\",\n  openGraph: { title: \"Acme Shop\", type: \"website\", image: \"/social.png\" }\n});\nconst head = renderMetadata(metadata, { siteURL, status: 200 });\nconsole.log(head.html); // insert into trusted HTML head\nconst sitemap = await generateSitemaps([\n  { loc: \"/\", published: true }, { loc: \"/catalog/\", published: true }\n], { siteURL, trailingSlash: \"always\" });\n// Write each file.filename and file.xml into your public output directory.\n";
 
 export const homeMeta = defineMetadata({
   title: "ZaakiyJS — The Compiler-First Frontend Framework",

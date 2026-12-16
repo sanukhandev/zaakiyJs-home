@@ -38,3 +38,7 @@ The dark/light choice is applied before mounting and persisted locally. Benchmar
 Native Router and general SSR/hydration integration require compatible certified tarballs not present in this repository. Do not silently replace the pinned runtime or represent the static fallback as hydration. Full arbitrary-source playground, downloadable project bundles, per-release documentation snapshots, font self-hosting, and new performance certification are later work.
 
 The documentation includes title and optional full-content chapter search, source-baseline labeling, copyable snippets and migration/troubleshooting guidance. This is one beta source guide, not a multi-release documentation archive. The homepage also includes a live signal counter.
+
+## Developer documentation
+
+The website guide now includes 27 chapters, including a multi-file catalog tutorial, native TSX component contracts, routing and layout choices, MVVM, API and form workflows, design, assets, rendering, SEO, security, privacy, browser compatibility, deployment and optional AI tools. Package links are pinned to framework source revision ef3d46357114d3f038a2e46165a31313d2ad283b. Code examples are source-reviewed, not separately certified builds; package availability and optional integration gates remain explicit.
