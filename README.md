@@ -41,4 +41,6 @@ The documentation includes title and optional full-content chapter search, sourc
 
 ## Developer documentation
 
-The website guide now includes 27 chapters, including a multi-file catalog tutorial, native TSX component contracts, routing and layout choices, MVVM, API and form workflows, design, assets, rendering, SEO, security, privacy, browser compatibility, deployment and optional AI tools. Package links are pinned to framework source revision ef3d46357114d3f038a2e46165a31313d2ad283b. Code examples are source-reviewed, not separately certified builds; package availability and optional integration gates remain explicit.
+The website guide now includes 30 chapters, including a multi-file catalog tutorial, native TSX component contracts, routing and layout choices, MVVM, API and form workflows, design, assets, rendering, SEO, security, privacy, browser compatibility, deployment and optional AI tools. Package links are pinned to framework source revision ef3d46357114d3f038a2e46165a31313d2ad283b. Code examples are source-reviewed, not separately certified builds; package availability and optional integration gates remain explicit.
+
+Additional recipes cover a runnable local read-only Node catalog endpoint, Vite development proxy, validated data repository, asynchronous native page, template plans, lazy route adapters and consent-gated telemetry. Production write endpoints, identity, persistence and payment infrastructure remain application responsibilities.

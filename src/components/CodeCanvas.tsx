@@ -1,4 +1,4 @@
-import { onMount } from "@zaakiyjs/core";
+import { onCleanup } from "@zaakiyjs/core";
 import { signal } from "@zaakiyjs/signals";
 
 export interface CodeCanvasProps {
@@ -10,7 +10,7 @@ export interface CodeCanvasProps {
 export function CodeCanvas(props: CodeCanvasProps) {
   const status = signal<"idle" | "copying" | "copied" | "failed">("idle");
   let disposed = false;
-  onMount(() => { return () => { disposed = true; }; });
+  onCleanup(() => { disposed = true; });
   const copy = async () => {
     status.value = "copying";
     try {

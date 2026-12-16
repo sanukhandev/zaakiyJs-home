@@ -162,7 +162,7 @@ export default defineStyleConfig({
    --z-color-primary, --z-color-accent, --z-font-heading,
    --z-font-sans, --z-radius-card, --z-duration-enter, --z-easing-standard */`;
 
-export const DOC_MOTION_SNIPPET = `import { onMount } from "${p("core")}";
+export const DOC_MOTION_SNIPPET = `import { onMount, onCleanup } from "${p("core")}";
 import { animateElement, observeViewport } from "${p("motion")}";
 
 export function useReveal(selector: string) {
@@ -184,7 +184,7 @@ export function useReveal(selector: string) {
         });
       }
     });
-    return () => handle.dispose();
+    onCleanup(() => handle.dispose());
   });
 }`;
 

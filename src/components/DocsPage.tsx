@@ -1,4 +1,4 @@
-import { GUIDE_HTML, GUIDE_APP, GUIDE_MAIN, GUIDE_CSS, GUIDE_PROPS, GUIDE_LIFECYCLE, GUIDE_STORE, GUIDE_MULTIPAGE, GUIDE_UI, GUIDE_IMAGE, GUIDE_CONSENT, GUIDE_COMPAT, GUIDE_COMPILER, GUIDE_DEPLOY } from "../data/website-guide";
+import { GUIDE_HTML, GUIDE_APP, GUIDE_MAIN, GUIDE_CSS, GUIDE_PROPS, GUIDE_LIFECYCLE, GUIDE_STORE, GUIDE_MULTIPAGE, GUIDE_UI, GUIDE_IMAGE, GUIDE_CONSENT, GUIDE_COMPAT, GUIDE_COMPILER, GUIDE_DEPLOY, GUIDE_BACKEND, GUIDE_VITEPROXY, GUIDE_REPOSITORY, GUIDE_CATALOG, GUIDE_TEMPLATE, GUIDE_LAZY, GUIDE_ANALYTICS, GUIDE_ADS } from "../data/website-guide";
 import { onMount } from "@zaakiyjs/core";
 import { signal } from "@zaakiyjs/signals";
 import {
@@ -83,7 +83,8 @@ export function DocsPage(props: DocsPageProps) {
           <aside class="zk-docs-sidebar" aria-label="Documentation chapters">
             <nav class="zk-docs-toc">
               <p><a class="zk-btn zk-btn--primary zk-btn--nav" href="#doc-build-website">Start building a website</a></p>
-              <span class="zk-docs-toc-label">Complete Guide (27 Chapters)</span>
+              <p><a href="#doc-backend-lab">Connect a backend API</a></p>
+              <span class="zk-docs-toc-label">Complete Guide (30 Chapters)</span>
               <label htmlFor="doc-chapter-filter">Find a chapter</label>
               <input id="doc-chapter-filter" type="search" placeholder="Search documentation" aria-controls="docs-chapter-list" onInput={filterChapters} />
               <button type="button" class="zk-theme-toggle" aria-pressed={searchBody.value} onClick={() => { searchBody.value = !searchBody.value; }}>{searchBody.value ? "Search titles only" : "Include chapter content"}</button>
@@ -115,6 +116,9 @@ export function DocsPage(props: DocsPageProps) {
                 <li hidden={!matchesChapter("25. Browser compatibility, compiler diagnostics and debugging", chapterQuery.value, searchBody.value ? chapterIndex.value["doc-compatibility"] ?? "" : "")}><a href="#doc-compatibility">25. Browser compatibility, compiler diagnostics and debugging</a></li>
                 <li hidden={!matchesChapter("26. Testing, build, hosting and release checklist", chapterQuery.value, searchBody.value ? chapterIndex.value["doc-deploy"] ?? "" : "")}><a href="#doc-deploy">26. Testing, build, hosting and release checklist</a></li>
                 <li hidden={!matchesChapter("27. Antigravity, Figma and AI-assisted development", chapterQuery.value, searchBody.value ? chapterIndex.value["doc-ai-tools"] ?? "" : "")}><a href="#doc-ai-tools">27. Antigravity, Figma and AI-assisted development</a></li>
+                <li hidden={!matchesChapter("28. Hands-on lab: connect a website to a backend API", chapterQuery.value, searchBody.value ? chapterIndex.value["doc-backend-lab"] ?? "" : "")}><a href="#doc-backend-lab">28. Hands-on lab: connect a website to a backend API</a></li>
+                <li hidden={!matchesChapter("29. Templates, reusable layouts and advanced UI", chapterQuery.value, searchBody.value ? chapterIndex.value["doc-templates-ui"] ?? "" : "")}><a href="#doc-templates-ui">29. Templates, reusable layouts and advanced UI</a></li>
+                <li hidden={!matchesChapter("30. Observability and monetization integration recipes", chapterQuery.value, searchBody.value ? chapterIndex.value["doc-observability"] ?? "" : "")}><a href="#doc-observability">30. Observability and monetization integration recipes</a></li>
               </ul>
 
               <div class="zk-docs-sidebar-cta">
@@ -800,6 +804,50 @@ export function DocsPage(props: DocsPageProps) {
               <p>Use Antigravity as an optional local skill/MCP plugin. It offers deterministic contrast, design tokens, motion recommendations, component catalog and budget/review checks. Figma MCP is a separate provider; inspect the actual design, convert it into semantic components and validate results.</p>
               <h3>Installation and trust</h3>
               <p>After registry verification follow the Antigravity page and pinned plugin guide. Do not send confidential source or credentials to an external AI without explicit approval. AI suggestions are advisory; local compiler, tests, benchmark evidence and human review decide what changes. Do not execute untrusted generated code or claim AI runtime is required.</p>
+            </section>
+
+            <section id="doc-backend-lab" class="zk-doc-section" aria-labelledby="doc-backend-lab-h">
+              <h2 id="doc-backend-lab-h">28. Hands-on lab: connect a website to a backend API</h2>
+              <h3>Step 1 — Start an API</h3>
+              <p>Create server/catalog.mjs and run it in a second terminal. It serves read-only sample data on the local loopback interface. It is a development exercise, not a database-backed production service.</p>
+              <CodeCanvas file="server/catalog.mjs" lang="JavaScript" code={GUIDE_BACKEND} />
+              <h3>Step 2 — Connect local development</h3>
+              <p>Update Vite config to forward /api requests to the local server. Restart Vite. Production requires an explicitly configured backend route; never deploy the Vite dev server as a public gateway.</p>
+              <CodeCanvas file="vite.config.ts" lang="TypeScript" code={GUIDE_VITEPROXY} />
+              <h3>Step 3 — Validate API data</h3>
+              <p>Create a repository with a runtime shape check. A TypeScript interface alone does not validate JSON received from an external service. Enforce unique keys before keyed rendering.</p>
+              <CodeCanvas file="src/features/catalog/repository.ts" lang="TypeScript" code={GUIDE_REPOSITORY} />
+              <h3>Step 4 — Display real remote data</h3>
+              <p>Install a compatible async package, render CatalogPage from the tutorial App and remove the duplicate mock list. createResource cancels obsolete work through the owner. The read page shows pending, empty and failed states; errors should not be shown as successful results.</p>
+              <CodeCanvas file="src/features/catalog/CatalogPage.tsx" lang="TSX" code={GUIDE_CATALOG} />
+              <h3>Step 5 — Extend to CRUD</h3>
+              <p>Create protected POST/PATCH/DELETE endpoints with server validation, authentication and per-resource authorization. Model create/edit forms separately; refresh the resource only after the backend confirms a mutation. Use a real database transaction, idempotency where needed and a conflict response for stale versions. Add pagination for large result sets. The included read-only endpoint intentionally does not pretend to implement persistence, authentication or payment.</p>
+            </section>
+
+            <section id="doc-templates-ui" class="zk-doc-section" aria-labelledby="doc-templates-ui-h">
+              <h2 id="doc-templates-ui-h">29. Templates, reusable layouts and advanced UI</h2>
+              <h3>Start from a template</h3>
+              <p>The CLI presets create a project structure. The optional templates package offers draft dashboard, authentication, settings and product CRUD template plans. These are editable source files, not a runtime page builder. Materializing a plan is not the same as authorizing writes or installing dependencies.</p>
+              <CodeCanvas file="scripts/template-plan.mjs" lang="JavaScript" code={GUIDE_TEMPLATE} />
+              <h3>Plan your layout</h3>
+              <p>Separate the header, main landmark, sidebar, footer and route outlet. Use one owner for shared layout services. Prefer native controls; use UI primitives for dialogs, popovers and other complex focus behaviors only after verifying the installed API. Use the maintained examples in the package references.</p>
+              <h3>Lazy feature modules</h3>
+              <p>With the Router package, an imported route module exports a page adapter. It returns an actual native node produced by the compiler. Lazy modules load before setup; cleanup belongs to the route owner. Do not register a browser component as a server-side renderer.</p>
+              <CodeCanvas file="LazyPage.tsx" lang="TSX" code={GUIDE_LAZY} />
+              <h3>Avoid unsupported composition</h3>
+              <p>Use typed props, explicit slots supported by the installed compiler, and native layout containers. Review componentSlots opt-in separately. For forms and tables, preserve labels, headers, keyboard navigation and meaningful error announcements.</p>
+            </section>
+
+            <section id="doc-observability" class="zk-doc-section" aria-labelledby="doc-observability-h">
+              <h2 id="doc-observability-h">30. Observability and monetization integration recipes</h2>
+              <h3>Typed analytics</h3>
+              <p>After a real consent decision, pass the manager capability to analytics. An in-memory provider is useful for local validation. A production provider must be separately reviewed, respect purpose changes and support cleanup. Send route templates rather than private resource IDs or full URLs with query strings.</p>
+              <CodeCanvas file="analytics.ts" lang="TypeScript" code={GUIDE_ANALYTICS} />
+              <h3>Advertising</h3>
+              <p>Use a reviewed provider with explicit allowed placements, dimensions and consent requirements. The snippet assumes a separately supplied provider and consent capability; it will not serve ads by itself. Reserve space before requesting ads and dispose resources on navigation.</p>
+              <CodeCanvas file="ads.ts" lang="TypeScript" code={GUIDE_ADS} />
+              <h3>Operations</h3>
+              <p>Capture redacted errors, request correlation IDs, deployment revision and actual web-vitals where consent and browser support permit. Avoid logging request bodies containing credentials. Measure latency, failures and resource cleanup; investigate changes against comparable builds. Do not equate historical hydration benchmarks with field user experience.</p>
             </section>
           </div>
         </div>
