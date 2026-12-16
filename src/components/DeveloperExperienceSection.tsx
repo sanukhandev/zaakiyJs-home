@@ -1,4 +1,4 @@
-import { onMount } from "@zaakiyjs/core";
+import { onMount, onCleanup } from "@zaakiyjs/core";
 import { computed, effect, signal } from "@zaakiyjs/signals";
 import { pulseElement } from "../motion/reveal";
 import { renderHighlightedCode } from "../utils/highlight";
