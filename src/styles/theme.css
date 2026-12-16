@@ -2805,3 +2805,25 @@ samp {
   .zk-nav-inner { flex-wrap:wrap; }
   .zk-compare-shell { min-width:0; max-width:100%; padding:1rem; }
 }
+
+/* Constrain intrinsic grid/flex sizes and wrap controls at phone widths. */
+.zk-container, .zk-section, .zk-section-head > *, .zk-perf-item > div,
+.zk-stage-btn, .zk-telemetry-cell, .zk-footer-col, .zk-demo-panel { min-width:0; }
+.zk-container, .zk-section-head > *, .zk-btn, .zk-status-pill, .zk-feature-link,
+.zk-stage-badge, .zk-workflow-step, .zk-demo-step-pills { max-width:100%; }
+.zk-section-head, .zk-perf-item > div, .zk-telemetry-cell, .zk-footer-col,
+.zk-founder-story, .zk-founder-aside, .zk-demo-panel { overflow-wrap:anywhere; }
+.zk-btn { white-space:normal; text-align:center; }
+.zk-demo-step-row, .zk-demo-step-pills, .zk-hero-stage-bar, .zk-dx-tabs { flex-wrap:wrap; }
+.zk-hero-stage-label, .zk-stage-name, .zk-demo-step-label { min-width:0; overflow-wrap:anywhere; }
+@media(max-width:639px) {
+  .zk-hero-grid,.zk-advantage-grid,.zk-feature-card,.zk-arch-grid,.zk-pipeline-inspector,
+  .zk-dx-grid,.zk-ai-grid,.zk-perf-grid,.zk-about-card,.zk-community-grid,.zk-cta-banner,
+  .zk-footer-top,.zk-bench-grid,.zk-cert-strip,.zk-docs-layout { grid-template-columns:minmax(0,1fr); }
+  .zk-demo-panel,.zk-pipeline-inspector,.zk-feature-card,.zk-cta-banner,.zk-perf-item { padding:1rem; }
+  .zk-demo-telemetry { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .zk-btn { padding:.75rem 1rem; }
+  .zk-demo-step-pills { flex:0 1 auto; }
+  .zk-footer-cols { gap:1rem; }
+  .zk-status-pill { border-radius:14px; }
+}

@@ -46,7 +46,7 @@ const server = createServer(async (req, res) => {
     assert.notEqual(await counter.textContent(), before, "Counter must update");
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({width, height: 900});
-      const overflow = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, viewport: innerWidth, elements: [...document.querySelectorAll("body *")].filter(el => { const r = el.getBoundingClientRect(); return r.width && r.right > innerWidth + 1; }).slice(0,12).map(el=>({tag:el.tagName, class:el.getAttribute("class")})) }));
+      const overflow = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, viewport: innerWidth, elements: [...document.querySelectorAll("body *")].filter(el => { const r = el.getBoundingClientRect(); if (!r.width || r.right <= innerWidth + 1) return false; for (let p=el.parentElement; p && p!==document.body; p=p.parentElement) { if (/^(auto|scroll|hidden|clip)$/.test(getComputedStyle(p).overflowX) && p.getBoundingClientRect().right <= innerWidth + 1) return false; } return true; }).map(el=>({tag:el.tagName, class:el.getAttribute("class"), right:Math.round(el.getBoundingClientRect().right), width:Math.round(el.getBoundingClientRect().width)})).sort((a,b)=>b.right-a.right).slice(0,20) }));
       assert.ok(overflow.width <= overflow.viewport + 1, "Horizontal overflow at " + width + ": " + JSON.stringify(overflow));
     }
     await page.setViewportSize({width: 1440, height: 900});
