@@ -27,7 +27,8 @@ const server = createServer(async (req, res) => {
     const name = process.env.BROWSER || "chromium";
     assert.ok(["chromium","firefox","webkit"].includes(name));
     browser = await playwright[name].launch();
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+    const page = await context.newPage();
     // Fonts are external in the existing site. Tests exercise fallback fonts deterministically.
     await page.route(/https:\/\/fonts\.(googleapis|gstatic)\.com\//, route => route.abort());
     const errors = [];
