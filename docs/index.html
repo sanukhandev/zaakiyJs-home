@@ -231,10 +231,9 @@
                 <code>--dry-run</code>.
               </p>
 
-              <h3>Quick start after beta publication</h3>
-              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">terminal — bash</span><span class="zk-code-lang">CLI</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy terminal — bash">Copy</button></div><pre class="zk-code-box" tabindex="0"><code># 1. Scaffold a new ZaakiyJS app with the CLI (Minimal | Standard | Enterprise)
-npm view @zaakiyjs/cli@0.1.0-beta.0 version
-npx @zaakiyjs/cli@0.1.0-beta.0 start --project my-app
+              <h3>Quick start with the public beta</h3>
+              <div class="zk-mac-code"><div class="zk-code-header"><div class="zk-code-dots" aria-hidden="true"><span class="zk-code-dot zk-code-dot--red"></span><span class="zk-code-dot zk-code-dot--yellow"></span><span class="zk-code-dot zk-code-dot--green"></span></div><span class="zk-code-tab">terminal — bash</span><span class="zk-code-lang">CLI</span><button type="button" class="zk-editor-copy" data-doc-copy aria-label="Copy terminal — bash">Copy</button></div><pre class="zk-code-box" tabindex="0"><code># Scaffold a minimal ZaakiyJS app with the public beta
+npx --yes @zaakiyjs/cli@0.1.0-beta.0 start --project my-app --template minimal --package-manager npm
 cd my-app
 npm install
 npm run dev
@@ -244,9 +243,9 @@ npm install --save-exact @zaakiyjs/core@0.1.0-beta.0 @zaakiyjs/signals@0.1.0-bet
 npm install -D --save-exact @zaakiyjs/vite-plugin@0.1.0-beta.0 @zaakiyjs/styles@0.1.0-beta.0 @zaakiyjs/compiler@0.1.0-beta.0 typescript@5.9.3 vite@6.4.5</code></pre><span class="zk-code-copy-status" role="status"></span></div>
 
               <p class="zk-doc-note">
-                <strong>Release note:</strong> These commands target the planned <code>0.1.0-beta.0</code> release.
-                Check the public npm registry before installing. If the version is unavailable,
-                use the workspace checkout flow below to scaffold and build from source.
+                <strong>Release note:</strong> <code>0.1.0-beta.0</code> is available on npm as a public beta.
+                Use the exact version shown above: the CLI’s <code>latest</code> tag still points to a placeholder.
+                To build from source instead, use the workspace checkout below.
               </p>
 
               <h3>Workspace setup (pre-release source checkout)</h3>
