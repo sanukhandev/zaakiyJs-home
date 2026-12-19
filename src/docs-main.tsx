@@ -19,9 +19,18 @@ function DocsNavigation() {
     if (!input || !mode || !status || !content) throw new Error("Incomplete documentation");
     const query = signal("");
     const includeBody = signal(false);
+    // Index chapter bodies only once, and only when full-content search is used.
+    // The highlighter changes DOM line wrappers; use the original code text.
+    const chapterText = (node: Node): string => {
+      if (node instanceof HTMLElement && node.matches("pre code")) return readHighlightedCode(node);
+      if (node.nodeType === Node.TEXT_NODE) return node.nodeValue ?? "";
+      return Array.from(node.childNodes, chapterText).join("");
+    };
     const entries = Array.from(document.querySelectorAll<HTMLAnchorElement>("#docs-chapter-list a")).map(link => ({
-      item: link.parentElement, title: link.textContent ?? "",
-      body: document.getElementById(link.hash.slice(1))?.textContent ?? ""
+      item: link.parentElement,
+      title: (link.textContent ?? "").toLowerCase(),
+      id: link.hash.slice(1),
+      body: undefined as string | undefined
     }));
     // Keep the original static HTML readable and indexable. Highlight only nearby editors.
     const editors = Array.from(content.querySelectorAll<HTMLElement>(".zk-mac-code"));
@@ -53,7 +62,14 @@ function DocsNavigation() {
       const full = includeBody.value;
       let visible = 0;
       for (const entry of entries) {
-        const match = (entry.title + (full ? " " + entry.body : "")).toLowerCase().includes(q);
+        let match = !q || entry.title.includes(q);
+        if (!match && full) {
+          if (entry.body === undefined) {
+            const section = document.getElementById(entry.id);
+            entry.body = section ? chapterText(section).toLowerCase() : "";
+          }
+          match = (entry.title + " " + entry.body).includes(q);
+        }
         if (entry.item) entry.item.hidden = !match;
         if (match) visible++;
       }
