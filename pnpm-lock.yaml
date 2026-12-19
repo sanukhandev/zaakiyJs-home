@@ -5,48 +5,48 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@zaakiyjs/core': file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0.tgz
-  '@zaakiyjs/dom': file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0.tgz
-  '@zaakiyjs/signals': file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0.tgz
-  '@zaakiyjs/compat': file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0.tgz
-  '@zaakiyjs/compiler': file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0.tgz
-  '@zaakiyjs/styles': file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0.tgz
-  '@zaakiyjs/motion': file:.zaakiy-packages/zaakiyjs-motion-0.1.0-beta.0.tgz
-  '@zaakiyjs/seo': file:.zaakiy-packages/zaakiyjs-seo-0.1.0-beta.0.tgz
-  '@zaakiyjs/vite-plugin': file:.zaakiy-packages/zaakiyjs-vite-plugin-0.1.0-beta.0.tgz
+  '@zaakiyjs/core': file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0-ab221cd31600.tgz
+  '@zaakiyjs/dom': file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0-ab221cd31600.tgz
+  '@zaakiyjs/signals': file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0-ab221cd31600.tgz
+  '@zaakiyjs/compat': file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0-ab221cd31600.tgz
+  '@zaakiyjs/compiler': file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0-ab221cd31600.tgz
+  '@zaakiyjs/styles': file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0-ab221cd31600.tgz
+  '@zaakiyjs/motion': file:.zaakiy-packages/zaakiyjs-motion-0.1.0-beta.0-ab221cd31600.tgz
+  '@zaakiyjs/seo': file:.zaakiy-packages/zaakiyjs-seo-0.1.0-beta.0-ab221cd31600.tgz
+  '@zaakiyjs/vite-plugin': file:.zaakiy-packages/zaakiyjs-vite-plugin-0.1.0-beta.0-ab221cd31600.tgz
 
 importers:
 
   .:
     dependencies:
       '@zaakiyjs/core':
-        specifier: file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0.tgz
-        version: file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0.tgz
+        specifier: file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0-ab221cd31600.tgz
+        version: file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0-ab221cd31600.tgz
       '@zaakiyjs/dom':
-        specifier: file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0.tgz
-        version: file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0.tgz
+        specifier: file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0-ab221cd31600.tgz
+        version: file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0-ab221cd31600.tgz
       '@zaakiyjs/motion':
-        specifier: file:.zaakiy-packages/zaakiyjs-motion-0.1.0-beta.0.tgz
-        version: file:.zaakiy-packages/zaakiyjs-motion-0.1.0-beta.0.tgz
+        specifier: file:.zaakiy-packages/zaakiyjs-motion-0.1.0-beta.0-ab221cd31600.tgz
+        version: file:.zaakiy-packages/zaakiyjs-motion-0.1.0-beta.0-ab221cd31600.tgz
       '@zaakiyjs/seo':
-        specifier: file:.zaakiy-packages/zaakiyjs-seo-0.1.0-beta.0.tgz
-        version: file:.zaakiy-packages/zaakiyjs-seo-0.1.0-beta.0.tgz
+        specifier: file:.zaakiy-packages/zaakiyjs-seo-0.1.0-beta.0-ab221cd31600.tgz
+        version: file:.zaakiy-packages/zaakiyjs-seo-0.1.0-beta.0-ab221cd31600.tgz
       '@zaakiyjs/signals':
-        specifier: file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0.tgz
-        version: file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0.tgz
+        specifier: file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0-ab221cd31600.tgz
+        version: file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0-ab221cd31600.tgz
     devDependencies:
       '@zaakiyjs/compat':
-        specifier: file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0.tgz
-        version: file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0.tgz
+        specifier: file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0-ab221cd31600.tgz
+        version: file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0-ab221cd31600.tgz
       '@zaakiyjs/compiler':
-        specifier: file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0.tgz
-        version: file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0.tgz
+        specifier: file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0-ab221cd31600.tgz
+        version: file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0-ab221cd31600.tgz
       '@zaakiyjs/styles':
-        specifier: file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0.tgz
-        version: file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0.tgz
+        specifier: file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0-ab221cd31600.tgz
+        version: file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0-ab221cd31600.tgz
       '@zaakiyjs/vite-plugin':
-        specifier: file:.zaakiy-packages/zaakiyjs-vite-plugin-0.1.0-beta.0.tgz
-        version: file:.zaakiy-packages/zaakiyjs-vite-plugin-0.1.0-beta.0.tgz(vite@6.4.5)
+        specifier: file:.zaakiy-packages/zaakiyjs-vite-plugin-0.1.0-beta.0-ab221cd31600.tgz
+        version: file:.zaakiy-packages/zaakiyjs-vite-plugin-0.1.0-beta.0-ab221cd31600.tgz(vite@6.4.5)
       typescript:
         specifier: 5.9.3
         version: 5.9.3
@@ -345,42 +345,42 @@ packages:
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
-  '@zaakiyjs/compat@file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0.tgz':
-    resolution: {integrity: sha512-5+4CsWtnK9L8Qm6Lz+Ip5w5iJRmDp6iclsm7uAj0DvD5v0e/iisrSMaHeEmnxyXKHm0cVevp50ruHjOevVqCtA==, tarball: file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0.tgz}
+  '@zaakiyjs/compat@file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0-ab221cd31600.tgz':
+    resolution: {integrity: sha512-b1Z8maDAucJMgAZF7KTBXJYKBJRywHG1ZHduuPEMMBMzR30skW8JvhrKnNk9BahER7bqtoKj0NFaUfGZMdS6HA==, tarball: file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0-ab221cd31600.tgz}
     version: 0.1.0-beta.0
     engines: {node: '>=20'}
 
-  '@zaakiyjs/compiler@file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0.tgz':
-    resolution: {integrity: sha512-SiFsipdKEpcDSSZnLh5PUJg6/xz2Azg0hi2F+5ZYiHaSxt7sOwHkXr7+M4wsWpAF3FBLSRFUZrkssTKyDC+bEg==, tarball: file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0.tgz}
+  '@zaakiyjs/compiler@file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0-ab221cd31600.tgz':
+    resolution: {integrity: sha512-carP02Xq9F+NV7KDSfAgtMhoG/Ks+qHOV1D25Yn6AL16FX9yi0Xl4nf75OtoR2EzeDhERss2Eg/tTLli9yYhHw==, tarball: file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0-ab221cd31600.tgz}
     version: 0.1.0-beta.0
     engines: {node: '>=20'}
 
-  '@zaakiyjs/core@file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0.tgz':
-    resolution: {integrity: sha512-XSWVoR8jC/aalKpZ/AyZT6KYubIHfraxX+mQDZV8TZQKs4jBI/WHWjM4CS9r/FrsuUwQouOfeMfK4iDWlpm96g==, tarball: file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0.tgz}
+  '@zaakiyjs/core@file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0-ab221cd31600.tgz':
+    resolution: {integrity: sha512-pw2zukSbzv/gtz3AtkxrjeoNtxV8UGCDs/1aMbDbS+30wGRhOPoPvFUvuzFPsTumUqFE3QoxkigKcEs6e8V61A==, tarball: file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0-ab221cd31600.tgz}
     version: 0.1.0-beta.0
 
-  '@zaakiyjs/dom@file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0.tgz':
-    resolution: {integrity: sha512-+UJtHQbtbCzI3k7zabnaRFIJzVEvcwX7z9OQDLGw7sEULSqAU7gDT55S6opuiFzuuT8iKehMGbWSjpWVf7a93Q==, tarball: file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0.tgz}
+  '@zaakiyjs/dom@file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0-ab221cd31600.tgz':
+    resolution: {integrity: sha512-9UMPFWbcmYEel5DpCkTp9ZXncGi1sEu7XuBzXNOV6Ho37t6kb7zfIb+gG7vE1otXsvzDRxI7jrEfVoFcp9Jtow==, tarball: file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0-ab221cd31600.tgz}
     version: 0.1.0-beta.0
 
-  '@zaakiyjs/motion@file:.zaakiy-packages/zaakiyjs-motion-0.1.0-beta.0.tgz':
-    resolution: {integrity: sha512-iweTl+zR1OcH+TIuogNYddOaKqycmEnJ6h+ZSKYDGtkO2p+I1zPH92kj+n5x9+Z4amSfmBcTbB5D6uH7jvCvaw==, tarball: file:.zaakiy-packages/zaakiyjs-motion-0.1.0-beta.0.tgz}
+  '@zaakiyjs/motion@file:.zaakiy-packages/zaakiyjs-motion-0.1.0-beta.0-ab221cd31600.tgz':
+    resolution: {integrity: sha512-uHrn5iyfjBE/QftsxLEI3+yIsocidlGv0Ki6lq47cAoC2g1VR/ZWxJSQ1YUZQowUq47aYlhOtRHvGeJN4Djrdw==, tarball: file:.zaakiy-packages/zaakiyjs-motion-0.1.0-beta.0-ab221cd31600.tgz}
     version: 0.1.0-beta.0
 
-  '@zaakiyjs/seo@file:.zaakiy-packages/zaakiyjs-seo-0.1.0-beta.0.tgz':
-    resolution: {integrity: sha512-/ZkpOPn45vzyvQF7SzCw8+L3SqWj3zG1CKa7uc5lwezP+VHbJ19vk+GOSDYnAliQIX2SyQ5XHzeEsTYk8Hi3Dw==, tarball: file:.zaakiy-packages/zaakiyjs-seo-0.1.0-beta.0.tgz}
+  '@zaakiyjs/seo@file:.zaakiy-packages/zaakiyjs-seo-0.1.0-beta.0-ab221cd31600.tgz':
+    resolution: {integrity: sha512-QE8Xo7jUtzOmSFJ4sOYO3/bnY9T0s4E2zjAsbBDie+mg5O0OUuUiSnkLWTkw/O/ORPpe3nMPqYro0IN2qNIbQQ==, tarball: file:.zaakiy-packages/zaakiyjs-seo-0.1.0-beta.0-ab221cd31600.tgz}
     version: 0.1.0-beta.0
 
-  '@zaakiyjs/signals@file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0.tgz':
-    resolution: {integrity: sha512-BiAkal5wyrJ7w6Hq3fUdDbDwH27gDRgklvAS2UqBhpgw1EpuAOrPQ9r2jFxyGKN2kIiRQj+vDdnY0O2QLcbrTg==, tarball: file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0.tgz}
+  '@zaakiyjs/signals@file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0-ab221cd31600.tgz':
+    resolution: {integrity: sha512-hfv58KCBW8abZt8eRfxzAeC7fA7Wf12uibo70dRR9mimHe+ymJo4R0rdjSfaL604TkTLpgP0C8DNjlVHXRT9cQ==, tarball: file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0-ab221cd31600.tgz}
     version: 0.1.0-beta.0
 
-  '@zaakiyjs/styles@file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0.tgz':
-    resolution: {integrity: sha512-eSHtV1SEVm6/EW+rlncE3nve1VUOKiHgZqlDbME/JI6hD4nIYxj4Ep8Gp5Vz2jDf4EQEle4DtaEyo0LDwOLdlg==, tarball: file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0.tgz}
+  '@zaakiyjs/styles@file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0-ab221cd31600.tgz':
+    resolution: {integrity: sha512-QaOycUa9fC75x4iHk+3iEKdLhuknfCoVvPfS7wL5qmseimdLGwsU/EhpJ2xdQt9BR8O7RalCeAh4Qzv3Ku48gg==, tarball: file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0-ab221cd31600.tgz}
     version: 0.1.0-beta.0
 
-  '@zaakiyjs/vite-plugin@file:.zaakiy-packages/zaakiyjs-vite-plugin-0.1.0-beta.0.tgz':
-    resolution: {integrity: sha512-/UJM5YG82oBANCV5QRZomvvsoRuUaYIRyj8jS/olOIEzHJ7IJp6NGGWq99Jm/oY8gAoqpmGm+KhvmlOKNbsZLQ==, tarball: file:.zaakiy-packages/zaakiyjs-vite-plugin-0.1.0-beta.0.tgz}
+  '@zaakiyjs/vite-plugin@file:.zaakiy-packages/zaakiyjs-vite-plugin-0.1.0-beta.0-ab221cd31600.tgz':
+    resolution: {integrity: sha512-lrB500Xs4GkZ5Bjem/JdyF+ZO+UgINUULDs+Cey80rETmfHa06WdD2DE5yuBIdJsEgFpdxx3kD8t3VeZvv2kEA==, tarball: file:.zaakiy-packages/zaakiyjs-vite-plugin-0.1.0-beta.0-ab221cd31600.tgz}
     version: 0.1.0-beta.0
     peerDependencies:
       vite: ^6.0.0 || ^7.0.0
@@ -642,42 +642,42 @@ snapshots:
 
   '@types/estree@1.0.11': {}
 
-  '@zaakiyjs/compat@file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0.tgz':
+  '@zaakiyjs/compat@file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0-ab221cd31600.tgz':
     dependencies:
       typescript: 5.9.3
 
-  '@zaakiyjs/compiler@file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0.tgz':
+  '@zaakiyjs/compiler@file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0-ab221cd31600.tgz':
     dependencies:
       typescript: 5.9.3
 
-  '@zaakiyjs/core@file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0.tgz':
+  '@zaakiyjs/core@file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0-ab221cd31600.tgz':
     dependencies:
-      '@zaakiyjs/signals': file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0.tgz
+      '@zaakiyjs/signals': file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0-ab221cd31600.tgz
 
-  '@zaakiyjs/dom@file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0.tgz':
+  '@zaakiyjs/dom@file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0-ab221cd31600.tgz':
     dependencies:
-      '@zaakiyjs/core': file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0.tgz
-      '@zaakiyjs/signals': file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0.tgz
+      '@zaakiyjs/core': file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0-ab221cd31600.tgz
+      '@zaakiyjs/signals': file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0-ab221cd31600.tgz
 
-  '@zaakiyjs/motion@file:.zaakiy-packages/zaakiyjs-motion-0.1.0-beta.0.tgz':
+  '@zaakiyjs/motion@file:.zaakiy-packages/zaakiyjs-motion-0.1.0-beta.0-ab221cd31600.tgz':
     dependencies:
-      '@zaakiyjs/core': file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0.tgz
-      '@zaakiyjs/dom': file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0.tgz
-      '@zaakiyjs/signals': file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0.tgz
+      '@zaakiyjs/core': file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0-ab221cd31600.tgz
+      '@zaakiyjs/dom': file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0-ab221cd31600.tgz
+      '@zaakiyjs/signals': file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0-ab221cd31600.tgz
 
-  '@zaakiyjs/seo@file:.zaakiy-packages/zaakiyjs-seo-0.1.0-beta.0.tgz': {}
+  '@zaakiyjs/seo@file:.zaakiy-packages/zaakiyjs-seo-0.1.0-beta.0-ab221cd31600.tgz': {}
 
-  '@zaakiyjs/signals@file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0.tgz': {}
+  '@zaakiyjs/signals@file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0-ab221cd31600.tgz': {}
 
-  '@zaakiyjs/styles@file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0.tgz':
+  '@zaakiyjs/styles@file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0-ab221cd31600.tgz':
     dependencies:
       postcss: 8.5.32
 
-  '@zaakiyjs/vite-plugin@file:.zaakiy-packages/zaakiyjs-vite-plugin-0.1.0-beta.0.tgz(vite@6.4.5)':
+  '@zaakiyjs/vite-plugin@file:.zaakiy-packages/zaakiyjs-vite-plugin-0.1.0-beta.0-ab221cd31600.tgz(vite@6.4.5)':
     dependencies:
-      '@zaakiyjs/compat': file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0.tgz
-      '@zaakiyjs/compiler': file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0.tgz
-      '@zaakiyjs/styles': file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0.tgz
+      '@zaakiyjs/compat': file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0-ab221cd31600.tgz
+      '@zaakiyjs/compiler': file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0-ab221cd31600.tgz
+      '@zaakiyjs/styles': file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0-ab221cd31600.tgz
       postcss: 8.5.32
       vite: 6.4.5
 

@@ -60,15 +60,25 @@ export function ArchitectureSection() {
       renderHighlightedCode(codeEl, stage.artifact, "TypeScript");
     });
 
-    const timer = window.setInterval(() => {
-      if (autoPlay.value && !document.hidden) {
-        activeIndex.value = (activeIndex.value + 1) % PIPELINE_STAGES.length;
-      }
-    }, 2800);
+    let timer: number | undefined;
+    const stopTimer = () => {
+      if (timer !== undefined) window.clearInterval(timer);
+      timer = undefined;
+    };
+    const stopAutoplay = effect(() => {
+      stopTimer();
+      if (!autoPlay.value) return;
+      timer = window.setInterval(() => {
+        if (!document.hidden) {
+          activeIndex.value = (activeIndex.value + 1) % PIPELINE_STAGES.length;
+        }
+      }, 2800);
+    });
 
     onCleanup(() => {
       stopHighlight.dispose();
-      window.clearInterval(timer);
+      stopAutoplay.dispose();
+      stopTimer();
     });
   });
 
