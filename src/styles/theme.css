@@ -1,3 +1,5 @@
+@import "./fonts.css";
+
 /* ==========================================================================
    ZaakiyJS Official Homepage — Positivus-Inspired Editorial Design System
    Driven by @zaakiyjs/styles brand tokens (--z-*) from zaakiy.config.ts
@@ -3016,4 +3018,11 @@ samp {
   .zk-nav-links, .zk-nav-cta { display:none; }
   .zk-menu-toggle { display:inline-flex; }
   .zk-mobile-drawer--open { display:block; }
+}
+
+/* The wide performance card has a dark surface at desktop widths. */
+@media (min-width: 768px) {
+  .zk-perf-item--wide p {
+    color: var(--zk-muted-inverse);
+  }
 }
